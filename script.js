@@ -700,10 +700,23 @@ function renderPosts(postsObj) {
     return;
   }
 
-  entries.forEach((p, i) => postsGridEl.appendChild(buildPostCard(p, i === 0 && entries.length > 1)));
+  entries.forEach((p) => postsGridEl.appendChild(buildPostCard(p)));
 }
 
-function buildPostCard(p, isLatest) {
+// Etiqueta automática pela idade da publicação.
+// Para mudar os prazos, altere os números abaixo (em dias).
+const POST_NEW_DAYS = 3;      // até 3 dias   -> "Novo"
+const POST_RECENT_DAYS = 14;  // até 14 dias  -> "Recente"; acima disso -> "Antigo"
+
+function postAgeBadge(ts) {
+  if (!ts) return null;
+  const days = Math.floor((Date.now() - Number(ts)) / 86400000);
+  if (days <= POST_NEW_DAYS) return { cls: "is-new", label: "Novo" };
+  if (days <= POST_RECENT_DAYS) return { cls: "is-recent", label: "Recente" };
+  return { cls: "is-old", label: "Antigo" };
+}
+
+function buildPostCard(p) {
   const card = document.createElement("article");
 
   const images = p.images || (p.imageUrl ? [p.imageUrl] : []);
@@ -711,11 +724,13 @@ function buildPostCard(p, isLatest) {
   const date = p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "";
   const desc = p.description || "";
   // Texto longo fica recolhido em 3 linhas, com botão "Ver mais".
-  const isLongDesc = desc.length > 120 || desc.split("\n").length > 3;
+  const isLongDesc = desc.length > 150 || desc.split("\n").length > 3;
+
+  const badge = postAgeBadge(p.date);
 
   card.className = "campaign-card post-card"
     + (images.length ? " has-media" : "")
-    + (isLatest ? " is-latest" : "");
+    + (badge ? ` ${badge.cls}` : "");
 
   card.innerHTML = `
     ${buildGalleryHtml(`post-${p.id}`, images, p.title)}
@@ -723,7 +738,7 @@ function buildPostCard(p, isLatest) {
     <div class="post-body">
       <div class="post-head">
         <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
-        ${isLatest ? `<span class="post-new">Novo</span>` : ""}
+        ${badge ? `<span class="post-badge ${badge.cls}">${badge.label}</span>` : ""}
         ${date ? `<span class="post-date">${escapeHtml(date)}</span>` : ""}
       </div>
       <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
