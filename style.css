@@ -4821,3 +4821,211 @@ html.is-app .btn-flutuante-apk { display: none !important; }
     radial-gradient(ellipse 60% 120% at 50% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
     rgba(255, 255, 255, 0.015);
 }
+
+
+/* ===================================================================
+   Início — cards de métricas (redesign)
+   Escopado em .metrics-grid para não afetar os cards do sorteio.
+   Borda em degradê dourado, brilho de canto, ícone em selo, marca d'água
+   e reflexo no hover.
+=================================================================== */
+.metrics-grid {
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-bottom: 44px;
+}
+
+.metrics-grid > .metric-card {
+  --mc-glow: rgba(212, 175, 90, 0.16);
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 148px;
+  padding: 20px 22px 22px;
+  border: 0;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 240px 140px at 100% 0%, var(--mc-glow), transparent 72%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 55%),
+    linear-gradient(180deg, #17131b, #0e0c11);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.38),
+    0 2px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.22);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+/* Borda em degradê (anel de 1px com máscara) — brilha em cima e some embaixo */
+.metrics-grid > .metric-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(246, 220, 155, 0.75) 0%,
+    rgba(212, 175, 90, 0.28) 28%,
+    rgba(212, 175, 90, 0.08) 62%,
+    rgba(212, 175, 90, 0.32) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.3s var(--ease);
+}
+
+/* Reflexo diagonal que cruza o card no hover */
+.metrics-grid > .metric-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(246, 220, 155, 0.09), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.9s var(--ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.metrics-grid > .metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 26px 48px rgba(0, 0, 0, 0.5),
+    0 0 46px rgba(212, 175, 90, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.22);
+}
+
+.metrics-grid > .metric-card:hover::after { left: 120%; }
+
+/* Marca d'água do ícone, grande e quase invisível, no canto */
+.metric-watermark {
+  position: absolute;
+  right: -14px;
+  bottom: -16px;
+  width: 104px;
+  height: 104px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.07;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.metrics-grid > .metric-card:hover .metric-watermark {
+  opacity: 0.13;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.metric-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Selo do ícone */
+.metric-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--gold-bright);
+  background:
+    linear-gradient(145deg, rgba(246, 220, 155, 0.22), rgba(212, 175, 90, 0.05)),
+    rgba(212, 175, 90, 0.06);
+  border: 1px solid rgba(212, 175, 90, 0.34);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.metric-icon .icon { width: 19px; height: 19px; stroke-width: 1.7; }
+
+.metrics-grid > .metric-card:hover .metric-icon {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(212, 175, 90, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.metrics-grid .metric-label {
+  margin: 0;
+  gap: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* O pontinho antigo some: o ícone assume o papel */
+.metrics-grid .metric-label::before { display: none; }
+
+.metrics-grid .metric-value {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(28px, 2.7vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  filter: drop-shadow(0 2px 10px rgba(212, 175, 90, 0.22));
+}
+
+/* Filete dourado curto sobre o valor */
+.metrics-grid .metric-value::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.8;
+  -webkit-text-fill-color: initial;
+}
+
+/* Variações sutis de brilho por card (mesma paleta, só muda a luz) */
+.metric-card--pago   { --mc-glow: rgba(212, 175, 90, 0.18); }
+.metric-card--sorteio { --mc-glow: rgba(246, 220, 155, 0.15); }
+.metric-card--users  { --mc-glow: rgba(212, 175, 90, 0.13); }
+.metric-card--camp   { --mc-glow: rgba(98, 196, 147, 0.12); }
+
+@media (max-width: 900px) {
+  .metrics-grid > .metric-card { min-height: 136px; }
+}
+
+@media (max-width: 520px) {
+  .metrics-grid > .metric-card {
+    min-height: 0;
+    padding: 18px 18px 20px;
+    border-radius: 18px;
+  }
+  .metric-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .metrics-grid .metric-value { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metrics-grid > .metric-card,
+  .metrics-grid > .metric-card::after,
+  .metric-watermark,
+  .metric-icon { transition: none; }
+  .metrics-grid > .metric-card:hover { transform: none; }
+}
