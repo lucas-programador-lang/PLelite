@@ -64,7 +64,7 @@ const STATUS_CLASSES = {
 // diferentes uma da outra.
 let galleryStore = {};
 
-function buildGalleryHtml(galleryId, images, altText) {
+function buildGalleryHtml(galleryId, images, altText, withBackdrop) {
   if (!images || images.length === 0) return "";
 
   galleryStore[galleryId] = images;
@@ -80,6 +80,7 @@ function buildGalleryHtml(galleryId, images, altText) {
 
   return `
     <div class="card-gallery" data-gallery-id="${escapeHtml(galleryId)}" data-index="0">
+      ${withBackdrop ? `<img class="card-gallery-bg" src="${escapeHtml(images[0])}" alt="" aria-hidden="true" loading="lazy">` : ""}
       <img class="card-gallery-img" src="${escapeHtml(images[0])}" alt="${escapeHtml(altText || "")}" loading="lazy">
       ${arrows}
       ${dots}
@@ -91,6 +92,8 @@ function updateGallery(galleryEl, images, index) {
   const normalized = ((index % images.length) + images.length) % images.length;
   galleryEl.dataset.index = normalized;
   galleryEl.querySelector(".card-gallery-img").src = images[normalized];
+  const bgImg = galleryEl.querySelector(".card-gallery-bg");
+  if (bgImg) bgImg.src = images[normalized];
   galleryEl.querySelectorAll(".card-gallery-dot").forEach((dot, i) => {
     dot.classList.toggle("is-active", i === normalized);
   });
@@ -703,17 +706,18 @@ function renderPosts(postsObj) {
   entries.forEach((p) => postsGridEl.appendChild(buildPostCard(p)));
 }
 
-// Etiqueta automática pela idade da publicação.
+// Etiqueta automática pela idade da publicação:
+// Novo / Recente; e, nos mais antigos, só o tempo ("há 1 mês").
 // Para mudar os prazos, altere os números abaixo (em dias).
 const POST_NEW_DAYS = 3;      // até 3 dias   -> "Novo"
-const POST_RECENT_DAYS = 14;  // até 14 dias  -> "Recente"; acima disso -> "Antigo"
+const POST_RECENT_DAYS = 14;  // até 14 dias  -> "Recente"; acima disso -> "há X dias/meses"
 
 function postAgeBadge(ts) {
   if (!ts) return null;
   const days = Math.floor((Date.now() - Number(ts)) / 86400000);
   if (days <= POST_NEW_DAYS) return { cls: "is-new", label: "Novo" };
   if (days <= POST_RECENT_DAYS) return { cls: "is-recent", label: "Recente" };
-  return { cls: "is-old", label: "Antigo" };
+  return { cls: "is-old", label: postRelativeTime(ts) };
 }
 
 // "há 3 dias", "há 1 mês"… — mostrado ao lado da data
@@ -735,12 +739,11 @@ function buildPostCard(p) {
   const images = p.images || (p.imageUrl ? [p.imageUrl] : []);
   const categoryLabel = POST_CATEGORY_LABELS[p.category] || p.category || "PUBLICAÇÃO";
   const date = p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "";
-  const rel = postRelativeTime(p.date);
   const desc = p.description || "";
-  // Texto longo fica recolhido, com botão "Ver mais".
-  const isLongDesc = desc.length > 150 || desc.split("\n").length > 3;
+  // Texto longo fica recolhido em 3 linhas, com botão "Ver mais".
+  const isLongDesc = desc.length > 100 || desc.split("\n").length > 2;
   const badge = postAgeBadge(p.date);
-  const badgeHtml = badge ? `<span class="post-badge ${badge.cls}">${badge.label}</span>` : "";
+  const badgeHtml = badge ? `<span class="post-badge ${badge.cls}">${escapeHtml(badge.label)}</span>` : "";
   const hasMedia = images.length > 0;
 
   card.className = "campaign-card post-card"
@@ -748,21 +751,18 @@ function buildPostCard(p) {
     + (badge ? ` ${badge.cls}` : "");
 
   card.innerHTML = `
-    ${hasMedia ? `<div class="post-media">${buildGalleryHtml(`post-${p.id}`, images, p.title)}${badgeHtml}</div>` : ""}
+    ${hasMedia
+      ? `<div class="post-media">${buildGalleryHtml(`post-${p.id}`, images, p.title, true)}${badgeHtml}</div>`
+      : (badge ? `<div class="post-media is-empty">${badgeHtml}</div>` : "")}
 
     <div class="post-body">
-      <div class="post-top">
-        <div class="post-head">
-          <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
-          ${hasMedia ? "" : badgeHtml}
-          ${date ? `<span class="post-date">${escapeHtml(date)}${rel ? `<span class="post-rel">· ${escapeHtml(rel)}</span>` : ""}</span>` : ""}
-        </div>
-        <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
+      <div class="post-head">
+        <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
+        ${date ? `<span class="post-date">${escapeHtml(date)}</span>` : ""}
       </div>
-      ${desc ? `<div class="post-desc">
-        <p class="campaign-desc">${escapeHtml(desc)}</p>
-        ${isLongDesc ? `<button type="button" class="post-more" aria-expanded="false">Ver mais</button>` : ""}
-      </div>` : ""}
+      <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
+      <p class="campaign-desc">${escapeHtml(desc)}</p>
+      ${isLongDesc ? `<button type="button" class="post-more" aria-expanded="false">Ver mais</button>` : ""}
     </div>
 
     <div class="campaign-actions">
