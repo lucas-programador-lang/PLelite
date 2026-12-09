@@ -5029,3 +5029,248 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   .metric-icon { transition: none; }
   .metrics-grid > .metric-card:hover { transform: none; }
 }
+
+
+/* ===================================================================
+   Publicações — redesign dos cards (v2)
+   • Capa em proporção 16:9, imagem inteira num "porta-retrato" com cantos
+     arredondados sobre o fundo desfocado
+   • Texto mais legível: título maior, descrição clara em até 4 linhas,
+     links clicáveis e botão "Ver mais" só quando precisa
+   • Botões sempre alinhados no rodapé, com divisória
+   • Computador: até 3–4 por linha · Tablet: 2 · Celular: 1
+   Escopado em #postsGrid.
+=================================================================== */
+
+[hidden] { display: none !important; }
+
+/* ---------- Grade ---------- */
+#postsGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+@media (min-width: 1700px) {
+  #postsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  #postsGrid { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* ---------- Card ---------- */
+#postsGrid .campaign-card.post-card {
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 340px 200px at 100% 100%, rgba(var(--accent-rgb), 0.09), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 38%),
+    #110f14;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+/* ---------- Capa ---------- */
+#postsGrid .post-media {
+  position: relative;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.22);
+}
+
+#postsGrid .post-media.is-empty {
+  aspect-ratio: auto;
+  height: 60px;
+}
+
+/* brilho suave na base da capa, para a imagem "assentar" no card */
+#postsGrid .post-media:not(.is-empty)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(180deg, transparent, rgba(17, 15, 20, 0.55));
+  pointer-events: none;
+  z-index: 2;
+}
+
+#postsGrid .card-gallery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+}
+
+#postsGrid .card-gallery-bg {
+  filter: blur(26px) saturate(1.4) brightness(0.55);
+}
+
+/* a imagem inteira, centralizada, em "porta-retrato" de cantos redondos */
+#postsGrid .card-gallery-img {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 44px);
+  max-height: calc(100% - 44px);
+  padding: 0;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    0 0 0 4px rgba(255, 255, 255, 0.04);
+  filter: none;
+}
+
+@media (hover: hover) {
+  #postsGrid .campaign-card.post-card:hover .card-gallery-img { transform: scale(1.04); }
+}
+
+/* etiqueta sobre a capa um pouco mais discreta e bem posicionada */
+#postsGrid .post-media .post-badge { top: 14px; left: 14px; }
+
+/* setas e pontos da galeria no mesmo estilo */
+#postsGrid .card-gallery-arrow { width: 32px; height: 32px; }
+#postsGrid .card-gallery-dots { bottom: 12px; z-index: 4; }
+
+/* ---------- Texto ---------- */
+#postsGrid .post-body {
+  padding: 20px 22px 18px;
+}
+
+#postsGrid .post-head {
+  gap: 8px 12px;
+}
+
+#postsGrid .campaign-category {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+#postsGrid .post-date {
+  font-size: 11.5px;
+  color: #c2a35c;
+}
+
+#postsGrid .campaign-title {
+  margin: 16px 0 0;
+  font-size: clamp(20px, 1.7vw, 23px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+  color: #fff6e0;
+}
+
+/* filete dourado curto entre o título e o texto */
+#postsGrid .campaign-title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.95), transparent);
+}
+
+#postsGrid .campaign-desc {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #ddd5c1;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+#postsGrid .campaign-desc .post-link {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(246, 220, 155, 0.4);
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+#postsGrid .campaign-desc .post-link:hover { text-decoration-color: currentColor; }
+
+/* "Ver mais" em formato de pílula */
+#postsGrid .post-more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin: 12px 0 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  background: rgba(var(--accent-rgb), 0.08);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+#postsGrid .post-more::after,
+#postsGrid .post-card.is-open .post-more::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease), margin 0.25s var(--ease);
+}
+
+#postsGrid .post-card.is-open .post-more::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+#postsGrid .post-more:hover {
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.6);
+  text-decoration: none;
+  filter: none;
+}
+
+/* ---------- Botões ---------- */
+#postsGrid .campaign-actions {
+  margin: 0 22px;
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#postsGrid .btn-whatsapp {
+  min-height: 48px;
+  border-radius: 15px;
+  font-size: 14.5px;
+}
+
+/* card estreito: os botões ficam um sobre o outro */
+@container post (max-width: 290px) {
+  #postsGrid .campaign-actions { flex-direction: column; }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 681px) and (max-width: 1100px) {
+  #postsGrid .post-body { padding: 18px 20px 16px; }
+  #postsGrid .campaign-actions { margin: 0 20px; padding: 16px 0 20px; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 680px) {
+  #postsGrid .campaign-card.post-card { border-radius: 22px; }
+  #postsGrid .post-media { height: auto; aspect-ratio: 16 / 9; }
+  #postsGrid .post-media.is-empty { height: 54px; aspect-ratio: auto; }
+  #postsGrid .card-gallery-img { max-width: calc(100% - 36px); max-height: calc(100% - 36px); border-radius: 14px; }
+  #postsGrid .post-body { padding: 18px 18px 16px; }
+  #postsGrid .campaign-title { margin-top: 14px; font-size: 21px; }
+  #postsGrid .campaign-desc { font-size: 15px; line-height: 1.6; }
+  #postsGrid .campaign-actions { margin: 0 18px; padding: 16px 0 18px; }
+  #postsGrid .btn-whatsapp { min-height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #postsGrid .post-more,
+  #postsGrid .post-more::after,
+  #postsGrid .campaign-card.post-card { transition: none; }
+}
