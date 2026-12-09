@@ -733,6 +733,29 @@ function postRelativeTime(ts) {
   return `há ${years} ${years === 1 ? "ano" : "anos"}`;
 }
 
+// Descrição da publicação: escapa o HTML e transforma links (http/https) em
+// links clicáveis. As quebras de linha são mantidas pelo CSS (pre-line).
+function formatPostDesc(text) {
+  return escapeHtml(text).replace(
+    /(https?:\/\/[^\s<]+[^\s<.,;:!?)\]])/g,
+    '<a class="post-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+}
+
+// Mostra o botão "Ver mais" só quando o texto realmente passa do limite de
+// linhas (e reavalia se a tela mudar de tamanho ou a aba ficar visível).
+const postDescObserver = typeof ResizeObserver !== "undefined"
+  ? new ResizeObserver((entries) => {
+      entries.forEach(({ target }) => {
+        const card = target.closest(".post-card");
+        const btn = card && card.querySelector(".post-more");
+        if (!btn || card.classList.contains("is-open")) return;
+        if (!target.clientHeight) return; // aba ainda oculta
+        btn.hidden = target.scrollHeight <= target.clientHeight + 1;
+      });
+    })
+  : null;
+
 function buildPostCard(p) {
   const card = document.createElement("article");
 
@@ -740,8 +763,7 @@ function buildPostCard(p) {
   const categoryLabel = POST_CATEGORY_LABELS[p.category] || p.category || "PUBLICAÇÃO";
   const date = p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "";
   const desc = p.description || "";
-  // Texto longo fica recolhido em 3 linhas, com botão "Ver mais".
-  const isLongDesc = desc.length > 100 || desc.split("\n").length > 2;
+  // Texto longo fica recolhido em 4 linhas, com botão "Ver mais" (só aparece se precisar).
   const badge = postAgeBadge(p.date);
   const badgeHtml = badge ? `<span class="post-badge ${badge.cls}">${escapeHtml(badge.label)}</span>` : "";
   const hasMedia = images.length > 0;
@@ -761,8 +783,8 @@ function buildPostCard(p) {
         ${date ? `<span class="post-date">${escapeHtml(date)}</span>` : ""}
       </div>
       <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
-      <p class="campaign-desc">${escapeHtml(desc)}</p>
-      ${isLongDesc ? `<button type="button" class="post-more" aria-expanded="false">Ver mais</button>` : ""}
+      ${desc ? `<p class="campaign-desc">${formatPostDesc(desc)}</p>` : ""}
+      ${desc ? `<button type="button" class="post-more" aria-expanded="false" hidden>Ver mais</button>` : ""}
     </div>
 
     <div class="campaign-actions">
@@ -770,6 +792,9 @@ function buildPostCard(p) {
       <a class="btn-whatsapp" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener"><span><span class="lbl-long">Chamar no </span>WhatsApp</span></a>
     </div>
   `;
+
+  const descEl = card.querySelector(".campaign-desc");
+  if (descEl && postDescObserver) postDescObserver.observe(descEl);
 
   return card;
 }
