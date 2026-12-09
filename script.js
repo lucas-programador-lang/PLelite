@@ -556,60 +556,87 @@ function renderRaffleInfo() {
   campaigns.forEach((c) => {
     if (c.participants) Object.values(c.participants).forEach((name) => patrocinadosSet.add(name));
   });
-  // Cada pessoa vira uma "etiqueta" própria (nome grande e claro), em vez de
-  // um texto corrido separado por vírgulas.
+  const icon = (name) => `<svg class="icon"><use href="#icon-${name}"></use></svg>`;
+
+  // Cada pessoa vira uma "etiqueta" própria, com a inicial do nome.
   const personChips = (names) =>
     `<span class="raffle-people">${names
-      .map((n) => `<span class="raffle-person">${escapeHtml(n)}</span>`)
+      .map((n) => {
+        const label = String(n || "—").trim() || "—";
+        return `<span class="raffle-person"><span class="raffle-avatar">${escapeHtml(label.charAt(0).toUpperCase())}</span>${escapeHtml(label)}</span>`;
+      })
       .join("")}</span>`;
 
-  const patrocinadosList = patrocinadosSet.size
-    ? personChips([...patrocinadosSet])
+  const patrocinadosNames = [...patrocinadosSet];
+  const participantsNames = entries.map((u) => u.name || "—");
+
+  const patrocinadosList = patrocinadosNames.length
+    ? personChips(patrocinadosNames)
     : `<span class="raffle-empty">Ninguém patrocinado ainda.</span>`;
 
-  const participantsList = entries.length
-    ? personChips(entries.map((u) => u.name || "—"))
+  const participantsList = participantsNames.length
+    ? personChips(participantsNames)
     : `<span class="raffle-empty">Ninguém participando do sorteio ainda.</span>`;
 
-  const joinButton = alreadyEntered
-    ? `<span class="status-tag status-ativa" style="display:inline-block;margin-top:8px;">Você já está participando</span>`
+  // Regras: várias linhas viram uma lista numerada; uma linha só vira parágrafo.
+  const rulesLines = String(raffle.rules || "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const rulesHtml = rulesLines.length > 1
+    ? `<ol class="raffle-rules">${rulesLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ol>`
+    : rulesLines.length === 1
+    ? `<p class="raffle-text">${escapeHtml(rulesLines[0])}</p>`
+    : `<span class="raffle-empty">A definir pelo administrador.</span>`;
+
+  const joinAction = alreadyEntered
+    ? `<span class="raffle-joined">${icon("check-circle")}Você já está participando</span>`
     : isEligible
-    ? `<button type="button" class="btn-mini success" id="raffleJoinBtn" style="margin-top:8px;">Participar do sorteio</button>`
+    ? `<button type="button" class="raffle-join-btn" id="raffleJoinBtn">${icon("gift")}Participar do sorteio</button>`
     : "";
 
+  const dateText = raffle.date ? escapeHtml(formatDateOnly(raffle.date)) : "A definir";
+  const winnerText = raffle.winner ? escapeHtml(raffle.winner) : "Ainda não realizado";
+
   raffleInfoEl.innerHTML = `
-    <div class="metric-card">
-      <span class="metric-label">VALOR ARRECADADO</span>
-      <span class="metric-value">${formatCurrency(Number(raffle.fund) || 0)}</span>
-    </div>
-    <div class="metric-card">
-      <span class="metric-label">DATA DO SORTEIO</span>
-      <span class="metric-value" style="font-size:19px;">${raffle.date ? escapeHtml(formatDateOnly(raffle.date)) : "A definir"}</span>
-    </div>
-    <div class="metric-card">
-      <span class="metric-label">RESULTADO</span>
-      <span class="metric-value" style="font-size:19px;">${raffle.winner ? escapeHtml(raffle.winner) : "Ainda não realizado"}</span>
-    </div>
-    <div class="metric-card">
-      <span class="metric-label">SUA ELEGIBILIDADE</span>
-      <span class="status-tag ${isEligible ? "status-ativa" : "status-cancelada"}" style="display:inline-block;">
-        ${isEligible ? "Elegível" : "Não elegível"}
-      </span>
-      ${!isEligible ? `<p class="raffle-note">Somente quem entrou pelo link de indicação participa.</p>` : ""}
-      ${joinButton}
-    </div>
-    <div class="metric-card" style="grid-column:1 / -1;">
-      <span class="metric-label">QUEM PARTICIPOU DO SORTEIO</span>
+    <article class="raffle-card raffle-card--fund">
+      <svg class="raffle-watermark" aria-hidden="true"><use href="#icon-gift"></use></svg>
+      <div class="raffle-head"><span class="raffle-icon">${icon("coins")}</span><span class="raffle-label">VALOR ARRECADADO</span></div>
+      <span class="raffle-value raffle-value--big">${formatCurrency(Number(raffle.fund) || 0)}</span>
+    </article>
+
+    <article class="raffle-card raffle-card--date">
+      <div class="raffle-head"><span class="raffle-icon">${icon("clock")}</span><span class="raffle-label">DATA DO SORTEIO</span></div>
+      <span class="raffle-value${raffle.date ? "" : " is-pending"}">${dateText}</span>
+    </article>
+
+    <article class="raffle-card raffle-card--result">
+      <div class="raffle-head"><span class="raffle-icon">${icon("gift")}</span><span class="raffle-label">RESULTADO</span></div>
+      <span class="raffle-value${raffle.winner ? " is-winner" : " is-pending"}">${winnerText}</span>
+    </article>
+
+    <article class="raffle-card raffle-card--eligibility ${isEligible ? "is-eligible" : "is-not-eligible"}">
+      <div class="raffle-head"><span class="raffle-icon">${icon("shield")}</span><span class="raffle-label">SUA ELEGIBILIDADE</span></div>
+      <div class="raffle-eligibility">
+        <div class="raffle-eligibility-info">
+          <span class="raffle-status">${isEligible ? "Elegível" : "Não elegível"}</span>
+          <p class="raffle-note">${isEligible ? "Você entrou pelo link de indicação e pode participar do sorteio." : "Somente quem entrou pelo link de indicação participa."}</p>
+        </div>
+        ${joinAction ? `<div class="raffle-eligibility-action">${joinAction}</div>` : ""}
+      </div>
+    </article>
+
+    <article class="raffle-card raffle-card--people">
+      <div class="raffle-head"><span class="raffle-icon">${icon("users")}</span><span class="raffle-label">QUEM PARTICIPOU DO SORTEIO</span><span class="raffle-count">${participantsNames.length}</span></div>
       <div class="raffle-body">${participantsList}</div>
-    </div>
-    <div class="metric-card" style="grid-column:1 / -1;">
-      <span class="metric-label">QUEM FOI PATROCINADO</span>
+    </article>
+
+    <article class="raffle-card raffle-card--people">
+      <div class="raffle-head"><span class="raffle-icon">${icon("check-circle")}</span><span class="raffle-label">QUEM FOI PATROCINADO</span><span class="raffle-count">${patrocinadosNames.length}</span></div>
       <div class="raffle-body">${patrocinadosList}</div>
-    </div>
-    <div class="metric-card" style="grid-column:1 / -1;">
-      <span class="metric-label">REGRAS</span>
-      <div class="raffle-body">${raffle.rules ? escapeHtml(raffle.rules) : "A definir pelo administrador."}</div>
-    </div>
+    </article>
+
+    <article class="raffle-card raffle-card--rules">
+      <div class="raffle-head"><span class="raffle-icon">${icon("list")}</span><span class="raffle-label">REGRAS</span></div>
+      <div class="raffle-body">${rulesHtml}</div>
+    </article>
   `;
 
   const joinBtn = document.getElementById("raffleJoinBtn");
