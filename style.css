@@ -3975,3 +3975,296 @@ html.is-app .btn-flutuante-apk { display: none !important; }
     color: #1a1308;
   }
 }
+
+
+/* ===================================================================
+   PUBLICAÇÕES — REFINAMENTO DE DESIGN, VISUAL E CORES (desktop + celular)
+   Mesma identidade (preto quente + dourado + verde do WhatsApp).
+   Tudo escopado em #view-publicacoes / #postsGrid: Patrocínios,
+   Tutoriais e o resto não mudam. Não precisa mexer em HTML nem JS.
+=================================================================== */
+
+/* ---------- Cabeçalho da seção ---------- */
+#view-publicacoes .section-heading {
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(90deg, rgba(232, 193, 106, 0.4), rgba(212, 175, 90, 0.08) 55%, transparent) bottom / 100% 1px no-repeat;
+}
+
+#view-publicacoes .section-heading::after {
+  width: 84px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff0c4, #d4af5a, transparent);
+  box-shadow: 0 0 12px rgba(246, 220, 155, 0.5);
+}
+
+#view-publicacoes .section-heading h2 {
+  gap: 12px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 500;
+  color: #fbf4e3;
+}
+
+/* Ícone da seção dentro de um selo dourado */
+#view-publicacoes .section-heading h2 .icon {
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 12px;
+  color: #1a1308;
+  stroke: #1a1308;
+  background: linear-gradient(150deg, #fff0c4 0%, #f2cf7c 30%, #d4af5a 65%, #9a7a31 100%);
+  border: 1px solid rgba(255, 244, 210, 0.6);
+  box-shadow: 0 6px 18px rgba(212, 175, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Contagem vira uma etiqueta */
+#view-publicacoes .section-heading span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #e8c16a;
+  background: rgba(212, 175, 90, 0.1);
+  border: 1px solid rgba(212, 175, 90, 0.28);
+}
+
+#view-publicacoes .section-heading span:empty { display: none; }
+
+/* ---------- Grade ---------- */
+#postsGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ---------- Card ---------- */
+#postsGrid .campaign-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(232, 193, 106, 0.22);
+  background:
+    radial-gradient(ellipse 300px 180px at 100% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 45%),
+    rgba(14, 12, 17, 0.9);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+#postsGrid .campaign-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 193, 106, 0.5);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.5), 0 0 46px rgba(212, 175, 90, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* A foto vira a capa do card (sobe para o topo, de ponta a ponta) */
+#postsGrid .card-gallery {
+  order: -1;
+  border-radius: 0;
+  background: #0b090d;
+}
+
+#postsGrid .card-gallery::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(180deg, transparent, rgba(8, 6, 10, 0.78));
+  pointer-events: none;
+}
+
+#postsGrid .card-gallery-img {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: 0;
+}
+
+#postsGrid .campaign-card:hover .card-gallery-img { transform: scale(1.04); }
+
+/* Setas e bolinhas da galeria */
+#postsGrid .card-gallery-arrow {
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  color: #fff0c4;
+  background: rgba(10, 8, 12, 0.6);
+  border: 1px solid rgba(232, 193, 106, 0.4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#postsGrid .card-gallery-arrow:hover { background: rgba(212, 175, 90, 0.9); color: #1a1308; }
+
+#postsGrid .card-gallery-dots {
+  z-index: 2;
+  bottom: 12px;
+  gap: 6px;
+}
+
+#postsGrid .card-gallery-dot {
+  width: 7px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#postsGrid .card-gallery-dot.is-active {
+  width: 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff0c4, #d4af5a);
+  transform: none;
+}
+
+/* Categoria + título */
+#postsGrid .campaign-top { padding: 20px 22px 0; }
+
+#postsGrid .campaign-category {
+  padding: 5px 11px 5px 9px;
+  font-size: 10px;
+  color: #fbe7b0;
+  background: linear-gradient(135deg, rgba(232, 193, 106, 0.2), rgba(212, 175, 90, 0.07));
+  border-color: rgba(232, 193, 106, 0.36);
+}
+
+#postsGrid .campaign-title {
+  margin-top: 13px;
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.28;
+  color: #fbf4e3;
+}
+
+#postsGrid .campaign-card:hover .campaign-title { color: #f6dc9b; }
+
+/* Texto: tom areia mais legível, respiro maior */
+#postsGrid .campaign-desc {
+  padding: 12px 22px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #cdc3ab;
+  white-space: pre-line;
+}
+
+/* Data + botões ficam sempre no rodapé: os botões alinham entre os cards */
+#postsGrid .campaign-meta {
+  margin: auto 22px 0;
+  padding: 14px 0 0;
+  border-top: 0;
+  background: linear-gradient(90deg, rgba(232, 193, 106, 0.32), rgba(255, 255, 255, 0.05) 60%, transparent) top / 100% 1px no-repeat;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: #a6893f;
+}
+
+#postsGrid .campaign-desc + .campaign-meta,
+#postsGrid .campaign-top + .campaign-meta { margin-top: 18px; }
+
+#postsGrid .campaign-desc { margin-bottom: 18px; }
+
+/* ---------- Botões ---------- */
+#postsGrid .campaign-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 14px 22px 22px;
+}
+
+#postsGrid .btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  /* Principal: ouro metálico */
+  color: #1a1308;
+  background: linear-gradient(180deg, #fbe7b0 0%, #e8c16a 28%, #d4af5a 70%, #b38a33 100%);
+  border: 1px solid rgba(255, 244, 210, 0.45);
+  box-shadow: 0 10px 22px rgba(212, 175, 90, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 88, 20, 0.22);
+}
+
+#postsGrid .btn-whatsapp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 28px rgba(212, 175, 90, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(120, 88, 20, 0.22);
+}
+
+#postsGrid .btn-whatsapp:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+/* "Ver plataforma" ganha uma setinha */
+#postsGrid .btn-whatsapp:not([href*="wa.me"])::after {
+  content: "↗";
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* WhatsApp: verde da marca, com bolinha de "online" */
+#postsGrid .btn-whatsapp[href*="wa.me"] {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 60, 30, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #34df93 0%, #1fb872 55%, #148a55 100%);
+  border-color: rgba(190, 255, 224, 0.35);
+  box-shadow: 0 10px 22px rgba(34, 192, 122, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 70, 36, 0.25);
+}
+
+#postsGrid .btn-whatsapp[href*="wa.me"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eafff3;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 10px rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
+#postsGrid .btn-whatsapp[href*="wa.me"]:hover {
+  box-shadow: 0 14px 28px rgba(34, 192, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 70, 36, 0.25);
+}
+
+/* Aviso quando não há publicações */
+#postsGrid .empty-state { grid-column: 1 / -1; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 900px) {
+  #postsGrid { gap: 18px; }
+}
+
+@media (max-width: 600px) {
+  #view-publicacoes .section-heading { gap: 10px; }
+  #view-publicacoes .section-heading h2 { font-size: 21px; }
+  #view-publicacoes .section-heading h2 .icon { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
+
+  #postsGrid { grid-template-columns: 1fr; gap: 18px; }
+  #postsGrid .campaign-card { border-radius: 20px; }
+  #postsGrid .card-gallery-img { aspect-ratio: 16 / 10; }
+  #postsGrid .campaign-top { padding: 18px 18px 0; }
+  #postsGrid .campaign-desc { padding: 10px 18px 0; font-size: 14.5px; }
+  #postsGrid .campaign-meta { margin-left: 18px; margin-right: 18px; }
+  /* Botões lado a lado só se couberem; senão empilham, com área de toque grande */
+  #postsGrid .campaign-actions { padding: 14px 18px 18px; grid-template-columns: 1fr; }
+  #postsGrid .btn-whatsapp { min-height: 50px; font-size: 14px; }
+}
+
+@media (min-width: 420px) and (max-width: 600px) {
+  #postsGrid .campaign-actions { grid-template-columns: 1fr 1fr; }
+  #postsGrid .btn-whatsapp { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #postsGrid .campaign-card,
+  #postsGrid .btn-whatsapp,
+  #postsGrid .card-gallery-img { transition: none; }
+}
