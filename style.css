@@ -4481,3 +4481,324 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
   flex-shrink: 0;
 }
+
+
+/* ===================================================================
+   TUTORIAIS — REFINAMENTO DE DESIGN, VISUAL E CORES (desktop + celular)
+   Mesma identidade (preto quente + dourado), mantendo o vermelho do
+   YouTube só no botão e no play. Escopado em #view-tutoriais /
+   #tutorialsGrid. Não precisa mexer em HTML nem JS.
+=================================================================== */
+
+/* ---------- Cabeçalho da seção ---------- */
+#view-tutoriais .section-heading {
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(90deg, rgba(232, 193, 106, 0.4), rgba(212, 175, 90, 0.08) 55%, transparent) bottom / 100% 1px no-repeat;
+}
+
+#view-tutoriais .section-heading::after {
+  width: 84px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff0c4, #d4af5a, transparent);
+  box-shadow: 0 0 12px rgba(246, 220, 155, 0.5);
+}
+
+#view-tutoriais .section-heading h2 {
+  gap: 12px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 500;
+  color: #fbf4e3;
+}
+
+#view-tutoriais .section-heading h2 .icon {
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 12px;
+  color: #1a1308;
+  stroke: #1a1308;
+  background: linear-gradient(150deg, #fff0c4 0%, #f2cf7c 30%, #d4af5a 65%, #9a7a31 100%);
+  border: 1px solid rgba(255, 244, 210, 0.6);
+  box-shadow: 0 6px 18px rgba(212, 175, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+#view-tutoriais .section-heading span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #e8c16a;
+  background: rgba(212, 175, 90, 0.1);
+  border: 1px solid rgba(212, 175, 90, 0.28);
+}
+
+#view-tutoriais .section-heading span:empty { display: none; }
+
+/* ---------- Grade ---------- */
+#tutorialsGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ---------- Card ---------- */
+#tutorialsGrid .campaign-card {
+  container-type: inline-size;
+  container-name: tut;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(232, 193, 106, 0.22);
+  background:
+    radial-gradient(ellipse 300px 180px at 100% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 45%),
+    rgba(14, 12, 17, 0.9);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+#tutorialsGrid .campaign-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 193, 106, 0.5);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.5), 0 0 46px rgba(212, 175, 90, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Espaço lateral único (--pad), que acompanha a largura do card */
+#tutorialsGrid .campaign-card > * { --pad: clamp(16px, 6.2cqw, 26px); }
+
+/* ---------- Capa (miniatura do vídeo) ---------- */
+#tutorialsGrid .tutorial-thumb {
+  order: -1;
+  border: 0;
+  border-radius: 0;
+  background: #0b090d;
+}
+
+#tutorialsGrid .tutorial-thumb img {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
+}
+
+#tutorialsGrid .campaign-card:hover .tutorial-thumb img { transform: scale(1.05); }
+
+#tutorialsGrid .tutorial-play {
+  background:
+    linear-gradient(180deg, rgba(8, 6, 10, 0.1), rgba(8, 6, 10, 0.1) 45%, rgba(8, 6, 10, 0.72));
+  transition: background 0.25s var(--ease);
+}
+
+#tutorialsGrid .campaign-card:hover .tutorial-play {
+  background: linear-gradient(180deg, rgba(8, 6, 10, 0.2), rgba(8, 6, 10, 0.2) 45%, rgba(8, 6, 10, 0.8));
+}
+
+/* Botão de play redondo, vermelho do YouTube */
+#tutorialsGrid .tutorial-play .icon { display: none; }
+
+#tutorialsGrid .tutorial-play::before {
+  content: "";
+  width: clamp(54px, 17cqw, 70px);
+  height: clamp(54px, 17cqw, 70px);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff3b5c, #e0002b 70%, #b30022);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 12px 30px rgba(255, 0, 51, 0.45),
+    0 0 0 7px rgba(255, 255, 255, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+#tutorialsGrid .tutorial-play::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(18px, 5.6cqw, 23px);
+  height: clamp(20px, 6.4cqw, 26px);
+  margin: calc(clamp(20px, 6.4cqw, 26px) / -2) 0 0 calc(clamp(18px, 5.6cqw, 23px) / -2 + 2px);
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 2px 3px rgba(120, 0, 20, 0.4));
+  transition: transform 0.25s var(--ease);
+}
+
+#tutorialsGrid .campaign-card:hover .tutorial-play::before {
+  transform: scale(1.1);
+  box-shadow: 0 16px 38px rgba(255, 0, 51, 0.55), 0 0 0 10px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+#tutorialsGrid .campaign-card:hover .tutorial-play::after { transform: scale(1.1); }
+
+/* ---------- Categoria + título ---------- */
+#tutorialsGrid .campaign-card > div:first-child {
+  padding: clamp(16px, 5.4cqw, 24px) var(--pad) 0;
+}
+
+#tutorialsGrid .campaign-category {
+  gap: 7px;
+  padding: 5px clamp(10px, 3.4cqw, 13px) 5px clamp(8px, 2.8cqw, 10px);
+  font-size: clamp(9.5px, 2.9cqw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fbe7b0;
+  background:
+    linear-gradient(135deg, rgba(246, 220, 155, 0.24), rgba(212, 175, 90, 0.07)),
+    rgba(20, 16, 10, 0.5);
+  border: 1px solid rgba(232, 193, 106, 0.42);
+  box-shadow: 0 4px 14px rgba(212, 175, 90, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+#tutorialsGrid .campaign-category::before {
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff6e0, #e8c16a);
+  box-shadow: 0 0 8px 2px rgba(246, 220, 155, 0.65);
+}
+
+#tutorialsGrid .campaign-title {
+  position: relative;
+  margin: 14px 0 0;
+  padding-bottom: clamp(12px, 3.8cqw, 16px);
+  font-size: clamp(18px, 6.2cqw, 25px);
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: #fff6e0;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(212, 175, 90, 0.18);
+}
+
+#tutorialsGrid .campaign-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff0c4, #d4af5a 60%, rgba(212, 175, 90, 0));
+  box-shadow: 0 0 12px rgba(246, 220, 155, 0.5);
+  transition: width 0.3s var(--ease);
+}
+
+#tutorialsGrid .campaign-card:hover .campaign-title { color: #f6dc9b; }
+#tutorialsGrid .campaign-card:hover .campaign-title::after { width: 84px; }
+
+/* ---------- Descrição: painel de leitura ---------- */
+#tutorialsGrid .campaign-desc {
+  position: relative;
+  margin: 2px var(--pad) 0;
+  padding: clamp(11px, 3.4cqw, 15px) clamp(12px, 3.8cqw, 17px) clamp(11px, 3.4cqw, 15px) clamp(14px, 4.2cqw, 19px);
+  font-size: clamp(14px, 4.15cqw, 16px);
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  color: #d9cfb8;
+  max-width: 62ch;
+  background: linear-gradient(90deg, rgba(232, 193, 106, 0.075), rgba(255, 255, 255, 0.018) 70%, transparent);
+  border-radius: 6px 14px 14px 6px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+#tutorialsGrid .campaign-desc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f6dc9b, rgba(212, 175, 90, 0.25));
+}
+
+#tutorialsGrid .campaign-desc:empty { display: none; }
+
+/* ---------- Data (sempre no rodapé, com ícone) ---------- */
+#tutorialsGrid .campaign-meta {
+  margin: auto var(--pad) 0;
+  padding-top: clamp(12px, 3.6cqw, 16px);
+  border-top: 0;
+  background: linear-gradient(90deg, rgba(232, 193, 106, 0.32), rgba(255, 255, 255, 0.05) 60%, transparent) top / 100% 1px no-repeat;
+  font-size: clamp(11px, 3.2cqw, 12.5px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #c9a85c;
+}
+
+#tutorialsGrid .campaign-desc + .campaign-meta,
+#tutorialsGrid .tutorial-thumb + .campaign-meta,
+#tutorialsGrid .campaign-card > div:first-child + .campaign-meta { margin-top: 20px; }
+
+#tutorialsGrid .campaign-meta span:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#tutorialsGrid .campaign-meta span:not(:empty)::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(135deg, #fff0c4, #d4af5a);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Botão "Assistir no YouTube" ---------- */
+#tutorialsGrid .btn-youtube {
+  width: auto;
+  align-self: stretch;
+  margin: clamp(12px, 3.8cqw, 16px) var(--pad) var(--pad);
+  min-height: clamp(46px, 13cqw, 52px);
+  padding: 10px 16px;
+  gap: 9px;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: clamp(13px, 3.9cqw, 14.5px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(120, 0, 20, 0.4);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #ff3b5c 0%, #ff0033 55%, #cc0028 100%);
+  border: 1px solid rgba(255, 190, 200, 0.4);
+  box-shadow: 0 10px 22px rgba(255, 0, 51, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(110, 0, 20, 0.25);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), filter 0.18s var(--ease);
+}
+
+#tutorialsGrid .btn-youtube .icon { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(110, 0, 20, 0.35)); }
+
+#tutorialsGrid .btn-youtube:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 28px rgba(255, 0, 51, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(110, 0, 20, 0.25);
+}
+
+#tutorialsGrid .btn-youtube:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+#tutorialsGrid .empty-state { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  #view-tutoriais .section-heading { gap: 10px; }
+  #view-tutoriais .section-heading h2 { font-size: 21px; }
+  #view-tutoriais .section-heading h2 .icon { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
+  #tutorialsGrid { grid-template-columns: 1fr; gap: 18px; }
+  #tutorialsGrid .campaign-card { border-radius: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tutorialsGrid .campaign-card,
+  #tutorialsGrid .btn-youtube,
+  #tutorialsGrid .tutorial-thumb img,
+  #tutorialsGrid .tutorial-play::before,
+  #tutorialsGrid .tutorial-play::after,
+  #tutorialsGrid .campaign-title::after { transition: none; }
+}
