@@ -4364,9 +4364,9 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 /* ---------- Grade ---------- */
 #postsGrid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
-  gap: 14px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 18px;
+  align-items: stretch;
 }
 
 /* o botão flutuante "Baixe o App" não cobre mais o último card */
@@ -4374,13 +4374,14 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 /* ---------- Card ---------- */
 #postsGrid .campaign-card.post-card {
-  --thumb: 112px;
+  --thumb: 150px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px 14px;
-  padding: 14px;
+  grid-template-rows: 1fr auto;
+  gap: 16px 20px;
+  padding: 20px;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 22px;
   border-color: transparent;
   background:
     radial-gradient(ellipse 260px 140px at 100% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
@@ -4402,11 +4403,11 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   transition: filter 0.25s var(--ease);
 }
 
-#postsGrid .campaign-card.is-latest::after {
+#postsGrid .campaign-card.is-new::after {
   background: linear-gradient(155deg, rgba(255, 240, 196, 0.85), rgba(212, 175, 90, 0.28) 45%, rgba(212, 175, 90, 0.16) 65%, rgba(246, 220, 155, 0.55));
 }
 
-#postsGrid .campaign-card.is-latest {
+#postsGrid .campaign-card.is-new {
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), 0 0 36px rgba(212, 175, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -4425,7 +4426,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   align-self: start;
   width: var(--thumb);
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
+  border-radius: 18px;
   border: 1px solid rgba(232, 193, 106, 0.24);
   background:
     radial-gradient(ellipse 80% 90% at 50% 45%, rgba(232, 193, 106, 0.1), transparent 70%),
@@ -4437,7 +4438,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   height: 100%;
   aspect-ratio: auto;
   object-fit: contain;
-  padding: 6px;
+  padding: 8px;
   box-sizing: border-box;
   border: 0;
   border-radius: 0;
@@ -4480,9 +4481,9 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 #postsGrid .campaign-category {
   gap: 6px;
-  padding: 4px 10px 4px 8px;
+  padding: 5px 11px 5px 9px;
   max-width: 100%;
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #fbe7b0;
@@ -4500,19 +4501,54 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   box-shadow: 0 0 6px 1px rgba(246, 220, 155, 0.6);
 }
 
-#postsGrid .post-new {
-  padding: 4px 9px;
+#postsGrid .post-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* NOVO: ouro brilhante */
+#postsGrid .post-badge.is-new {
   color: #1a1308;
   background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
   border: 1px solid rgba(255, 244, 210, 0.7);
-  box-shadow: 0 0 14px rgba(246, 220, 155, 0.3);
+  box-shadow: 0 0 16px rgba(246, 220, 155, 0.35);
 }
+
+/* RECENTE: verde suave */
+#postsGrid .post-badge.is-recent {
+  color: #8df0bd;
+  background: rgba(34, 192, 122, 0.12);
+  border: 1px solid rgba(52, 223, 147, 0.4);
+}
+
+/* ANTIGO: cinza discreto */
+#postsGrid .post-badge.is-old {
+  color: #a79f8c;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#postsGrid .post-badge.is-new::before,
+#postsGrid .post-badge.is-recent::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* post antigo: miniatura levemente apagada */
+#postsGrid .post-card.is-old .card-gallery-img { opacity: 0.8; }
 
 #postsGrid .post-date {
   display: inline-flex;
@@ -4520,7 +4556,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   gap: 6px;
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #c9a85c;
@@ -4537,8 +4573,8 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 #postsGrid .campaign-title {
-  margin: 9px 0 0;
-  font-size: clamp(16.5px, 1.5vw, 19px);
+  margin: 12px 0 0;
+  font-size: clamp(19px, 1.8vw, 23px);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -4551,17 +4587,17 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 /* Descrição: recolhida em 3 linhas, com barra dourada na lateral */
 #postsGrid .campaign-desc {
   position: relative;
-  margin: 7px 0 0;
-  padding: 1px 0 1px 11px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #d1c7b0;
+  margin: 10px 0 0;
+  padding: 1px 0 1px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d9cfb8;
   white-space: pre-line;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
   overflow: hidden;
 }
 
@@ -4571,8 +4607,8 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   left: 0;
   top: 2px;
   bottom: 2px;
-  width: 2px;
-  border-radius: 2px;
+  width: 3px;
+  border-radius: 3px;
   background: linear-gradient(180deg, #f6dc9b, rgba(212, 175, 90, 0.2));
 }
 
@@ -4586,12 +4622,12 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 #postsGrid .post-more {
-  margin: 4px 0 0 11px;
+  margin: 6px 0 0 14px;
   padding: 4px 0;
   border: 0;
   background: none;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #e8c16a;
   cursor: pointer;
@@ -4606,7 +4642,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 #postsGrid .campaign-actions {
   grid-column: 1 / -1;
   display: flex;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   padding: 0;
 }
@@ -4617,12 +4653,12 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 42px;
-  padding: 8px 12px;
-  border-radius: 12px;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -4649,8 +4685,8 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 #postsGrid .btn-whatsapp[href*="wa.me"]::before {
   content: "";
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   background: #fff;
   filter: drop-shadow(0 1px 2px rgba(0, 60, 30, 0.35));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -4664,12 +4700,12 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   #view-publicacoes .section-heading h2 { font-size: 21px; }
   #view-publicacoes .section-heading h2 .icon { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
 
-  #postsGrid { grid-template-columns: 1fr; gap: 12px; }
-  #postsGrid .campaign-card.post-card { --thumb: 88px; padding: 12px; gap: 11px 12px; border-radius: 16px; }
-  #postsGrid .card-gallery { border-radius: 12px; }
-  #postsGrid .campaign-title { font-size: 17px; }
-  #postsGrid .campaign-desc { font-size: 13.5px; }
-  #postsGrid .btn-whatsapp { min-height: 44px; font-size: 13.5px; }
+  #postsGrid { grid-template-columns: 1fr; gap: 14px; }
+  #postsGrid .campaign-card.post-card { --thumb: 108px; padding: 16px; gap: 14px 14px; border-radius: 20px; }
+  #postsGrid .card-gallery { border-radius: 16px; }
+  #postsGrid .campaign-title { font-size: 19px; margin-top: 10px; }
+  #postsGrid .campaign-desc { font-size: 14.5px; -webkit-line-clamp: 3; line-clamp: 3; }
+  #postsGrid .btn-whatsapp { min-height: 50px; font-size: 14.5px; }
 }
 
 /* botões estreitos: "Chamar no WhatsApp" vira só "WhatsApp" */
@@ -4682,7 +4718,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 @media (max-width: 380px) {
-  #postsGrid .campaign-card.post-card { --thumb: 76px; }
+  #postsGrid .campaign-card.post-card { --thumb: 88px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
