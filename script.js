@@ -700,41 +700,56 @@ function renderPosts(postsObj) {
     return;
   }
 
-  entries.forEach((p) => postsGridEl.appendChild(buildPostCard(p)));
+  entries.forEach((p, i) => postsGridEl.appendChild(buildPostCard(p, i === 0 && entries.length > 1)));
 }
 
-function buildPostCard(p) {
+function buildPostCard(p, isLatest) {
   const card = document.createElement("article");
-  card.className = "campaign-card";
 
   const images = p.images || (p.imageUrl ? [p.imageUrl] : []);
   const categoryLabel = POST_CATEGORY_LABELS[p.category] || p.category || "PUBLICAÇÃO";
   const date = p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "";
+  const desc = p.description || "";
+  // Texto longo fica recolhido em 3 linhas, com botão "Ver mais".
+  const isLongDesc = desc.length > 120 || desc.split("\n").length > 3;
+
+  card.className = "campaign-card post-card"
+    + (images.length ? " has-media" : "")
+    + (isLatest ? " is-latest" : "");
 
   card.innerHTML = `
-    <div class="campaign-top">
-      <div>
-        <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
-        <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
-      </div>
-    </div>
-
     ${buildGalleryHtml(`post-${p.id}`, images, p.title)}
 
-    <p class="campaign-desc">${escapeHtml(p.description || "")}</p>
-
-    <div class="campaign-meta">
-      <span>${escapeHtml(date)}</span>
+    <div class="post-body">
+      <div class="post-head">
+        <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
+        ${isLatest ? `<span class="post-new">Novo</span>` : ""}
+        ${date ? `<span class="post-date">${escapeHtml(date)}</span>` : ""}
+      </div>
+      <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
+      <p class="campaign-desc">${escapeHtml(desc)}</p>
+      ${isLongDesc ? `<button type="button" class="post-more" aria-expanded="false">Ver mais</button>` : ""}
     </div>
 
     <div class="campaign-actions">
       ${p.redirectLink ? `<a class="btn-whatsapp" href="${escapeHtml(safeUrl(p.redirectLink))}" target="_blank" rel="noopener">Ver plataforma</a>` : ""}
-      <a class="btn-whatsapp" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn-whatsapp" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener"><span><span class="lbl-long">Chamar no </span>WhatsApp</span></a>
     </div>
   `;
 
   return card;
 }
+
+// "Ver mais / Ver menos" na descrição das publicações
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".post-more");
+  if (!btn) return;
+  const card = btn.closest(".post-card");
+  if (!card) return;
+  const open = card.classList.toggle("is-open");
+  btn.textContent = open ? "Ver menos" : "Ver mais";
+  btn.setAttribute("aria-expanded", String(open));
+});
 
 /* ---------- Tutoriais (YouTube) ---------- */
 
