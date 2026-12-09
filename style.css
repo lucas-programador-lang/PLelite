@@ -4825,16 +4825,16 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 /* ===================================================================
    Início — cards de métricas (redesign)
-   Escopado em .metrics-grid para não afetar os cards do sorteio.
+   Escopado em #metricsGrid (só o Início).
    Borda em degradê dourado, brilho de canto, ícone em selo, marca d'água
    e reflexo no hover.
 =================================================================== */
-.metrics-grid {
+#metricsGrid {
   gap: clamp(14px, 1.6vw, 22px);
   margin-bottom: 44px;
 }
 
-.metrics-grid > .metric-card {
+#metricsGrid > .metric-card {
   --mc-glow: rgba(212, 175, 90, 0.16);
   isolation: isolate;
   display: flex;
@@ -4858,7 +4858,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 /* Borda em degradê (anel de 1px com máscara) — brilha em cima e some embaixo */
-.metrics-grid > .metric-card::before {
+#metricsGrid > .metric-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -4882,7 +4882,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 /* Reflexo diagonal que cruza o card no hover */
-.metrics-grid > .metric-card::after {
+#metricsGrid > .metric-card::after {
   content: "";
   position: absolute;
   top: 0;
@@ -4896,7 +4896,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   z-index: 1;
 }
 
-.metrics-grid > .metric-card:hover {
+#metricsGrid > .metric-card:hover {
   transform: translateY(-4px);
   box-shadow:
     0 26px 48px rgba(0, 0, 0, 0.5),
@@ -4905,7 +4905,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
     inset 0 -18px 30px rgba(0, 0, 0, 0.22);
 }
 
-.metrics-grid > .metric-card:hover::after { left: 120%; }
+#metricsGrid > .metric-card:hover::after { left: 120%; }
 
 /* Marca d'água do ícone, grande e quase invisível, no canto */
 .metric-watermark {
@@ -4924,7 +4924,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
 }
 
-.metrics-grid > .metric-card:hover .metric-watermark {
+#metricsGrid > .metric-card:hover .metric-watermark {
   opacity: 0.13;
   transform: rotate(-6deg) scale(1.06);
 }
@@ -4958,7 +4958,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 .metric-icon .icon { width: 19px; height: 19px; stroke-width: 1.7; }
 
-.metrics-grid > .metric-card:hover .metric-icon {
+#metricsGrid > .metric-card:hover .metric-icon {
   transform: scale(1.06) rotate(-4deg);
   box-shadow:
     0 8px 18px rgba(0, 0, 0, 0.4),
@@ -4966,7 +4966,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.metrics-grid .metric-label {
+#metricsGrid .metric-label {
   margin: 0;
   gap: 0;
   font-size: 11px;
@@ -4977,9 +4977,9 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 /* O pontinho antigo some: o ícone assume o papel */
-.metrics-grid .metric-label::before { display: none; }
+#metricsGrid .metric-label::before { display: none; }
 
-.metrics-grid .metric-value {
+#metricsGrid .metric-value {
   position: relative;
   z-index: 3;
   font-size: clamp(28px, 2.7vw, 36px);
@@ -4990,7 +4990,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 /* Filete dourado curto sobre o valor */
-.metrics-grid .metric-value::before {
+#metricsGrid .metric-value::before {
   content: "";
   display: block;
   width: 34px;
@@ -5009,25 +5009,25 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 .metric-card--camp   { --mc-glow: rgba(98, 196, 147, 0.12); }
 
 @media (max-width: 900px) {
-  .metrics-grid > .metric-card { min-height: 136px; }
+  #metricsGrid > .metric-card { min-height: 136px; }
 }
 
 @media (max-width: 520px) {
-  .metrics-grid > .metric-card {
+  #metricsGrid > .metric-card {
     min-height: 0;
     padding: 18px 18px 20px;
     border-radius: 18px;
   }
   .metric-icon { width: 34px; height: 34px; border-radius: 10px; }
-  .metrics-grid .metric-value { font-size: 30px; }
+  #metricsGrid .metric-value { font-size: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .metrics-grid > .metric-card,
-  .metrics-grid > .metric-card::after,
+  #metricsGrid > .metric-card,
+  #metricsGrid > .metric-card::after,
   .metric-watermark,
   .metric-icon { transition: none; }
-  .metrics-grid > .metric-card:hover { transform: none; }
+  #metricsGrid > .metric-card:hover { transform: none; }
 }
 
 
@@ -5450,4 +5450,451 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   #postsGrid .campaign-actions { padding: 16px 18px 20px; }
   #postsGrid .campaign-actions::before { left: 18px; right: 18px; }
   #postsGrid .btn-whatsapp { min-height: 52px; }
+}
+
+
+/* ===================================================================
+   Sorteio — redesign (grade própria #raffleInfo / .raffle-grid)
+   • Valor arrecadado em destaque (cartão largo)
+   • Data e resultado lado a lado
+   • Elegibilidade como faixa com status e botão de ação
+   • Participantes e patrocinados com contagem e "avatares"
+   • Regras em lista numerada
+   Computador: 4 colunas · Tablet e celular: 2 colunas
+=================================================================== */
+
+.raffle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-bottom: 40px;
+}
+
+.raffle-grid > .empty-state { grid-column: 1 / -1; }
+
+/* ---------- Card base ---------- */
+.raffle-card {
+  --rc: 212, 175, 90;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 260px 150px at 100% 0%, rgba(var(--rc), 0.14), transparent 72%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 55%),
+    linear-gradient(180deg, #17131b, #0e0c11);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.2);
+  animation: panelBlockIn 0.45s var(--ease) backwards;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+/* borda em degradê (anel de 1px com máscara) */
+.raffle-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(var(--rc), 0.8) 0%,
+    rgba(var(--rc), 0.26) 30%,
+    rgba(var(--rc), 0.07) 62%,
+    rgba(var(--rc), 0.3) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .raffle-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 26px 48px rgba(0, 0, 0, 0.5),
+      0 0 44px rgba(var(--rc), 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -18px 30px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.raffle-grid > .raffle-card:nth-child(1) { animation-delay: 0.02s; }
+.raffle-grid > .raffle-card:nth-child(2) { animation-delay: 0.06s; }
+.raffle-grid > .raffle-card:nth-child(3) { animation-delay: 0.1s; }
+.raffle-grid > .raffle-card:nth-child(4) { animation-delay: 0.14s; }
+.raffle-grid > .raffle-card:nth-child(5) { animation-delay: 0.18s; }
+.raffle-grid > .raffle-card:nth-child(6) { animation-delay: 0.22s; }
+.raffle-grid > .raffle-card:nth-child(7) { animation-delay: 0.26s; }
+
+/* ---------- Posição na grade (computador) ---------- */
+.raffle-card--fund        { grid-column: span 2; min-height: 168px; }
+.raffle-card--date,
+.raffle-card--result      { grid-column: span 1; min-height: 168px; }
+.raffle-card--eligibility { grid-column: 1 / -1; }
+.raffle-card--people      { grid-column: span 2; }
+.raffle-card--rules       { grid-column: 1 / -1; }
+
+/* ---------- Cabeçalho do card ---------- */
+.raffle-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.raffle-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--gold-bright);
+  background:
+    linear-gradient(145deg, rgba(246, 220, 155, 0.22), rgba(212, 175, 90, 0.05)),
+    rgba(212, 175, 90, 0.06);
+  border: 1px solid rgba(212, 175, 90, 0.34);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.raffle-icon .icon { width: 18px; height: 18px; stroke-width: 1.7; }
+
+.raffle-label {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.raffle-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  min-width: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1308;
+  background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* marca d'água do presente no cartão principal */
+.raffle-watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -18px;
+  width: 128px;
+  height: 128px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.1;
+  opacity: 0.07;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Valores ---------- */
+.raffle-value {
+  position: relative;
+  z-index: 3;
+  display: block;
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(180deg, #fff3d1, var(--gold-bright) 45%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(212, 175, 90, 0.22));
+}
+
+.raffle-value--big { font-size: clamp(38px, 4.2vw, 56px); letter-spacing: -0.025em; }
+
+.raffle-value::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.85;
+}
+
+/* "A definir" / "Ainda não realizado": discreto, sem brilho */
+.raffle-value.is-pending {
+  font-size: clamp(18px, 1.7vw, 22px);
+  background: none;
+  -webkit-text-fill-color: var(--text-muted);
+  color: var(--text-muted);
+  filter: none;
+}
+.raffle-value.is-pending::before { opacity: 0.4; }
+
+.raffle-value.is-winner { font-size: clamp(24px, 2.2vw, 30px); }
+
+/* ---------- Elegibilidade ---------- */
+.raffle-card--eligibility.is-eligible     { --rc: 98, 196, 147; }
+.raffle-card--eligibility.is-not-eligible { --rc: 234, 106, 80; }
+
+.raffle-eligibility {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.raffle-eligibility-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.raffle-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: rgb(var(--rc));
+  background: rgba(var(--rc), 0.12);
+  border: 1px solid rgba(var(--rc), 0.45);
+}
+
+.raffle-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+}
+
+.raffle-card--eligibility .raffle-note {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #ddd5c1;
+  opacity: 1;
+}
+
+.raffle-eligibility-action { flex-shrink: 0; }
+
+.raffle-join-btn,
+.raffle-joined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.raffle-join-btn .icon,
+.raffle-joined .icon { width: 18px; height: 18px; }
+
+.raffle-join-btn {
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 60, 30, 0.35);
+  border: 1px solid rgba(190, 255, 224, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #34df93 0%, #1fb872 55%, #148a55 100%);
+  box-shadow: 0 8px 20px rgba(34, 192, 122, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), filter 0.18s var(--ease);
+}
+.raffle-join-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(34, 192, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.raffle-join-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.raffle-join-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+.raffle-joined {
+  color: #8df0bd;
+  background: linear-gradient(180deg, #14392a, #0d281e);
+  border: 1px solid rgba(52, 223, 147, 0.5);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Pessoas ---------- */
+.raffle-body {
+  position: relative;
+  z-index: 3;
+  margin-top: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e6dfcd;
+  overflow-wrap: anywhere;
+}
+
+.raffle-people { display: flex; flex-wrap: wrap; gap: 9px; }
+
+.raffle-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 5px 15px 5px 5px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gold-bright);
+  background: rgba(212, 175, 90, 0.1);
+  border: 1px solid rgba(212, 175, 90, 0.3);
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+}
+
+.raffle-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1a1308;
+  background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.raffle-empty {
+  display: block;
+  padding: 16px;
+  border: 1px dashed rgba(212, 175, 90, 0.3);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* ---------- Regras ---------- */
+.raffle-text {
+  margin: 0;
+  padding: 13px 16px 13px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #e6dfcd;
+  background: linear-gradient(135deg, rgba(212, 175, 90, 0.09), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 3px 0 0 rgba(212, 175, 90, 0.85);
+}
+
+.raffle-rules {
+  list-style: none;
+  counter-reset: rule;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.raffle-rules li {
+  counter-increment: rule;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #e6dfcd;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.raffle-rules li::before {
+  content: counter(rule);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin-top: -1px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1308;
+  background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
+}
+
+/* ---------- Tablet (2 colunas) ---------- */
+@media (max-width: 1100px) {
+  .raffle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .raffle-card--fund { grid-column: 1 / -1; min-height: 150px; }
+  .raffle-card--date,
+  .raffle-card--result { min-height: 140px; }
+  .raffle-card--people { grid-column: 1 / -1; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 680px) {
+  .raffle-grid { gap: 12px; margin-bottom: 30px; }
+  .raffle-card { padding: 18px 16px 18px; gap: 16px; border-radius: 20px; }
+  .raffle-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .raffle-label { font-size: 10.5px; }
+  .raffle-card--fund { min-height: 140px; }
+  .raffle-card--date,
+  .raffle-card--result { min-height: 130px; }
+  .raffle-value--big { font-size: 42px; }
+  .raffle-eligibility { flex-direction: column; align-items: stretch; gap: 14px; }
+  .raffle-eligibility-info { flex-basis: auto; }
+  .raffle-eligibility-action { width: 100%; }
+  .raffle-join-btn,
+  .raffle-joined { width: 100%; min-height: 50px; }
+  .raffle-person { font-size: 14px; }
+  .raffle-rules li { padding: 11px 13px; font-size: 14.5px; }
+}
+
+/* telas muito estreitas: data e resultado um embaixo do outro */
+@media (max-width: 380px) {
+  .raffle-card--date,
+  .raffle-card--result { grid-column: 1 / -1; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raffle-card { animation: none; transition: none; }
+  .raffle-join-btn { transition: none; }
 }
