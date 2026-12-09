@@ -4355,82 +4355,109 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 
 /* ===================================================================
-   PUBLICAÇÕES — LAYOUT COMPACTO (computador + celular)
-   Miniatura pequena ao lado do texto, descrição recolhida em 3 linhas
-   ("Ver mais"), data na linha da categoria e botões lado a lado.
-   Cada card agora ocupa uma fração da altura de antes e cabem 2 por
-   linha no computador. Escopado em #postsGrid.
+   PUBLICAÇÕES — CARDS PREMIUM (computador + celular)
+   • Cor de destaque pela idade do post: Novo (dourado), Recente
+     (verde), Antigo (cinza) — borda, brilho, faixa do topo e painel
+   • Etiqueta sobre a miniatura + tempo relativo ("há 1 mês")
+   • Descrição em painel de leitura, botões com brilho no hover
+   • Celular: miniatura + título em cima, texto e botões em largura total
+   Escopado em #postsGrid.
 =================================================================== */
 
-/* ---------- Grade ---------- */
 #postsGrid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 20px;
   align-items: stretch;
 }
 
 /* o botão flutuante "Baixe o App" não cobre mais o último card */
 #view-publicacoes { padding-bottom: 84px; }
 
+/* ---------- Cores por idade ---------- */
+#postsGrid .post-card { --accent: #e8c16a; --accent-rgb: 232, 193, 106; }
+#postsGrid .post-card.is-recent { --accent: #34df93; --accent-rgb: 52, 223, 147; }
+#postsGrid .post-card.is-old { --accent: #a39b88; --accent-rgb: 163, 155, 136; }
+
 /* ---------- Card ---------- */
 #postsGrid .campaign-card.post-card {
   --thumb: 150px;
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  gap: 16px 20px;
-  padding: 20px;
+  gap: 20px 24px;
+  padding: 24px;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 26px;
   border-color: transparent;
   background:
-    radial-gradient(ellipse 260px 140px at 100% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
+    radial-gradient(ellipse 360px 210px at 0% 0%, rgba(var(--accent-rgb), 0.13), transparent 70%),
+    radial-gradient(ellipse 300px 170px at 100% 100%, rgba(var(--accent-rgb), 0.05), transparent 70%),
     linear-gradient(170deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 45%),
-    rgba(14, 12, 17, 0.92);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    rgba(14, 12, 17, 0.95);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 #postsGrid .campaign-card.post-card.has-media {
   grid-template-columns: var(--thumb) minmax(0, 1fr);
 }
 
-/* Borda dourada em degradê */
-#postsGrid .campaign-card::after {
+/* filete de luz no topo, na cor do post */
+#postsGrid .post-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.95), transparent);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* borda em degradê, na cor do post */
+#postsGrid .campaign-card.post-card::after {
   opacity: 1;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(155deg, rgba(246, 220, 155, 0.5), rgba(212, 175, 90, 0.12) 40%, rgba(212, 175, 90, 0.08) 65%, rgba(246, 220, 155, 0.28));
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.55), rgba(var(--accent-rgb), 0.1) 40%, rgba(255, 255, 255, 0.05) 68%, rgba(var(--accent-rgb), 0.28));
+  z-index: 3;
   transition: filter 0.25s var(--ease);
 }
 
-#postsGrid .campaign-card.is-new::after {
-  background: linear-gradient(155deg, rgba(255, 240, 196, 0.85), rgba(212, 175, 90, 0.28) 45%, rgba(212, 175, 90, 0.16) 65%, rgba(246, 220, 155, 0.55));
-}
-
-#postsGrid .campaign-card.is-new {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), 0 0 36px rgba(212, 175, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+#postsGrid .campaign-card.post-card.is-new {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 48px rgba(232, 193, 106, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 @media (hover: hover) {
   #postsGrid .campaign-card.post-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 34px rgba(212, 175, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 54px rgba(var(--accent-rgb), 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.09);
   }
-  #postsGrid .campaign-card:hover::after { filter: brightness(1.3); }
+  #postsGrid .campaign-card.post-card:hover::after { filter: brightness(1.35); }
 }
 
-/* ---------- Miniatura (galeria) ---------- */
-#postsGrid .card-gallery {
+/* ---------- Miniatura + etiqueta ---------- */
+#postsGrid .post-media {
   grid-column: 1;
   grid-row: 1;
   align-self: start;
+  position: relative;
   width: var(--thumb);
+}
+
+#postsGrid .card-gallery {
+  width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 18px;
-  border: 1px solid rgba(232, 193, 106, 0.24);
+  border-radius: 22px;
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
   background:
-    radial-gradient(ellipse 80% 90% at 50% 45%, rgba(232, 193, 106, 0.1), transparent 70%),
-    linear-gradient(180deg, #14100b, #09070a);
+    radial-gradient(ellipse 80% 90% at 50% 45%, rgba(var(--accent-rgb), 0.18), transparent 70%),
+    linear-gradient(180deg, #16120c, #09070a);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 0 5px rgba(var(--accent-rgb), 0.06);
 }
 
 #postsGrid .card-gallery-img {
@@ -4445,43 +4472,105 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 #postsGrid .campaign-card:hover .card-gallery-img { transform: none; }
+#postsGrid .post-card.is-old .card-gallery-img { opacity: 0.82; }
 
 #postsGrid .card-gallery-arrow {
   z-index: 2;
-  width: 22px;
-  height: 22px;
-  font-size: 15px;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
   color: #fff0c4;
-  background: rgba(10, 8, 12, 0.68);
+  background: rgba(10, 8, 12, 0.7);
   border: 1px solid rgba(232, 193, 106, 0.4);
 }
-
-#postsGrid .card-gallery-prev { left: 4px; }
-#postsGrid .card-gallery-next { right: 4px; }
+#postsGrid .card-gallery-prev { left: 5px; }
+#postsGrid .card-gallery-next { right: 5px; }
 #postsGrid .card-gallery-arrow:hover { background: rgba(212, 175, 90, 0.92); color: #1a1308; }
 
-#postsGrid .card-gallery-dots { z-index: 2; bottom: 5px; gap: 4px; }
+#postsGrid .card-gallery-dots { z-index: 2; top: 9px; bottom: auto; gap: 4px; }
 #postsGrid .card-gallery-dot { width: 5px; height: 5px; background: rgba(255, 255, 255, 0.55); }
-#postsGrid .card-gallery-dot.is-active { width: 13px; border-radius: 999px; background: linear-gradient(90deg, #fff0c4, #d4af5a); transform: none; }
+#postsGrid .card-gallery-dot.is-active { width: 14px; border-radius: 999px; background: linear-gradient(90deg, #fff0c4, #d4af5a); transform: none; }
+
+/* Etiqueta de idade */
+#postsGrid .post-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#postsGrid .post-badge.is-new {
+  color: #1a1308;
+  background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
+  border: 1px solid rgba(255, 244, 210, 0.75);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(246, 220, 155, 0.4);
+}
+
+#postsGrid .post-badge.is-recent {
+  color: #8df0bd;
+  background: linear-gradient(180deg, #14392a, #0d281e);
+  border: 1px solid rgba(52, 223, 147, 0.5);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+#postsGrid .post-badge.is-old {
+  color: #b9b19d;
+  background: linear-gradient(180deg, #25221f, #1a1816);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+#postsGrid .post-badge.is-new::before,
+#postsGrid .post-badge.is-recent::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+  animation: postBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes postBadgePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}
+
+/* sobre a miniatura: fica "pendurada" na borda de baixo */
+#postsGrid .post-media .post-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  z-index: 4;
+}
 
 /* ---------- Texto ---------- */
 #postsGrid .post-body {
   grid-column: 1 / -1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
-
 #postsGrid .has-media > .post-body { grid-column: 2; grid-row: 1; }
 
 #postsGrid .post-head {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 8px 10px;
 }
 
 #postsGrid .campaign-category {
-  gap: 6px;
-  padding: 5px 11px 5px 9px;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
   max-width: 100%;
   font-size: 10.5px;
   font-weight: 700;
@@ -4501,55 +4590,6 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   box-shadow: 0 0 6px 1px rgba(246, 220, 155, 0.6);
 }
 
-#postsGrid .post-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* NOVO: ouro brilhante */
-#postsGrid .post-badge.is-new {
-  color: #1a1308;
-  background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
-  border: 1px solid rgba(255, 244, 210, 0.7);
-  box-shadow: 0 0 16px rgba(246, 220, 155, 0.35);
-}
-
-/* RECENTE: verde suave */
-#postsGrid .post-badge.is-recent {
-  color: #8df0bd;
-  background: rgba(34, 192, 122, 0.12);
-  border: 1px solid rgba(52, 223, 147, 0.4);
-}
-
-/* ANTIGO: cinza discreto */
-#postsGrid .post-badge.is-old {
-  color: #a79f8c;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-#postsGrid .post-badge.is-new::before,
-#postsGrid .post-badge.is-recent::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 6px currentColor;
-}
-
-/* post antigo: miniatura levemente apagada */
-#postsGrid .post-card.is-old .card-gallery-img { opacity: 0.8; }
-
 #postsGrid .post-date {
   display: inline-flex;
   align-items: center;
@@ -4558,40 +4598,65 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #c9a85c;
   white-space: nowrap;
 }
 
+/* cards com imagem: a data fica sempre numa linha própria, à esquerda */
+#postsGrid .has-media .post-date { flex-basis: 100%; margin-left: 0; }
+
 #postsGrid .post-date::before {
   content: "";
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   background: linear-gradient(135deg, #fff0c4, #d4af5a);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+#postsGrid .post-rel { font-weight: 500; color: rgba(201, 168, 92, 0.62); }
+
 #postsGrid .campaign-title {
-  margin: 12px 0 0;
-  font-size: clamp(19px, 1.8vw, 23px);
+  margin: 14px 0 0;
+  font-size: clamp(21px, 1.9vw, 26px);
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: #fff6e0;
   text-wrap: balance;
+  text-shadow: 0 2px 20px rgba(var(--accent-rgb), 0.22);
 }
 
 #postsGrid .campaign-card:hover .campaign-title { color: #f6dc9b; }
 
-/* Descrição: recolhida em 3 linhas, com barra dourada na lateral */
-#postsGrid .campaign-desc {
+/* Descrição: painel de leitura */
+#postsGrid .post-desc {
   position: relative;
-  margin: 10px 0 0;
-  padding: 1px 0 1px 14px;
+  margin-top: 16px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.09), rgba(255, 255, 255, 0.02) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#postsGrid .post-desc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb), 0.15));
+}
+
+#postsGrid .campaign-desc {
+  margin: 0;
+  padding: 0;
   font-size: 15px;
   line-height: 1.6;
-  color: #d9cfb8;
+  color: #ddd3bc;
   white-space: pre-line;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -4601,19 +4666,6 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   overflow: hidden;
 }
 
-#postsGrid .campaign-desc::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 2px;
-  bottom: 2px;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #f6dc9b, rgba(212, 175, 90, 0.2));
-}
-
-#postsGrid .campaign-desc:empty { display: none; }
-
 #postsGrid .post-card.is-open .campaign-desc {
   display: block;
   -webkit-line-clamp: unset;
@@ -4622,29 +4674,34 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 #postsGrid .post-more {
-  margin: 6px 0 0 14px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
+  margin: 10px 0 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.1);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #e8c16a;
+  color: #f1d58f;
   cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
+#postsGrid .post-card.is-recent .post-more { color: #8df0bd; }
+#postsGrid .post-card.is-old .post-more { color: #c4bca8; }
 #postsGrid .post-more::after { content: " ▾"; }
 #postsGrid .post-card.is-open .post-more::after { content: " ▴"; }
-#postsGrid .post-more:hover { color: #fff0c4; }
-#postsGrid .post-more:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+#postsGrid .post-more:hover { background: rgba(var(--accent-rgb), 0.2); }
+#postsGrid .post-more:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 
 /* ---------- Botões ---------- */
 #postsGrid .campaign-actions {
   grid-column: 1 / -1;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
-  padding: 0;
+  padding: 20px 0 0;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), rgba(255, 255, 255, 0.06) 60%, transparent) top / 100% 1px no-repeat;
 }
 
 #postsGrid .btn-whatsapp {
@@ -4654,44 +4711,70 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 50px;
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: 15px;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
   color: #1a1308;
-  background: linear-gradient(180deg, #fbe7b0 0%, #e8c16a 28%, #d4af5a 70%, #b38a33 100%);
+  background:
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) 160% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #fbe7b0 0%, #e8c16a 28%, #d4af5a 70%, #b38a33 100%);
   border: 1px solid rgba(255, 244, 210, 0.45);
-  box-shadow: 0 6px 16px rgba(212, 175, 90, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 88, 20, 0.2);
+  box-shadow: 0 8px 20px rgba(212, 175, 90, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 88, 20, 0.2);
+  transition: background-position 0.7s ease, transform 0.18s var(--ease), filter 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 
-#postsGrid .btn-whatsapp:hover { transform: translateY(-1px); filter: brightness(1.05); }
+#postsGrid .btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background-position: -60% 0, 0 0;
+  filter: brightness(1.05);
+  box-shadow: 0 12px 26px rgba(212, 175, 90, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(120, 88, 20, 0.2);
+}
+
 #postsGrid .btn-whatsapp:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 
-#postsGrid .btn-whatsapp:not([href*="wa.me"])::after { content: "↗"; font-size: 14px; line-height: 1; }
+#postsGrid .btn-whatsapp:not([href*="wa.me"])::after {
+  content: "↗";
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+#postsGrid .btn-whatsapp:not([href*="wa.me"]):hover::after { transform: translate(2px, -2px); }
 
 #postsGrid .btn-whatsapp[href*="wa.me"] {
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 60, 30, 0.35);
   background:
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%) 160% 0 / 250% 100% no-repeat,
     linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%),
     linear-gradient(135deg, #34df93 0%, #1fb872 55%, #148a55 100%);
   border-color: rgba(190, 255, 224, 0.35);
-  box-shadow: 0 6px 16px rgba(34, 192, 122, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 70, 36, 0.22);
+  box-shadow: 0 8px 20px rgba(34, 192, 122, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 70, 36, 0.22);
+}
+
+#postsGrid .btn-whatsapp[href*="wa.me"]:hover {
+  background-position: -60% 0, 0 0, 0 0;
+  box-shadow: 0 12px 26px rgba(34, 192, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 70, 36, 0.22);
 }
 
 #postsGrid .btn-whatsapp[href*="wa.me"]::before {
   content: "";
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   background: #fff;
   filter: drop-shadow(0 1px 2px rgba(0, 60, 30, 0.35));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
   flex-shrink: 0;
+}
+
+/* ---------- Tablet / celular grande ---------- */
+@media (max-width: 760px) {
+  #postsGrid { grid-template-columns: 1fr; }
 }
 
 /* ---------- Celular ---------- */
@@ -4700,30 +4783,48 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   #view-publicacoes .section-heading h2 { font-size: 21px; }
   #view-publicacoes .section-heading h2 .icon { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
 
-  #postsGrid { grid-template-columns: 1fr; gap: 14px; }
-  #postsGrid .campaign-card.post-card { --thumb: 108px; padding: 16px; gap: 14px 14px; border-radius: 20px; }
-  #postsGrid .card-gallery { border-radius: 16px; }
-  #postsGrid .campaign-title { font-size: 19px; margin-top: 10px; }
+  #postsGrid { gap: 16px; }
+
+  /* miniatura + título em cima; texto e botões em largura total */
+  #postsGrid .campaign-card.post-card {
+    --thumb: 104px;
+    grid-template-rows: auto auto auto;
+    gap: 16px 16px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+  #postsGrid .post-card::before { left: 22px; right: 22px; }
+  #postsGrid .post-body { display: contents; }
+  #postsGrid .post-top { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; }
+  #postsGrid .post-card:not(.has-media) .post-top { grid-column: 1 / -1; }
+  #postsGrid .post-desc { grid-column: 1 / -1; grid-row: 2; margin-top: 0; padding: 13px 14px 13px 18px; }
+  #postsGrid .campaign-actions { grid-row: 3; padding-top: 18px; }
+
+  #postsGrid .card-gallery { border-radius: 18px; }
+  #postsGrid .campaign-title { font-size: 20px; margin-top: 10px; }
   #postsGrid .campaign-desc { font-size: 14.5px; -webkit-line-clamp: 3; line-clamp: 3; }
-  #postsGrid .btn-whatsapp { min-height: 50px; font-size: 14.5px; }
+  #postsGrid .post-card.is-open .campaign-desc { -webkit-line-clamp: unset; line-clamp: unset; }
+  #postsGrid .post-rel { display: none; }
+  #postsGrid .post-date { font-size: 11.5px; }
+  #postsGrid .post-date::before { display: none; }
+  #postsGrid .campaign-category { font-size: 9.5px; letter-spacing: 0.09em; }
 }
 
 /* botões estreitos: "Chamar no WhatsApp" vira só "WhatsApp" */
 @media (max-width: 480px) {
   #postsGrid .lbl-long { display: none; }
-  #postsGrid .btn-whatsapp { gap: 6px; padding: 8px 8px; }
-  #postsGrid .campaign-category { letter-spacing: 0.08em; }
-  #postsGrid .post-date { font-size: 10.5px; letter-spacing: 0.02em; }
-  #postsGrid .post-date::before { display: none; }
+  #postsGrid .btn-whatsapp { gap: 7px; padding: 10px 8px; font-size: 14px; }
 }
 
 @media (max-width: 380px) {
-  #postsGrid .campaign-card.post-card { --thumb: 88px; }
+  #postsGrid .campaign-card.post-card { --thumb: 88px; padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #postsGrid .campaign-card,
-  #postsGrid .btn-whatsapp { transition: none; }
+  #postsGrid .btn-whatsapp,
+  #postsGrid .btn-whatsapp::after { transition: none; }
+  #postsGrid .post-badge::before { animation: none; }
 }
 
 /* ---------- Carregando (esqueleto) e "vazio" — Publicações e Tutoriais ---------- */
