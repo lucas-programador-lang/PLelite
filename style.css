@@ -3792,3 +3792,186 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   .sidebar,
   .sidebar.is-open { animation: none !important; }
 }
+
+
+/* ===================================================================
+   SIDEBAR — REFINAMENTO DE CORES
+   Mesma identidade (preto quente + dourado + verde WhatsApp), só que
+   com mais profundidade, contraste melhor nos textos e um dourado
+   "metálico" (degradê de 3 tons) nos destaques.
+=================================================================== */
+
+/* ---------------- DESKTOP ---------------- */
+@media (min-width: 901px) {
+
+  /* Fundo: preto quente em camadas, com luz dourada no topo e um
+     reflexo bem leve embaixo */
+  .sidebar {
+    background:
+      radial-gradient(ellipse 320px 280px at 50% -30px, rgba(232, 193, 106, 0.17), transparent 72%),
+      radial-gradient(ellipse 240px 320px at 100% 100%, rgba(212, 175, 90, 0.07), transparent 70%),
+      radial-gradient(ellipse 200px 300px at 0% 55%, rgba(166, 137, 63, 0.05), transparent 70%),
+      linear-gradient(180deg, #15111a 0%, #0c0a0f 45%, #060507 100%);
+    border-image: linear-gradient(180deg, rgba(246, 220, 155, 0), rgba(232, 193, 106, 0.42) 25%, rgba(212, 175, 90, 0.2) 70%, rgba(246, 220, 155, 0)) 1;
+  }
+
+  /* Marca */
+  .sidebar-brand-name { color: #fbf4e3; }
+
+  .sidebar-brand-name span {
+    background-image: linear-gradient(100deg, #a6893f 25%, #f6dc9b 42%, #fff8e6 50%, #f6dc9b 58%, #a6893f 75%);
+  }
+
+  .sidebar-brand-tagline { color: #a6893f; }
+
+  .sidebar-brand-tagline::before,
+  .sidebar-brand-tagline::after {
+    background: linear-gradient(90deg, transparent, rgba(232, 193, 106, 0.65));
+  }
+
+  .sidebar-brand {
+    background: linear-gradient(90deg, transparent, rgba(232, 193, 106, 0.55), transparent) bottom / 100% 1px no-repeat;
+  }
+
+  .sidebar-links::before { color: #8f7a45; }
+
+  /* Itens: texto mais legível (tom areia quente) */
+  .sidebar-link { color: #cdc3ab; }
+
+  .sidebar-link .icon {
+    color: #bfb398;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+    border-color: rgba(212, 175, 90, 0.17);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .sidebar-link:hover {
+    color: #fff6e0;
+    background: linear-gradient(90deg, rgba(232, 193, 106, 0.1), rgba(232, 193, 106, 0.02));
+  }
+
+  .sidebar-link:hover .icon {
+    color: #f6dc9b;
+    background: linear-gradient(145deg, rgba(232, 193, 106, 0.22), rgba(212, 175, 90, 0.06));
+    border-color: rgba(232, 193, 106, 0.5);
+    box-shadow: 0 0 14px rgba(212, 175, 90, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Item ativo: vidro dourado + selo de ouro metálico */
+  .sidebar-link.is-active {
+    color: #fbe7b0;
+    text-shadow: 0 0 18px rgba(246, 220, 155, 0.35);
+    background:
+      linear-gradient(90deg, rgba(232, 193, 106, 0.26), rgba(212, 175, 90, 0.07) 65%, rgba(212, 175, 90, 0.02)),
+      rgba(255, 255, 255, 0.02);
+    border-color: rgba(232, 193, 106, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 22px rgba(212, 175, 90, 0.1);
+  }
+
+  .sidebar-link.is-active .icon {
+    color: #1a1308;
+    stroke: #1a1308;
+    background: linear-gradient(150deg, #fff0c4 0%, #f2cf7c 30%, #d4af5a 65%, #9a7a31 100%);
+    border-color: rgba(255, 244, 210, 0.7);
+    box-shadow: 0 6px 18px rgba(212, 175, 90, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 3px rgba(120, 88, 20, 0.35);
+  }
+
+  .sidebar-link::before {
+    background: linear-gradient(180deg, #fff0c4, #d4af5a);
+    box-shadow: 0 0 14px rgba(246, 220, 155, 0.75);
+  }
+
+  /* Suporte: verde mais rico, com luz por cima */
+  .sidebar-support {
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 60, 30, 0.35);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%),
+      linear-gradient(135deg, #34df93 0%, #1fb872 55%, #148a55 100%);
+    border-color: rgba(190, 255, 224, 0.35);
+    box-shadow: 0 12px 28px rgba(34, 192, 122, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 70, 36, 0.25);
+  }
+
+  /* Rodapé */
+  .sidebar-footer {
+    background: linear-gradient(90deg, transparent, rgba(232, 193, 106, 0.4), transparent) top / 100% 1px no-repeat;
+  }
+
+  .sidebar-user-card {
+    background:
+      linear-gradient(135deg, rgba(232, 193, 106, 0.13), rgba(212, 175, 90, 0.03) 60%, rgba(255, 255, 255, 0.015));
+    border-color: rgba(232, 193, 106, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .sidebar-user-name { color: #fbf4e3; }
+
+  .sidebar-user-avatar {
+    background: linear-gradient(145deg, #3ee09a, #1ba869 60%, #137a4b);
+    box-shadow: 0 0 0 2px #0e0c11, 0 0 0 3.5px rgba(232, 193, 106, 0.7), 0 6px 16px rgba(34, 192, 122, 0.3);
+  }
+
+  .sidebar-user-status {
+    color: #7fe0b0;
+    background: rgba(98, 196, 147, 0.13);
+    border-color: rgba(98, 196, 147, 0.34);
+  }
+
+  .sidebar-logout {
+    color: #cdb77a;
+    border-color: rgba(212, 175, 90, 0.3);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  }
+
+  .sidebar-logout:hover {
+    color: #ff8f78;
+    border-color: rgba(234, 106, 80, 0.6);
+    background: rgba(234, 106, 80, 0.1);
+  }
+}
+
+/* ---------------- CELULAR / TABLET ---------------- */
+@media (max-width: 900px) {
+
+  .sidebar,
+  .sidebar.is-open {
+    border-color: rgba(232, 193, 106, 0.42);
+    background:
+      radial-gradient(ellipse 70% 130% at 50% 0%, rgba(232, 193, 106, 0.16), transparent 72%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015)),
+      rgba(11, 9, 14, 0.86);
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(0, 0, 0, 0.45),
+      0 -8px 34px rgba(212, 175, 90, 0.1),
+      inset 0 1px 0 rgba(255, 240, 200, 0.18);
+  }
+
+  .sidebar-link { color: #c4baa2; }
+
+  .sidebar-link .icon { color: #b9ad92; }
+
+  .sidebar-link.is-active {
+    color: #fbe7b0;
+    background:
+      radial-gradient(ellipse 85% 75% at 50% 15%, rgba(246, 220, 155, 0.34), transparent 78%),
+      linear-gradient(180deg, rgba(232, 193, 106, 0.2), rgba(212, 175, 90, 0.05));
+    border-color: rgba(232, 193, 106, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 20px rgba(212, 175, 90, 0.12);
+  }
+
+  .sidebar-link.is-active .icon {
+    color: #fff0c4;
+    stroke: #fff0c4;
+    filter: drop-shadow(0 0 9px rgba(246, 220, 155, 0.75));
+  }
+
+  .sidebar-link.is-active::after {
+    background: linear-gradient(135deg, #fff0c4, #d4af5a);
+  }
+
+  .sidebar-link .link-badge {
+    background: linear-gradient(135deg, #f6dc9b, #d4af5a);
+    color: #1a1308;
+  }
+}
