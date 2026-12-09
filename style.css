@@ -3286,3 +3286,437 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   border-radius: 999px;
   overflow-wrap: anywhere;
 }
+
+
+/* ===================================================================
+   SIDEBAR — REFINAMENTO VISUAL (desktop + celular)
+   Mesma paleta (preto + dourado + verde do WhatsApp). Só muda o
+   desenho: espaçamento, ícones em "azulejo", item ativo, rodapé e a
+   barra flutuante do celular. Vale também para o painel admin.
+=================================================================== */
+
+/* ---------------------------------------------------------------
+   DESKTOP (901px+)
+--------------------------------------------------------------- */
+@media (min-width: 901px) {
+
+  /* Correção de layout: o cabeçalho é fixo (sticky) e cobria o topo do
+     menu (logo) ao rolar a página, além de cortar o rodapé (usuário/Sair)
+     embaixo. Agora o menu começa logo abaixo do cabeçalho e tem a altura
+     exata do que sobra da tela. */
+  :root { --header-h: 69px; }
+
+  .app-header { min-height: var(--header-h); }
+
+  .sidebar {
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+  }
+
+  /* Se a tela for baixa, o menu rola em vez de espremer os botões */
+  .sidebar > * { flex-shrink: 0; }
+
+  .sidebar {
+    padding: 26px 16px 18px;
+    gap: 0;
+    border-right: 1px solid transparent;
+    border-image: linear-gradient(180deg, rgba(212, 175, 90, 0), rgba(212, 175, 90, 0.3) 28%, rgba(212, 175, 90, 0.14) 72%, rgba(212, 175, 90, 0)) 1;
+    background:
+      radial-gradient(ellipse 300px 260px at 50% -20px, rgba(212, 175, 90, 0.13), transparent 72%),
+      radial-gradient(ellipse 200px 300px at 0% 100%, rgba(212, 175, 90, 0.05), transparent 70%),
+      linear-gradient(180deg, rgba(19, 16, 24, 0.97), rgba(7, 6, 8, 0.99) 70%);
+  }
+
+  /* ---- Marca ---- */
+  .sidebar-brand {
+    gap: 10px;
+    padding: 2px 8px 22px;
+    margin-bottom: 18px;
+    border-bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 90, 0.4), transparent) bottom / 100% 1px no-repeat;
+  }
+
+  img.sidebar-brand-mark {
+    width: 68px;
+    height: 68px;
+    filter: drop-shadow(0 6px 16px rgba(212, 175, 90, 0.38)) drop-shadow(0 0 28px rgba(212, 175, 90, 0.16));
+  }
+
+  .sidebar-brand-name {
+    font-size: 21px;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-brand-tagline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--text-faint);
+  }
+
+  .sidebar-brand-tagline::before,
+  .sidebar-brand-tagline::after {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 90, 0.5));
+  }
+
+  .sidebar-brand-tagline::after { transform: scaleX(-1); }
+
+  /* ---- Navegação ---- */
+  .sidebar-links {
+    gap: 4px;
+    padding: 0 0 10px;
+  }
+
+  .sidebar-links::before {
+    content: "MENU";
+    padding: 0 10px 8px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    color: var(--text-faint);
+  }
+
+  .sidebar-link {
+    gap: 12px;
+    min-height: 50px;
+    padding: 7px 12px 7px 8px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    letter-spacing: 0.005em;
+    transition: color 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  /* Ícone dentro de um "azulejo" arredondado */
+  .sidebar-link .icon {
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+    border-radius: 11px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(212, 175, 90, 0.1);
+    transition: color 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .sidebar-link:hover {
+    transform: none;
+    color: var(--text-primary);
+    background: rgba(212, 175, 90, 0.07);
+  }
+
+  .sidebar-link:hover .icon {
+    color: var(--gold-bright);
+    background: rgba(212, 175, 90, 0.12);
+    border-color: rgba(212, 175, 90, 0.3);
+  }
+
+  .sidebar-link:active .icon { transform: scale(0.94); }
+
+  /* Barra indicadora na borda esquerda */
+  .sidebar-link::before {
+    left: -16px;
+    width: 3px;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    box-shadow: 0 0 12px rgba(246, 220, 155, 0.65);
+  }
+
+  .sidebar-link.is-active {
+    color: var(--gold-bright);
+    font-weight: 700;
+    background:
+      linear-gradient(90deg, rgba(212, 175, 90, 0.2), rgba(212, 175, 90, 0.05) 70%, rgba(212, 175, 90, 0.02)),
+      rgba(255, 255, 255, 0.015);
+    border-color: rgba(212, 175, 90, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebar-link.is-active::before { height: 24px; }
+
+  /* Ícone do item ativo vira um selo dourado */
+  .sidebar-link.is-active .icon {
+    color: #17120a;
+    stroke: #17120a;
+    background: linear-gradient(145deg, var(--gold-bright), var(--gold) 70%, var(--gold-dim));
+    border-color: rgba(255, 240, 200, 0.5);
+    box-shadow: 0 6px 16px rgba(212, 175, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .sidebar-link .link-badge { margin-right: 2px; }
+
+  /* ---- Suporte (WhatsApp) ---- */
+  .sidebar-support {
+    position: relative;
+    overflow: hidden;
+    gap: 10px;
+    margin: 16px 0 6px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(135deg, #28d085, #1a9c62);
+    box-shadow: 0 10px 24px rgba(34, 192, 122, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  .sidebar-support .icon {
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  }
+
+  /* Brilho que passa no hover */
+  .sidebar-support::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.6s var(--ease);
+    pointer-events: none;
+  }
+
+  .sidebar-support:hover::after { left: 130%; }
+
+  /* ---- Rodapé / usuário ---- */
+  .sidebar-footer {
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 0;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 90, 0.28), transparent) top / 100% 1px no-repeat;
+  }
+
+  .sidebar-user-card {
+    gap: 11px;
+    padding: 10px 12px 10px 10px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(212, 175, 90, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(212, 175, 90, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .sidebar-user-card > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sidebar-user-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+    box-shadow: 0 0 0 2px #0f0d12, 0 0 0 3.5px rgba(212, 175, 90, 0.5), 0 6px 14px rgba(34, 192, 122, 0.25);
+  }
+
+  .sidebar-user-name {
+    max-width: 100%;
+    font-size: 13.5px;
+  }
+
+  .sidebar-user-status {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .sidebar-logout {
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border: 1px solid rgba(212, 175, 90, 0.2);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .sidebar-logout .icon { width: 16px; height: 16px; }
+
+  .sidebar-logout:hover {
+    border-color: rgba(234, 106, 80, 0.55);
+    color: var(--danger);
+    background: rgba(234, 106, 80, 0.08);
+  }
+}
+
+/* Telas com pouca altura (notebooks): compacta para caber tudo sem rolar */
+@media (min-width: 901px) and (max-height: 960px) {
+  .sidebar { padding-top: 18px; padding-bottom: 14px; }
+  .sidebar-brand { padding-bottom: 16px; margin-bottom: 12px; gap: 7px; }
+  img.sidebar-brand-mark { width: 56px; height: 56px; }
+  .sidebar-brand-name { font-size: 19px; }
+  .sidebar-links { gap: 2px; }
+  .sidebar-links::before { padding-bottom: 5px; }
+  .sidebar-link { min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+  .sidebar-link .icon { width: 32px; height: 32px; padding: 8px; border-radius: 10px; }
+  .sidebar-support { margin-top: 10px; padding: 11px 14px; }
+  .sidebar-footer { padding-top: 12px; gap: 8px; }
+  .sidebar-user-avatar { width: 36px; height: 36px; }
+}
+
+@media (min-width: 901px) and (max-height: 810px) {
+  .sidebar { padding-top: 12px; padding-bottom: 10px; }
+  .sidebar-brand { flex-direction: row; justify-content: center; gap: 10px; padding-bottom: 12px; margin-bottom: 8px; }
+  .sidebar-brand-tagline { display: none; }
+  img.sidebar-brand-mark { width: 40px; height: 40px; }
+  .sidebar-brand-name { font-size: 18px; }
+  .sidebar-links::before { display: none; }
+  .sidebar-links { gap: 1px; padding-bottom: 4px; }
+  .sidebar-link { min-height: 38px; padding-top: 3px; padding-bottom: 3px; }
+  .sidebar-link .icon { width: 28px; height: 28px; padding: 7px; border-radius: 9px; }
+  .sidebar-support { margin: 8px 0 4px; padding: 9px 14px; }
+  .sidebar-footer { padding-top: 10px; gap: 6px; }
+  .sidebar-user-card { padding: 7px 10px 7px 8px; }
+  .sidebar-user-avatar { width: 32px; height: 32px; font-size: 13px; }
+  .sidebar-logout { padding: 7px; }
+}
+
+/* Desktop estreito (901–1100px): menu um pouco mais enxuto */
+@media (min-width: 901px) and (max-width: 1100px) {
+  :root { --sidebar-w: 248px; }
+}
+
+
+/* ---------------------------------------------------------------
+   CELULAR / TABLET (até 900px) — barra flutuante inferior
+--------------------------------------------------------------- */
+@media (max-width: 900px) {
+
+  .sidebar,
+  .sidebar.is-open {
+    width: min(calc(100% - 20px), 720px);
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 0;
+    border-radius: 30px;
+    border: 1px solid rgba(212, 175, 90, 0.34);
+    background:
+      radial-gradient(ellipse 60% 120% at 50% 0%, rgba(212, 175, 90, 0.12), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015)),
+      rgba(10, 9, 13, 0.82);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    box-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 -6px 30px rgba(212, 175, 90, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Rola de lado com "esmaecido" nas pontas, mostrando que tem mais itens */
+  .sidebar-links {
+    gap: 4px;
+    padding: 0 14px;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 14px;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+
+  .sidebar-links::before { content: none; }
+
+  .sidebar-link {
+    /* ~4,5 itens visíveis: o último aparece cortado, avisando que dá pra
+       arrastar para o lado. Em tablets (barra larga) mostra mais itens. */
+    flex: 0 0 clamp(70px, calc(100% / 4.5), 96px);
+    min-width: 0;
+    min-height: 60px;
+    gap: 6px;
+    padding: 9px 2px 8px;
+    border-radius: 22px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    scroll-snap-align: center;
+    color: var(--text-muted);
+    transition: color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.15s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sidebar-link:hover { background: transparent; }
+  .sidebar-link:active { transform: scale(0.94); }
+
+  /* Ícone: sem azulejo no celular, só o desenho */
+  .sidebar-link .icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transition: transform 0.25s var(--ease), filter 0.25s var(--ease), color 0.2s var(--ease);
+  }
+
+  .sidebar-link:hover .icon { background: none; border: 0; }
+
+  /* Item ativo: "pílula" dourada com ícone levantado */
+  .sidebar-link.is-active {
+    color: var(--gold-bright);
+    font-weight: 700;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 18%, rgba(212, 175, 90, 0.26), transparent 78%),
+      linear-gradient(180deg, rgba(212, 175, 90, 0.14), rgba(212, 175, 90, 0.04));
+    border-color: rgba(212, 175, 90, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .sidebar-link.is-active .icon {
+    color: var(--gold-bright);
+    stroke: var(--gold-bright);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transform: translateY(-1px) scale(1.06);
+    filter: drop-shadow(0 0 8px rgba(246, 220, 155, 0.6));
+  }
+
+  /* Filete dourado brilhante no topo do item ativo */
+  .sidebar-link::before {
+    top: -1px;
+    left: 50%;
+    width: 22px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    box-shadow: 0 0 10px rgba(246, 220, 155, 0.7);
+  }
+
+  .sidebar-link.is-active::before { height: 2px; }
+
+  /* Contador vira bolinha sobre o ícone */
+  .sidebar-link .link-badge {
+    top: 5px;
+    left: calc(50% + 7px);
+    min-width: 16px;
+    padding: 0 4px;
+    text-align: center;
+    border: 1.5px solid rgba(10, 9, 13, 0.95);
+    background: var(--gold);
+    color: #17120a;
+    font-size: 9px;
+    line-height: 13px;
+  }
+
+  .sidebar-link.is-active .link-badge {
+    background: var(--gold-bright);
+    color: #17120a;
+    border-color: rgba(10, 9, 13, 0.95);
+  }
+}
+
+@media (max-width: 400px) {
+  .sidebar,
+  .sidebar.is-open { width: calc(100% - 16px); border-radius: 28px; }
+  .sidebar-link { min-height: 58px; font-size: 10px; }
+  .sidebar-link .icon { width: 22px; height: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-link,
+  .sidebar-link .icon,
+  .sidebar-support::after { transition: none; }
+}
