@@ -3978,10 +3978,7 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 
 /* ===================================================================
-   PUBLICAÇÕES — REFINAMENTO DE DESIGN, VISUAL E CORES (desktop + celular)
-   Mesma identidade (preto quente + dourado + verde do WhatsApp).
-   Tudo escopado em #view-publicacoes / #postsGrid: Patrocínios,
-   Tutoriais e o resto não mudam. Não precisa mexer em HTML nem JS.
+   PUBLICAÇÕES — CABEÇALHO DA SEÇÃO
 =================================================================== */
 
 /* ---------- Cabeçalho da seção ---------- */
@@ -4034,453 +4031,6 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 }
 
 #view-publicacoes .section-heading span:empty { display: none; }
-
-/* ---------- Grade ---------- */
-#postsGrid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 22px;
-  align-items: stretch;
-}
-
-/* ---------- Card ---------- */
-#postsGrid .campaign-card {
-  padding: 0;
-  gap: 0;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid rgba(232, 193, 106, 0.22);
-  background:
-    radial-gradient(ellipse 300px 180px at 100% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
-    linear-gradient(170deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 45%),
-    rgba(14, 12, 17, 0.9);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-#postsGrid .campaign-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(232, 193, 106, 0.5);
-  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.5), 0 0 46px rgba(212, 175, 90, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-}
-
-/* A foto vira a capa do card (sobe para o topo, de ponta a ponta) */
-#postsGrid .card-gallery {
-  order: -1;
-  border-radius: 0;
-  background: #0b090d;
-}
-
-#postsGrid .card-gallery::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 46%;
-  background: linear-gradient(180deg, transparent, rgba(8, 6, 10, 0.78));
-  pointer-events: none;
-}
-
-#postsGrid .card-gallery-img {
-  aspect-ratio: 16 / 10;
-  border: 0;
-  border-radius: 0;
-}
-
-#postsGrid .campaign-card:hover .card-gallery-img { transform: scale(1.04); }
-
-/* Setas e bolinhas da galeria */
-#postsGrid .card-gallery-arrow {
-  z-index: 2;
-  width: 34px;
-  height: 34px;
-  font-size: 20px;
-  color: #fff0c4;
-  background: rgba(10, 8, 12, 0.6);
-  border: 1px solid rgba(232, 193, 106, 0.4);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-#postsGrid .card-gallery-arrow:hover { background: rgba(212, 175, 90, 0.9); color: #1a1308; }
-
-#postsGrid .card-gallery-dots {
-  z-index: 2;
-  bottom: 12px;
-  gap: 6px;
-}
-
-#postsGrid .card-gallery-dot {
-  width: 7px;
-  height: 7px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-#postsGrid .card-gallery-dot.is-active {
-  width: 20px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #fff0c4, #d4af5a);
-  transform: none;
-}
-
-/* Categoria + título */
-#postsGrid .campaign-top { padding: 20px 22px 0; }
-
-#postsGrid .campaign-category {
-  padding: 5px 11px 5px 9px;
-  font-size: 10px;
-  color: #fbe7b0;
-  background: linear-gradient(135deg, rgba(232, 193, 106, 0.2), rgba(212, 175, 90, 0.07));
-  border-color: rgba(232, 193, 106, 0.36);
-}
-
-#postsGrid .campaign-title {
-  margin-top: 13px;
-  font-size: clamp(19px, 2vw, 22px);
-  line-height: 1.28;
-  color: #fbf4e3;
-}
-
-#postsGrid .campaign-card:hover .campaign-title { color: #f6dc9b; }
-
-/* Texto: tom areia mais legível, respiro maior */
-#postsGrid .campaign-desc {
-  padding: 12px 22px 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #cdc3ab;
-  white-space: pre-line;
-}
-
-/* Data + botões ficam sempre no rodapé: os botões alinham entre os cards */
-#postsGrid .campaign-meta {
-  margin: auto 22px 0;
-  padding: 14px 0 0;
-  border-top: 0;
-  background: linear-gradient(90deg, rgba(232, 193, 106, 0.32), rgba(255, 255, 255, 0.05) 60%, transparent) top / 100% 1px no-repeat;
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: #a6893f;
-}
-
-#postsGrid .campaign-desc + .campaign-meta,
-#postsGrid .campaign-top + .campaign-meta { margin-top: 18px; }
-
-#postsGrid .campaign-desc { margin-bottom: 18px; }
-
-/* ---------- Botões ---------- */
-#postsGrid .campaign-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(164px, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 14px 22px 22px;
-}
-
-#postsGrid .btn-whatsapp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.15;
-  /* Principal: ouro metálico */
-  color: #1a1308;
-  background: linear-gradient(180deg, #fbe7b0 0%, #e8c16a 28%, #d4af5a 70%, #b38a33 100%);
-  border: 1px solid rgba(255, 244, 210, 0.45);
-  box-shadow: 0 10px 22px rgba(212, 175, 90, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 88, 20, 0.22);
-}
-
-#postsGrid .btn-whatsapp:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow: 0 14px 28px rgba(212, 175, 90, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(120, 88, 20, 0.22);
-}
-
-#postsGrid .btn-whatsapp:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
-
-/* "Ver plataforma" ganha uma setinha */
-#postsGrid .btn-whatsapp:not([href*="wa.me"])::after {
-  content: "↗";
-  font-size: 15px;
-  line-height: 1;
-}
-
-/* WhatsApp: verde da marca, com bolinha de "online" */
-#postsGrid .btn-whatsapp[href*="wa.me"] {
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 60, 30, 0.35);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(135deg, #34df93 0%, #1fb872 55%, #148a55 100%);
-  border-color: rgba(190, 255, 224, 0.35);
-  box-shadow: 0 10px 22px rgba(34, 192, 122, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 70, 36, 0.25);
-}
-
-#postsGrid .btn-whatsapp[href*="wa.me"]::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #eafff3;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 10px rgba(255, 255, 255, 0.7);
-  flex-shrink: 0;
-}
-
-#postsGrid .btn-whatsapp[href*="wa.me"]:hover {
-  box-shadow: 0 14px 28px rgba(34, 192, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 70, 36, 0.25);
-}
-
-/* Aviso quando não há publicações */
-#postsGrid .empty-state { grid-column: 1 / -1; }
-
-/* ---------- Celular ---------- */
-@media (max-width: 900px) {
-  #postsGrid { gap: 18px; }
-}
-
-@media (max-width: 600px) {
-  #view-publicacoes .section-heading { gap: 10px; }
-  #view-publicacoes .section-heading h2 { font-size: 21px; }
-  #view-publicacoes .section-heading h2 .icon { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
-
-  #postsGrid { grid-template-columns: 1fr; gap: 18px; }
-  #postsGrid .campaign-card { border-radius: 20px; }
-  #postsGrid .card-gallery-img { aspect-ratio: 16 / 10; }
-  #postsGrid .campaign-top { padding: 18px 18px 0; }
-  #postsGrid .campaign-desc { padding: 10px 18px 0; font-size: 14.5px; }
-  #postsGrid .campaign-meta { margin-left: 18px; margin-right: 18px; }
-  /* Botões lado a lado só se couberem; senão empilham, com área de toque grande */
-  #postsGrid .campaign-actions { padding: 14px 18px 18px; grid-template-columns: 1fr; }
-  #postsGrid .btn-whatsapp { min-height: 50px; font-size: 14px; }
-}
-
-@media (min-width: 420px) and (max-width: 600px) {
-  #postsGrid .campaign-actions { grid-template-columns: 1fr 1fr; }
-  #postsGrid .btn-whatsapp { font-size: 13px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #postsGrid .campaign-card,
-  #postsGrid .btn-whatsapp,
-  #postsGrid .card-gallery-img { transition: none; }
-}
-
-
-/* ===================================================================
-   PUBLICAÇÕES — ÁREA DE TEXTO (categoria, título, descrição e data)
-   Hierarquia mais clara: etiqueta → título com filete dourado →
-   descrição em um "painel" de leitura → data com ícone.
-=================================================================== */
-
-/* Categoria: etiqueta com brilho suave */
-#postsGrid .campaign-category {
-  gap: 7px;
-  padding: 6px 13px 6px 10px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #fbe7b0;
-  background:
-    linear-gradient(135deg, rgba(246, 220, 155, 0.24), rgba(212, 175, 90, 0.07)),
-    rgba(20, 16, 10, 0.5);
-  border: 1px solid rgba(232, 193, 106, 0.42);
-  box-shadow: 0 4px 14px rgba(212, 175, 90, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-#postsGrid .campaign-category::before {
-  width: 6px;
-  height: 6px;
-  background: radial-gradient(circle, #fff6e0, #e8c16a);
-  box-shadow: 0 0 8px 2px rgba(246, 220, 155, 0.65);
-}
-
-/* Título: mais presença, com filete dourado embaixo */
-#postsGrid .campaign-top { padding: 22px 24px 0; }
-
-#postsGrid .campaign-title {
-  position: relative;
-  margin: 14px 0 0;
-  padding-bottom: 16px;
-  font-size: clamp(20px, 2.1vw, 24px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: #fff6e0;
-  text-wrap: balance;
-  text-shadow: 0 2px 18px rgba(212, 175, 90, 0.18);
-}
-
-#postsGrid .campaign-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 44px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #fff0c4, #d4af5a 60%, rgba(212, 175, 90, 0));
-  box-shadow: 0 0 12px rgba(246, 220, 155, 0.5);
-  transition: width 0.3s var(--ease);
-}
-
-#postsGrid .campaign-card:hover .campaign-title::after { width: 84px; }
-
-/* Descrição: painel de leitura com barra dourada na lateral */
-#postsGrid .campaign-desc {
-  position: relative;
-  margin: 2px 24px 0;
-  padding: 14px 16px 14px 18px;
-  font-size: 14.5px;
-  line-height: 1.75;
-  letter-spacing: 0.005em;
-  color: #d9cfb8;
-  background: linear-gradient(90deg, rgba(232, 193, 106, 0.075), rgba(255, 255, 255, 0.018) 70%, transparent);
-  border-radius: 6px 14px 14px 6px;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-#postsGrid .campaign-desc::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #f6dc9b, rgba(212, 175, 90, 0.25));
-}
-
-/* Sem descrição: o painel some em vez de ficar uma caixa vazia */
-#postsGrid .campaign-desc:empty { display: none; }
-
-/* Data: com ícone de calendário e "etiqueta" discreta */
-#postsGrid .campaign-meta {
-  margin: auto 24px 0;
-  padding-top: 16px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #c9a85c;
-}
-
-#postsGrid .campaign-meta span:not(:empty) {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-#postsGrid .campaign-meta span:not(:empty)::before {
-  content: "";
-  width: 15px;
-  height: 15px;
-  background: linear-gradient(135deg, #fff0c4, #d4af5a);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-#postsGrid .campaign-desc + .campaign-meta,
-#postsGrid .campaign-top + .campaign-meta { margin-top: 20px; }
-
-/* O espaço entre texto e botões */
-#postsGrid .campaign-desc { margin-bottom: 0; }
-#postsGrid .campaign-actions { padding: 16px 24px 24px; }
-
-/* ---------- Celular ---------- */
-@media (max-width: 600px) {
-  #postsGrid .campaign-top { padding: 20px 20px 0; }
-  #postsGrid .campaign-title { font-size: 21px; padding-bottom: 14px; }
-  #postsGrid .campaign-desc { margin: 0 20px; padding: 13px 14px 13px 16px; font-size: 15px; line-height: 1.7; }
-  #postsGrid .campaign-meta { margin-left: 20px; margin-right: 20px; }
-  #postsGrid .campaign-actions { padding: 16px 20px 20px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #postsGrid .campaign-title::after { transition: none; }
-}
-
-
-/* ===================================================================
-   PUBLICAÇÕES — TEXTOS RESPONSIVOS + LOGO DO WHATSAPP NO BOTÃO
-   Os tamanhos de texto e os espaços agora acompanham a LARGURA DO
-   PRÓPRIO CARD (container query): ficam bons em celular pequeno, celular
-   grande, tablet e computador, sem depender só da largura da tela.
-=================================================================== */
-
-#postsGrid .campaign-card { container-type: inline-size; container-name: post; }
-
-/* Espaço lateral único (--pad) para tudo dentro do card */
-#postsGrid .campaign-card > * { --pad: clamp(16px, 6.2cqw, 26px); }
-
-#postsGrid .campaign-top { padding: clamp(16px, 5.4cqw, 24px) var(--pad) 0; }
-
-#postsGrid .campaign-category {
-  font-size: clamp(9.5px, 2.9cqw, 11px);
-  padding: 5px clamp(10px, 3.4cqw, 13px) 5px clamp(8px, 2.8cqw, 10px);
-  max-width: 100%;
-}
-
-#postsGrid .campaign-title {
-  font-size: clamp(18px, 6.2cqw, 25px);
-  line-height: 1.26;
-  padding-bottom: clamp(12px, 3.8cqw, 16px);
-  hyphens: manual;
-  -webkit-hyphens: manual;
-}
-
-#postsGrid .campaign-desc {
-  margin-left: var(--pad);
-  margin-right: var(--pad);
-  padding: clamp(11px, 3.4cqw, 15px) clamp(12px, 3.8cqw, 17px) clamp(11px, 3.4cqw, 15px) clamp(14px, 4.2cqw, 19px);
-  font-size: clamp(14px, 4.15cqw, 16px);
-  line-height: 1.72;
-  max-width: 62ch;
-  text-wrap: pretty;
-  hyphens: manual;
-  -webkit-hyphens: manual;
-}
-
-#postsGrid .campaign-meta {
-  margin-left: var(--pad);
-  margin-right: var(--pad);
-  font-size: clamp(11px, 3.2cqw, 12.5px);
-  padding-top: clamp(12px, 3.6cqw, 16px);
-}
-
-/* Botões: sempre empilhados; lado a lado só quando o card for largo o bastante */
-#postsGrid .campaign-actions {
-  grid-template-columns: 1fr;
-  padding: clamp(12px, 3.8cqw, 16px) var(--pad) var(--pad);
-  gap: clamp(8px, 2.6cqw, 10px);
-}
-
-#postsGrid .btn-whatsapp {
-  min-height: clamp(46px, 13cqw, 52px);
-  font-size: clamp(13px, 3.9cqw, 14.5px);
-  white-space: nowrap;
-}
-
-@container post (min-width: 400px) {
-  #postsGrid .campaign-actions { grid-template-columns: 1fr 1fr; }
-}
-
-/* ---------- Logo do WhatsApp no botão ---------- */
-#postsGrid .btn-whatsapp[href*="wa.me"]::before {
-  content: "";
-  width: 21px;
-  height: 21px;
-  border-radius: 0;
-  background: #ffffff;
-  box-shadow: none;
-  filter: drop-shadow(0 1px 2px rgba(0, 60, 30, 0.35));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
-  flex-shrink: 0;
-}
 
 
 /* ===================================================================
@@ -4805,112 +4355,357 @@ html.is-app .btn-flutuante-apk { display: none !important; }
 
 
 /* ===================================================================
-   PUBLICAÇÕES — CARDS (rodada extra)
-   • Imagem inteira (logos e banners não são mais cortados)
-   • Publicação mais recente vira "destaque", maior e na horizontal
-     (em telas largas) e com selo "MAIS RECENTE"
-   • Borda dourada em degradê, carregamento e "vazio" mais bonitos
+   PUBLICAÇÕES — LAYOUT COMPACTO (computador + celular)
+   Miniatura pequena ao lado do texto, descrição recolhida em 3 linhas
+   ("Ver mais"), data na linha da categoria e botões lado a lado.
+   Cada card agora ocupa uma fração da altura de antes e cabem 2 por
+   linha no computador. Escopado em #postsGrid.
 =================================================================== */
 
-/* ---------- Imagem sem cortes ---------- */
+/* ---------- Grade ---------- */
+#postsGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* o botão flutuante "Baixe o App" não cobre mais o último card */
+#view-publicacoes { padding-bottom: 84px; }
+
+/* ---------- Card ---------- */
+#postsGrid .campaign-card.post-card {
+  --thumb: 112px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 14px;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 18px;
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse 260px 140px at 100% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 45%),
+    rgba(14, 12, 17, 0.92);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#postsGrid .campaign-card.post-card.has-media {
+  grid-template-columns: var(--thumb) minmax(0, 1fr);
+}
+
+/* Borda dourada em degradê */
+#postsGrid .campaign-card::after {
+  opacity: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(246, 220, 155, 0.5), rgba(212, 175, 90, 0.12) 40%, rgba(212, 175, 90, 0.08) 65%, rgba(246, 220, 155, 0.28));
+  transition: filter 0.25s var(--ease);
+}
+
+#postsGrid .campaign-card.is-latest::after {
+  background: linear-gradient(155deg, rgba(255, 240, 196, 0.85), rgba(212, 175, 90, 0.28) 45%, rgba(212, 175, 90, 0.16) 65%, rgba(246, 220, 155, 0.55));
+}
+
+#postsGrid .campaign-card.is-latest {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), 0 0 36px rgba(212, 175, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (hover: hover) {
+  #postsGrid .campaign-card.post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 34px rgba(212, 175, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  #postsGrid .campaign-card:hover::after { filter: brightness(1.3); }
+}
+
+/* ---------- Miniatura (galeria) ---------- */
 #postsGrid .card-gallery {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  width: var(--thumb);
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 193, 106, 0.24);
   background:
     radial-gradient(ellipse 80% 90% at 50% 45%, rgba(232, 193, 106, 0.1), transparent 70%),
     linear-gradient(180deg, #14100b, #09070a);
 }
 
 #postsGrid .card-gallery-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
   object-fit: contain;
-  padding: 10px;
+  padding: 6px;
   box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
 }
 
-/* o degradê escuro de baixo só atrapalha imagem inteira: fica mais leve */
-#postsGrid .card-gallery::after { height: 26%; background: linear-gradient(180deg, transparent, rgba(8, 6, 10, 0.5)); }
+#postsGrid .campaign-card:hover .card-gallery-img { transform: none; }
 
-/* ---------- Borda dourada em degradê (sempre visível) ---------- */
-#postsGrid .campaign-card { border-color: transparent; }
-
-#postsGrid .campaign-card::after {
-  opacity: 1;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(155deg, rgba(246, 220, 155, 0.55), rgba(212, 175, 90, 0.14) 38%, rgba(212, 175, 90, 0.08) 65%, rgba(246, 220, 155, 0.3));
-  z-index: 4;
-  transition: filter 0.25s var(--ease);
+#postsGrid .card-gallery-arrow {
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+  color: #fff0c4;
+  background: rgba(10, 8, 12, 0.68);
+  border: 1px solid rgba(232, 193, 106, 0.4);
 }
 
-#postsGrid .campaign-card:hover::after { filter: brightness(1.35); }
+#postsGrid .card-gallery-prev { left: 4px; }
+#postsGrid .card-gallery-next { right: 4px; }
+#postsGrid .card-gallery-arrow:hover { background: rgba(212, 175, 90, 0.92); color: #1a1308; }
 
-/* ---------- Selo "MAIS RECENTE" no primeiro card ---------- */
-#postsGrid > .campaign-card:first-child:has(.card-gallery)::before {
-  content: "MAIS RECENTE";
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 5;
-  padding: 6px 12px 6px 11px;
+#postsGrid .card-gallery-dots { z-index: 2; bottom: 5px; gap: 4px; }
+#postsGrid .card-gallery-dot { width: 5px; height: 5px; background: rgba(255, 255, 255, 0.55); }
+#postsGrid .card-gallery-dot.is-active { width: 13px; border-radius: 999px; background: linear-gradient(90deg, #fff0c4, #d4af5a); transform: none; }
+
+/* ---------- Texto ---------- */
+#postsGrid .post-body {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#postsGrid .has-media > .post-body { grid-column: 2; grid-row: 1; }
+
+#postsGrid .post-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+#postsGrid .campaign-category {
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  max-width: 100%;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fbe7b0;
+  background:
+    linear-gradient(135deg, rgba(246, 220, 155, 0.22), rgba(212, 175, 90, 0.07)),
+    rgba(20, 16, 10, 0.5);
+  border: 1px solid rgba(232, 193, 106, 0.4);
+  box-shadow: none;
+}
+
+#postsGrid .campaign-category::before {
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(circle, #fff6e0, #e8c16a);
+  box-shadow: 0 0 6px 1px rgba(246, 220, 155, 0.6);
+}
+
+#postsGrid .post-new {
+  padding: 4px 9px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: #1a1308;
   background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
   border: 1px solid rgba(255, 244, 210, 0.7);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 18px rgba(246, 220, 155, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  pointer-events: none;
+  box-shadow: 0 0 14px rgba(246, 220, 155, 0.3);
 }
 
-/* ---------- Destaque em telas largas: foto ao lado do texto ---------- */
-@media (min-width: 1100px) {
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto auto;
-  }
-
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .card-gallery {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    min-height: 380px;
-    height: 100%;
-  }
-
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .card-gallery .card-gallery-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    padding: 18px;
-  }
-
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .card-gallery::after { display: none; }
-
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > :not(.card-gallery) { grid-column: 2; }
-
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-top { grid-row: 1; padding-top: 28px; }
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-desc { grid-row: 2; }
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-meta { grid-row: 4; margin-top: 20px; }
-  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-actions { grid-row: 5; padding-bottom: 28px; grid-template-columns: 1fr; }
+#postsGrid .post-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #c9a85c;
+  white-space: nowrap;
 }
 
-/* ---------- Carregando (esqueleto) ---------- */
+#postsGrid .post-date::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #fff0c4, #d4af5a);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#postsGrid .campaign-title {
+  margin: 9px 0 0;
+  font-size: clamp(16.5px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fff6e0;
+  text-wrap: balance;
+}
+
+#postsGrid .campaign-card:hover .campaign-title { color: #f6dc9b; }
+
+/* Descrição: recolhida em 3 linhas, com barra dourada na lateral */
+#postsGrid .campaign-desc {
+  position: relative;
+  margin: 7px 0 0;
+  padding: 1px 0 1px 11px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #d1c7b0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+#postsGrid .campaign-desc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f6dc9b, rgba(212, 175, 90, 0.2));
+}
+
+#postsGrid .campaign-desc:empty { display: none; }
+
+#postsGrid .post-card.is-open .campaign-desc {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+
+#postsGrid .post-more {
+  margin: 4px 0 0 11px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: #e8c16a;
+  cursor: pointer;
+}
+
+#postsGrid .post-more::after { content: " ▾"; }
+#postsGrid .post-card.is-open .post-more::after { content: " ▴"; }
+#postsGrid .post-more:hover { color: #fff0c4; }
+#postsGrid .post-more:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Botões ---------- */
+#postsGrid .campaign-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+#postsGrid .btn-whatsapp {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #1a1308;
+  background: linear-gradient(180deg, #fbe7b0 0%, #e8c16a 28%, #d4af5a 70%, #b38a33 100%);
+  border: 1px solid rgba(255, 244, 210, 0.45);
+  box-shadow: 0 6px 16px rgba(212, 175, 90, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 88, 20, 0.2);
+}
+
+#postsGrid .btn-whatsapp:hover { transform: translateY(-1px); filter: brightness(1.05); }
+#postsGrid .btn-whatsapp:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+#postsGrid .btn-whatsapp:not([href*="wa.me"])::after { content: "↗"; font-size: 14px; line-height: 1; }
+
+#postsGrid .btn-whatsapp[href*="wa.me"] {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 60, 30, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #34df93 0%, #1fb872 55%, #148a55 100%);
+  border-color: rgba(190, 255, 224, 0.35);
+  box-shadow: 0 6px 16px rgba(34, 192, 122, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 70, 36, 0.22);
+}
+
+#postsGrid .btn-whatsapp[href*="wa.me"]::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 60, 30, 0.35));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  #view-publicacoes .section-heading { gap: 10px; }
+  #view-publicacoes .section-heading h2 { font-size: 21px; }
+  #view-publicacoes .section-heading h2 .icon { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
+
+  #postsGrid { grid-template-columns: 1fr; gap: 12px; }
+  #postsGrid .campaign-card.post-card { --thumb: 88px; padding: 12px; gap: 11px 12px; border-radius: 16px; }
+  #postsGrid .card-gallery { border-radius: 12px; }
+  #postsGrid .campaign-title { font-size: 17px; }
+  #postsGrid .campaign-desc { font-size: 13.5px; }
+  #postsGrid .btn-whatsapp { min-height: 44px; font-size: 13.5px; }
+}
+
+/* botões estreitos: "Chamar no WhatsApp" vira só "WhatsApp" */
+@media (max-width: 480px) {
+  #postsGrid .lbl-long { display: none; }
+  #postsGrid .btn-whatsapp { gap: 6px; padding: 8px 8px; }
+  #postsGrid .campaign-category { letter-spacing: 0.08em; }
+  #postsGrid .post-date { font-size: 10.5px; letter-spacing: 0.02em; }
+  #postsGrid .post-date::before { display: none; }
+}
+
+@media (max-width: 380px) {
+  #postsGrid .campaign-card.post-card { --thumb: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #postsGrid .campaign-card,
+  #postsGrid .btn-whatsapp { transition: none; }
+}
+
+/* ---------- Carregando (esqueleto) e "vazio" — Publicações e Tutoriais ---------- */
 #postsGrid .skeleton-card,
 #tutorialsGrid .skeleton-card {
-  padding: 22px;
-  border-radius: 22px;
+  padding: 18px;
+  border-radius: 18px;
   border-color: rgba(232, 193, 106, 0.2);
   background:
     radial-gradient(ellipse 300px 180px at 100% 0%, rgba(232, 193, 106, 0.08), transparent 70%),
     rgba(14, 12, 17, 0.9);
 }
 
-/* ---------- Nenhuma publicação / tutorial ---------- */
+#postsGrid .skeleton-block { height: 60px; }
+
 #postsGrid .empty-state,
 #tutorialsGrid .empty-state {
+  grid-column: 1 / -1;
   padding: 44px 24px;
   font-size: 14.5px;
   color: #cdc3ab;
@@ -4919,9 +4714,4 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   background:
     radial-gradient(ellipse 60% 120% at 50% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
     rgba(255, 255, 255, 0.015);
-}
-
-@media (max-width: 600px) {
-  #postsGrid .card-gallery-img { padding: 8px; }
-  #postsGrid > .campaign-card:first-child:has(.card-gallery)::before { top: 10px; left: 10px; font-size: 9.5px; padding: 5px 10px; }
 }
