@@ -772,16 +772,19 @@ function buildPostCard(p) {
     + (hasMedia ? " has-media" : "")
     + (badge ? ` ${badge.cls}` : "");
 
-  card.innerHTML = `
-    ${hasMedia
-      ? `<div class="post-media">${buildGalleryHtml(`post-${p.id}`, images, p.title, true)}${badgeHtml}</div>`
-      : (badge ? `<div class="post-media is-empty">${badgeHtml}</div>` : "")}
-
-    <div class="post-body">
+  const headHtml = `
       <div class="post-head">
         <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
         ${date ? `<span class="post-date">${escapeHtml(date)}</span>` : ""}
-      </div>
+      </div>`;
+
+  card.innerHTML = `
+    ${hasMedia
+      ? `<div class="post-media">${buildGalleryHtml(`post-${p.id}`, images, p.title, true)}${badgeHtml}${headHtml}</div>`
+      : (badge ? `<div class="post-media is-empty">${badgeHtml}</div>` : "")}
+
+    <div class="post-body">
+      ${hasMedia ? "" : headHtml}
       <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
       ${desc ? `<p class="campaign-desc">${formatPostDesc(desc)}</p>` : ""}
       ${desc ? `<button type="button" class="post-more" aria-expanded="false" hidden>Ver mais</button>` : ""}
