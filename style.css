@@ -4802,3 +4802,126 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   #tutorialsGrid .tutorial-play::after,
   #tutorialsGrid .campaign-title::after { transition: none; }
 }
+
+
+/* ===================================================================
+   PUBLICAÇÕES — CARDS (rodada extra)
+   • Imagem inteira (logos e banners não são mais cortados)
+   • Publicação mais recente vira "destaque", maior e na horizontal
+     (em telas largas) e com selo "MAIS RECENTE"
+   • Borda dourada em degradê, carregamento e "vazio" mais bonitos
+=================================================================== */
+
+/* ---------- Imagem sem cortes ---------- */
+#postsGrid .card-gallery {
+  background:
+    radial-gradient(ellipse 80% 90% at 50% 45%, rgba(232, 193, 106, 0.1), transparent 70%),
+    linear-gradient(180deg, #14100b, #09070a);
+}
+
+#postsGrid .card-gallery-img {
+  object-fit: contain;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* o degradê escuro de baixo só atrapalha imagem inteira: fica mais leve */
+#postsGrid .card-gallery::after { height: 26%; background: linear-gradient(180deg, transparent, rgba(8, 6, 10, 0.5)); }
+
+/* ---------- Borda dourada em degradê (sempre visível) ---------- */
+#postsGrid .campaign-card { border-color: transparent; }
+
+#postsGrid .campaign-card::after {
+  opacity: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(246, 220, 155, 0.55), rgba(212, 175, 90, 0.14) 38%, rgba(212, 175, 90, 0.08) 65%, rgba(246, 220, 155, 0.3));
+  z-index: 4;
+  transition: filter 0.25s var(--ease);
+}
+
+#postsGrid .campaign-card:hover::after { filter: brightness(1.35); }
+
+/* ---------- Selo "MAIS RECENTE" no primeiro card ---------- */
+#postsGrid > .campaign-card:first-child:has(.card-gallery)::before {
+  content: "MAIS RECENTE";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  padding: 6px 12px 6px 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #1a1308;
+  background: linear-gradient(135deg, #fff0c4, #e8c16a 55%, #c9a24a);
+  border: 1px solid rgba(255, 244, 210, 0.7);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 18px rgba(246, 220, 155, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+/* ---------- Destaque em telas largas: foto ao lado do texto ---------- */
+@media (min-width: 1100px) {
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .card-gallery {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-height: 380px;
+    height: 100%;
+  }
+
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .card-gallery .card-gallery-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    padding: 18px;
+  }
+
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .card-gallery::after { display: none; }
+
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > :not(.card-gallery) { grid-column: 2; }
+
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-top { grid-row: 1; padding-top: 28px; }
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-desc { grid-row: 2; }
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-meta { grid-row: 4; margin-top: 20px; }
+  #postsGrid > .campaign-card:first-child:has(.card-gallery) > .campaign-actions { grid-row: 5; padding-bottom: 28px; grid-template-columns: 1fr; }
+}
+
+/* ---------- Carregando (esqueleto) ---------- */
+#postsGrid .skeleton-card,
+#tutorialsGrid .skeleton-card {
+  padding: 22px;
+  border-radius: 22px;
+  border-color: rgba(232, 193, 106, 0.2);
+  background:
+    radial-gradient(ellipse 300px 180px at 100% 0%, rgba(232, 193, 106, 0.08), transparent 70%),
+    rgba(14, 12, 17, 0.9);
+}
+
+/* ---------- Nenhuma publicação / tutorial ---------- */
+#postsGrid .empty-state,
+#tutorialsGrid .empty-state {
+  padding: 44px 24px;
+  font-size: 14.5px;
+  color: #cdc3ab;
+  border: 1px dashed rgba(232, 193, 106, 0.4);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgba(232, 193, 106, 0.1), transparent 70%),
+    rgba(255, 255, 255, 0.015);
+}
+
+@media (max-width: 600px) {
+  #postsGrid .card-gallery-img { padding: 8px; }
+  #postsGrid > .campaign-card:first-child:has(.card-gallery)::before { top: 10px; left: 10px; font-size: 9.5px; padding: 5px 10px; }
+}
