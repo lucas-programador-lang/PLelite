@@ -136,23 +136,39 @@
 
         <div class="app-view is-active" id="view-inicio">
           <section class="metrics-grid" id="metricsGrid">
-            <div class="metric-card">
-              <span class="metric-label">TOTAL PAGO EM PATROCÍNIOS</span>
+            <article class="metric-card metric-card--pago">
+              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-coins"></use></svg>
+              <div class="metric-head">
+                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span>
+                <span class="metric-label">TOTAL PAGO EM PATROCÍNIOS</span>
+              </div>
               <span class="metric-value" id="metricRewards">—</span>
-            </div>
-            <div class="metric-card">
-            <span class="metric-label">TOTAL ARRECADADO P/ SORTEIOS</span>
-            <span class="metric-value" id="metricBonusFund">—</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">USUÁRIOS PARTICIPANTES</span>
-            <span class="metric-value" id="metricActiveUsers">—</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">CAMPANHAS ATIVAS</span>
-            <span class="metric-value" id="metricActiveCampaigns">—</span>
-          </div>
-        </section>
+            </article>
+            <article class="metric-card metric-card--sorteio">
+              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-gift"></use></svg>
+              <div class="metric-head">
+                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-gift"></use></svg></span>
+                <span class="metric-label">TOTAL ARRECADADO P/ SORTEIOS</span>
+              </div>
+              <span class="metric-value" id="metricBonusFund">—</span>
+            </article>
+            <article class="metric-card metric-card--users">
+              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-users"></use></svg>
+              <div class="metric-head">
+                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-users"></use></svg></span>
+                <span class="metric-label">USUÁRIOS PARTICIPANTES</span>
+              </div>
+              <span class="metric-value" id="metricActiveUsers">—</span>
+            </article>
+            <article class="metric-card metric-card--camp">
+              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-megaphone"></use></svg>
+              <div class="metric-head">
+                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-megaphone"></use></svg></span>
+                <span class="metric-label">CAMPANHAS ATIVAS</span>
+              </div>
+              <span class="metric-value" id="metricActiveCampaigns">—</span>
+            </article>
+          </section>
       </div>
 
       <div class="app-view" id="view-publicacoes">
