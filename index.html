@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261227">
+<link rel="stylesheet" href="/style.css?v=20261228">
 </head>
 <body class="tema-c">
 
@@ -202,15 +202,12 @@
       </div>
 
       <div class="app-view" id="view-andamentos">
-        <section class="campaign-section" id="andamentosSection">
-          <div class="section-heading">
-            <h2><svg class="icon"><use href="#icon-chart"></use></svg> Andamentos</h2>
-            <span id="andamentoCount"></span>
-          </div>
-          <div class="campaign-grid" id="andamentoCampaigns">
+        <div class="n-topo" id="andamentosSection"><div><h2>Andamentos</h2><p>Campanhas em execução.</p></div><span id="andamentoCount"></span></div>
+        <section class="n-etapas"><h3>Etapas de uma campanha</h3><ol><li><i>1</i><div><b>Disponível</b><span>Você escolhe e participa em Patrocínios.</span></div></li><li aria-current="step"><i>2</i><div><b>Em andamento</b><em>Esta tela</em><span>Acompanhe e envie o comprovante aqui.</span></div></li><li><i>3</i><div><b>Concluída</b><span>Vai para a aba Concluídas, em Patrocínios.</span></div></li></ol></section>
+        <div class="campaign-grid" id="andamentoCampaigns">
             <div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
           </div>
-        </section>
+        <button type="button" class="c-btn c-btn--ouro n-ver" data-go="patrocinios">Ver patrocínios</button>
       </div>
 
       <div class="app-view" id="view-sorteios">
@@ -348,7 +345,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module" src="/firebase-config.js"></script>
-<script type="module" src="/script.js?v=20261227"></script>
+<script type="module" src="/script.js?v=20261228"></script>
 <script>
 document.addEventListener('click', function (e) {
   var l = e.target.closest('.sidebar-link');
