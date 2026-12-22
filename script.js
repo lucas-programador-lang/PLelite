@@ -1181,6 +1181,7 @@ depositoForm.addEventListener("submit", async (e) => {
     depositoStatusEl.textContent = "Aguardando confirmação do pagamento…";
     depositoStatusEl.classList.remove("is-confirmed");
     depositoResultEl.hidden = false;
+    depositoResultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
     escutarConfirmacaoPix(data.identifier);
   } catch (err) {
