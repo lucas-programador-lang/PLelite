@@ -297,3 +297,45 @@ body.tema-rosa .vl-topo h3{margin:0;padding:0;border:0;color:#fff;-webkit-text-f
   .vl-card:not(.is-pendente) .vl-obs{grid-column:2;grid-row:2}
   .vl-card:not(.is-pendente) .vl-acoes{grid-column:1/-1}
 }
+
+/* Histórico em cartões */
+body.tema-rosa #tab-history .panel-block{animation:none;transform:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;padding:0}
+.hs-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.hs-filtros{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#fff;border:1px solid #f0dbe4;border-radius:14px}
+.hs-filtros button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:none;color:#6b5a63;font:700 13px var(--font-body);cursor:pointer}
+.hs-filtros button[aria-pressed=true]{background:#4a0d2a;color:#fff}
+.hs-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;margin:16px 0;padding:22px 28px;border-radius:24px;background:#4a0d2a;color:#fff}
+.hs-resumo[hidden]{display:none}
+.hs-resumo span{display:block;font-size:13px;color:#f6cfdf}
+.hs-resumo b{font-size:32px}
+.hs-progresso{flex:1;min-width:200px}
+.hs-barra{height:10px;margin-top:10px;overflow:hidden;border-radius:99px;background:#6a2945}
+.hs-barra i{display:block;height:100%;background:#ff8fba}
+.hs-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px}
+.hs-vazio{margin:0;color:#6b5a63}
+.hs-card{display:flex;flex-direction:column;gap:20px;padding:22px;background:#fff;border:2px solid #be185d;border-radius:24px}
+.hs-card.is-done{border-color:#f0dbe4}
+.hs-card header{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hs-card header div{flex:1;min-width:120px}
+.hs-card h4{margin:0;font-size:16px;color:#22171d;overflow-wrap:anywhere}
+.hs-card small{font-size:13px;color:#6b5a63}
+.hs-avatar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fce7f0;color:#9d174d;font-weight:800}
+.hs-selo{padding:6px 12px;border-radius:99px;background:#fce7f0;color:#8f1045;font-size:12px;font-weight:800}
+.is-done .hs-selo{background:#f6f1f3;color:#6b5a63}
+.hs-valor{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.hs-valor strong{font-size:34px;color:#22171d}
+.hs-resultado{font-size:13px;font-weight:800;color:#6b5a63}
+.hs-resultado.is-sucesso{color:#13714a}
+.hs-resultado.is-prejuizo{color:#b42318}
+.hs-etapas{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none}
+.hs-etapas li{position:relative;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.hs-etapas li:not(:last-child)::after{content:"";position:absolute;top:11px;left:32px;right:8px;height:2px;background:#f0dbe4}
+.hs-etapas li.is-ok:not(:last-child)::after{background:#be185d}
+.hs-etapas i{display:grid;place-items:center;width:24px;height:24px;box-sizing:border-box;border:2px solid #be185d;border-radius:50%;font-style:normal;font-weight:800;color:#fff}
+.hs-etapas .is-ok i{background:#be185d}
+.hs-etapas span{color:#6b5a63}
+.hs-marcar,.hs-feito{min-height:50px;margin:auto 0 0;border:0;border-radius:14px;font:800 15px var(--font-body)}
+.hs-marcar{background:#be185d;color:#fff;cursor:pointer}
+.hs-feito{display:grid;place-items:center;background:#e3f3e9;color:#0b5c32}
+body.tema-rosa .hs-topo h3{margin:0;padding:0;border:0;font-size:24px;font-weight:800}
+body.tema-rosa .hs-topo h3::before,body.tema-rosa .hs-topo h3::after{display:none}
