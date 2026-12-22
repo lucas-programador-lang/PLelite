@@ -150,3 +150,52 @@ body.tema-rosa .cp-enviar{min-height:52px;width:100%;font-size:15px;border-radiu
 @media (max-width:1100px){.cp-form{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cp-card{grid-template-columns:minmax(0,1fr)}}
 .cp-card :is(textarea,input[type=search]){padding:10px 14px}
+
+/* Publicações: lista primeiro + painel */
+body.tema-rosa #tab-posts .pb-bloco{animation:none;transform:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;padding:0;overflow:visible}
+.pb-topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pb-nova{display:none;min-height:52px;padding:0 20px;border:0;border-radius:99px;background:#be185d;color:#fff;font:800 14px var(--font-body);cursor:pointer}
+.pb-corpo{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.pb-coluna{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pb-coluna input[type=search]{width:100%;min-height:48px;padding:0 16px;box-sizing:border-box}
+.pb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pb-chips button{min-height:44px;padding:0 14px;border:1.5px solid #f0dbe4;border-radius:14px;background:#fff;color:#9d174d;font:700 13px var(--font-body);cursor:pointer}
+.pb-chips button[aria-pressed=true]{background:#be185d;border-color:#be185d;color:#fff}
+.pb-lista{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.pb-lista li{display:flex;align-items:center;gap:14px;padding:12px;background:#fff;border:1px solid #f0dbe4;border-radius:18px}
+.pb-foto{display:flex;flex:none;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;object-fit:cover;background:#fce7f0;color:#9d174d;font-size:11px;font-weight:700}
+.pb-info{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;overflow-wrap:anywhere}
+.pb-info small{color:#6b5a63}
+.pb-acoes{display:flex;gap:8px}
+body.tema-rosa .pb-acoes .btn-mini{min-height:44px;padding:0 16px;border-radius:14px;cursor:pointer}
+.pb-painel{padding:18px;background:#fff;border:1px solid #f0dbe4;border-radius:18px}
+.pb-painel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:16px}
+.pb-fechar{display:none;width:44px;height:44px;border:1px solid #f0dbe4;border-radius:14px;background:#fff;color:#22171d;font-size:24px;cursor:pointer}
+.pb-form{display:flex;flex-direction:column;gap:12px}
+.pb-form .field{margin:0}
+.pb-form :is(input[type=text],textarea){width:100%;min-height:46px;padding:10px 14px;box-sizing:border-box}
+.pb-rotulo{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:#6b5a63}
+.pb-status{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:6px;border-radius:14px;background:#fce7f0}
+.pb-status button{min-height:44px;border:0;border-radius:10px;background:none;color:#22171d;font:700 12px var(--font-body);cursor:pointer}
+.pb-status button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #4a0d2a1f}
+@media (max-width:1100px){
+  .pb-corpo{grid-template-columns:minmax(0,1fr)}
+  .pb-nova{display:block}
+  .pb-painel{display:none;position:fixed;z-index:45;left:0;right:0;bottom:0;max-height:88dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 0 0 100vmax #1f172066}
+  .pb-painel.is-open{display:block}
+  .pb-fechar{display:block}
+  body.tema-rosa:has(.pb-painel.is-open) #tab-posts{pointer-events:none}
+  body.tema-rosa #tab-posts .pb-painel{pointer-events:auto}
+  body.tema-rosa:has(.pb-painel.is-open) .rosa-fab{display:none}
+}
+@media (max-width:900px){
+  .pb-nova{position:fixed;z-index:40;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:60px;box-shadow:0 14px 30px #be185d66}
+  body.tema-rosa:has(.pb-painel.is-open) .pb-nova,body.tema-rosa:has(.sidebar.is-open) .pb-nova,body.tema-rosa:has(.modal-overlay:not(.is-hidden)) .pb-nova{display:none}
+}
+@media (max-width:560px){
+  .pb-lista li{flex-wrap:wrap}
+  .pb-acoes{width:100%}
+  .pb-acoes button{flex:1}
+}
+body.tema-rosa :is(#postsList,#usersList,#userDetail) .status-andamento{background:#fff7e8!important;color:#6a4b00!important;border-color:#f1ddb0!important}
+body.tema-rosa .field label.cp-upload{color:#9d174d;font-size:14px}
