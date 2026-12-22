@@ -159,3 +159,48 @@ new MutationObserver(fotoPrevia).observe($("#cImagesPreview"), { childList: true
 new MutationObserver(listarPessoas).observe(seletor, { childList: true });
 listarPessoas();
 previa();
+
+// ----- Publicações: filtros, status e painel "Nova publicação" -----
+const painel = $("#pbPainel");
+const statusPost = $("#pStatus");
+
+function pintarStatus() {
+  const v = statusPost.value;
+  document.querySelectorAll("#pbStatus button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.valor === v)));
+  $("#pbNota").textContent = v === "publicado" ? "Os usuários vão ver esta publicação." : "Não aparece para os usuários.";
+  $("#postSubmit .btn-label").textContent = v === "publicado" ? "Publicar" : v === "rascunho" ? "Salvar rascunho" : "Salvar arquivada";
+}
+
+function abrirPainel(abrir) {
+  painel.classList.toggle("is-open", abrir);
+  if (abrir) $("#pTitle").focus();
+}
+
+$("#pbStatus").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-valor]");
+  if (!b) return;
+  statusPost.value = b.dataset.valor;
+  pintarStatus();
+});
+
+$("#pbFiltros").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-status]");
+  if (!b) return;
+  $("#postStatusFilter").value = b.dataset.status;
+  $("#postStatusFilter").dispatchEvent(new Event("change"));
+});
+
+$("#pbNova").addEventListener("click", () => abrirPainel(true));
+$("#pbFechar").addEventListener("click", () => { abrirPainel(false); $("#pbNova").focus(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && painel.classList.contains("is-open") && !document.querySelector(".modal-overlay:not(.is-hidden)")) abrirPainel(false);
+});
+
+$("#pLink").addEventListener("change", (e) => {
+  const v = e.target.value.trim();
+  if (v && !/^([a-z][a-z0-9+.-]*:|\/)/i.test(v)) e.target.value = `https://${v}`;
+});
+
+// O reset só acontece quando a publicação é salva com sucesso.
+$("#postForm").addEventListener("reset", () => setTimeout(() => { pintarStatus(); abrirPainel(false); }));
+pintarStatus();
