@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/admin-tema.css?v=5">
+<link rel="stylesheet" href="/admin-tema.css?v=6">
 </head>
 <body class="tema-rosa">
 
@@ -278,33 +278,39 @@
 
       <!-- TUTORIAIS (YOUTUBE) -->
       <section class="admin-section" id="tab-tutorials">
-        <div class="panel-block">
-          <h3 id="tutorialFormTitle">Novo tutorial</h3>
-          <form class="form-grid" id="tutorialForm">
-            <div class="field"><label for="tTitle">Título</label><input type="text" id="tTitle" required></div>
-            <div class="field"><label for="tLink">Link do YouTube</label><input type="text" id="tLink" placeholder="https://www.youtube.com/watch?v=..." required></div>
-            <div class="field field-full"><label for="tDesc">Descrição (opcional)</label><textarea id="tDesc"></textarea></div>
-            <div class="field">
-              <label for="tStatus">Status</label>
-              <select id="tStatus">
-                <option value="publicado">Publicado</option>
-                <option value="oculto">Oculto (não aparece pro usuário)</option>
-              </select>
+        <div class="panel-block tu-bloco">
+          <h3>Tutoriais</h3>
+          <p class="us-sub">Vídeos de ajuda para os usuários</p>
+          <div class="tu-abas" id="tuAbas">
+            <button type="button" data-aba="novo" aria-pressed="true">Novo tutorial</button>
+            <button type="button" data-aba="lista" aria-pressed="false">Cadastrados (<span id="tuTotal">0</span>)</button>
+          </div>
+          <div class="tu-corpo" id="tuCorpo" data-aba="novo">
+            <form class="tu-card tu-form" id="tutorialForm">
+              <h4 id="tutorialFormTitle">Novo tutorial</h4>
+              <p class="tu-passo"><i>1</i> Cole o link</p>
+              <div class="field"><label for="tLink">Link do YouTube</label><input type="text" id="tLink" inputmode="url" placeholder="https://youtube.com/watch?v=…" required><p class="cp-nota" id="tuLinkNota" aria-live="polite">A miniatura aparece na prévia.</p></div>
+              <p class="tu-passo"><i>2</i> Descreva o vídeo</p>
+              <div class="field"><label for="tTitle">Título</label><input type="text" id="tTitle" required placeholder="Ex.: Como enviar um comprovante"></div>
+              <div class="field"><label for="tDesc">Descrição (opcional)</label><textarea id="tDesc" rows="4" placeholder="O que o vídeo ensina"></textarea></div>
+              <p class="tu-passo"><i>3</i> Quem vê</p>
+              <div class="tu-vis" id="tuVis" role="group" aria-label="Quem vê"><button type="button" data-valor="publicado" aria-pressed="true"><b>Publicado</b><small>Usuários veem</small></button><button type="button" data-valor="oculto" aria-pressed="false"><b>Oculto</b><small>Só o admin vê</small></button></div>
+              <select id="tStatus" hidden><option value="publicado">Publicado</option><option value="oculto">Oculto</option></select>
+              <button type="submit" class="btn-primary cp-enviar" id="tutorialSubmit"><span class="btn-label">Publicar tutorial</span></button>
+              <button type="button" class="btn-mini is-hidden" id="tutorialCancel">Cancelar edição</button>
+            </form>
+            <div class="tu-lateral">
+              <section class="tu-card tu-previa" aria-label="Prévia do tutorial">
+                <p class="cp-nota">Como o usuário vai ver</p>
+                <div class="tu-video" id="tuVideo"><span>▶︎</span></div>
+                <b id="tuNome"></b>
+                <p id="tuTexto"></p>
+              </section>
+              <section class="tu-card tu-cadastrados">
+                <h4>Cadastrados</h4>
+                <ul class="tu-lista" id="tutorialsList"><li>Carregando tutoriais…</li></ul>
+              </section>
             </div>
-            <div class="field field-full">
-              <button type="submit" class="btn-primary btn-inline" id="tutorialSubmit"><span class="btn-label">Publicar tutorial</span></button>
-              <button type="button" class="btn-mini is-hidden" id="tutorialCancel" style="margin-left:8px;">Cancelar edição</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel-block">
-          <h3>Tutoriais cadastrados</h3>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead><tr><th>Título</th><th>Vídeo</th><th>Status</th><th>Data</th><th>Ações</th></tr></thead>
-              <tbody id="tutorialsTableBody"><tr><td colspan="5"><span class="skeleton-td w-90"></span></td></tr></tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -555,7 +561,7 @@
 
 </div>
 
-<script type="module" src="/admin.js?v=4"></script>
-<script type="module" src="/admin-ui.js?v=4"></script>
+<script type="module" src="/admin.js?v=5"></script>
+<script type="module" src="/admin-ui.js?v=5"></script>
 </body>
 </html>
