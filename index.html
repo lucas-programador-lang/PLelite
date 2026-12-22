@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261230">
+<link rel="stylesheet" href="/style.css?v=20261231">
 </head>
 <body class="tema-c">
 
@@ -269,24 +269,36 @@
       </div>
 
       <div class="app-view" id="view-minha-conta">
-        <section class="campaign-section" id="minhaContaSection">
-          <div class="section-heading">
-            <h2><svg class="icon"><use href="#icon-user"></use></svg> Minha Conta</h2>
+        <section class="mc" id="minhaContaSection">
+          <div class="mc-hero">
+            <span class="mc-avatar" id="mcAvatar" aria-hidden="true"></span>
+            <div class="mc-id"><h2 id="mcName">Minha Conta</h2><p id="mcEmail"></p><span class="mc-pill">Conta ativa</span></div>
+            <div class="mc-stat"><strong id="mcCount">0</strong><span>Comprovantes enviados</span></div>
           </div>
-
-          <div class="panel-block">
-            <h3>Meus dados</h3>
-            <p class="modal-subtitle" style="margin:-8px 0 18px;">O e-mail aqui é só o registro de exibição — não altera o e-mail de login da sua conta.</p>
-            <form class="modal-form" id="accountForm" style="max-width:420px;">
-              <div class="field"><label for="accName">Nome</label><input type="text" id="accName" required></div>
-              <div class="field"><label for="accEmail">E-mail (exibição)</label><input type="email" id="accEmail" required></div>
-              <button type="submit" class="btn-primary" id="accountSubmit" style="max-width:200px;"><span class="btn-label">Salvar</span></button>
-            </form>
+          <div class="mc-grid">
+            <div class="mc-card"><header class="mc-head"><span><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg></span><div><h3>Meus dados</h3><p>Como você aparece na plataforma</p></div></header>
+              <form class="modal-form" id="accountForm">
+                <div class="field"><label for="accName">Nome</label><input type="text" id="accName" required></div>
+                <div class="field"><label for="accEmail">E-mail (exibição)</label><input type="email" id="accEmail" required></div>
+                <p class="mc-note">Este e-mail não altera o e-mail de login.</p>
+                <button type="submit" class="btn-primary" id="accountSubmit"><span class="btn-label">Salvar alterações</span></button>
+              </form>
+            </div>
+            <div class="mc-card"><header class="mc-head"><span><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg></span><div><h3>Trocar senha</h3><p>Proteja o seu acesso</p></div></header>
+              <form class="modal-form" id="passwordForm">
+                <div class="field"><label for="pwAtual">Senha atual</label><input type="password" id="pwAtual" autocomplete="current-password" required minlength="6"></div><div class="field"><label for="pwNova">Nova senha</label><input type="password" id="pwNova" autocomplete="new-password" required minlength="6"></div><div class="field"><label for="pwRepete">Repetir nova senha</label><input type="password" id="pwRepete" autocomplete="new-password" required minlength="6"></div>
+                <label class="mc-show"><input type="checkbox" id="pwShow"> Mostrar senhas</label>
+                <p class="mc-note" id="pwMsg" role="status">Use pelo menos 6 caracteres.</p>
+                <button type="submit" class="btn-primary mc-navy"><span class="btn-label">Atualizar senha</span></button>
+              </form>
+            </div>
           </div>
-
-          <div class="panel-block">
-            <h3>Minhas participações</h3>
+          <div class="mc-card mc-history"><header class="mc-head"><span><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg></span><div><h3>Minhas participações</h3><p>Seus comprovantes e o andamento de cada um</p></div></header>
             <div id="myHistoryList"><p class="empty-state">Carregando…</p></div>
+          </div>
+          <div class="mc-foot">
+            <a class="mc-wa" href="https://wa.me/5568999503477?text=vim%20pelo%20o%20site%20tenho%20interesse%20em%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20plataforma" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span><strong>Suporte no WhatsApp</strong><small>Fale com a nossa equipe</small></span></a>
+            <button type="button" class="mc-out" id="mcLogout"><svg class="icon" aria-hidden="true"><use href="#icon-logout"></use></svg>Sair da conta</button>
           </div>
         </section>
       </div>
@@ -344,6 +356,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module" src="/firebase-config.js"></script>
 <script type="module" src="/script.js?v=20261230"></script>
+<script type="module" src="/account.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
   var l = e.target.closest('.sidebar-link');
