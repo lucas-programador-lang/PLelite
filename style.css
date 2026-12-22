@@ -6100,3 +6100,35 @@ body.tema-c #sidebar .c-marca { justify-content: flex-start; flex: none; }
   body.tema-c #sidebar .sidebar-support { padding: 9px; }
 }
 @media (min-width:901px){ body.tema-c #sidebar { height: calc(100dvh - 112px); min-height: 0; } }
+
+/* ---------- Início: painel claro (opção A) ---------- */
+body.tema-c #view-inicio{color:#1c2042;max-width:1100px;margin:0 auto}
+body.tema-c #view-inicio.is-active{display:flex;flex-direction:column;gap:14px}
+body.tema-c #view-inicio h2{margin:0;font:800 28px var(--font-body);color:#1c2042}
+body.tema-c #view-inicio p{margin:0;font-size:13px;color:#565a75}
+body.tema-c #view-inicio .h-card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 20px #1c20420d;display:flex;flex-direction:column;gap:8px;min-width:0}
+body.tema-c #view-inicio .h-topo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+body.tema-c #view-inicio .h-total{justify-content:center;border-top:5px solid #e4b95b;padding:24px}
+body.tema-c #view-inicio .h-total>span{font-size:13px;color:#565a75}
+body.tema-c #view-inicio .h-total>strong{font:800 clamp(36px,5vw,52px)/1.2 var(--font-body)}
+body.tema-c #view-inicio .h-acoes{display:flex;flex-wrap:wrap;gap:8px}
+body.tema-c #view-inicio .h-acoes .c-btn{flex:1;align-self:stretch;border-color:#e4b95b;color:#1c2042}
+body.tema-c #view-inicio .h-acoes .c-btn--ouro{background:#e4b95b}
+body.tema-c #view-inicio .h-stats{justify-content:center;gap:18px}
+body.tema-c #view-inicio .h-stat{display:flex;align-items:center;gap:12px}
+body.tema-c #view-inicio .h-stat i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:#fcf1d9}
+body.tema-c #view-inicio .h-stat div{display:flex;flex-direction:column;flex:1;min-width:0}
+body.tema-c #view-inicio .h-stat span{font-size:12px;color:#565a75}
+body.tema-c #view-inicio .h-stat strong{font-size:21px}
+body.tema-c #view-inicio .h-atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.tema-c #view-inicio .h-atalhos button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;background:#fff;color:#1c2042;font:700 12px var(--font-body);cursor:pointer}
+body.tema-c #view-inicio .h-novidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.tema-c #view-inicio .h-novidades button{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:#7a5a12;font:800 13px var(--font-body);cursor:pointer}
+@media (max-width:900px){
+  body.tema-c #view-inicio h2{font-size:22px}
+  body.tema-c #view-inicio .h-topo,body.tema-c #view-inicio .h-novidades{grid-template-columns:minmax(0,1fr)}
+  body.tema-c #view-inicio .h-stats{gap:10px;padding:14px}
+  body.tema-c #view-inicio .h-stat div{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  body.tema-c #view-inicio .h-stat strong{font-size:17px}
+  body.tema-c #view-inicio .h-sorteios{display:none}
+}
