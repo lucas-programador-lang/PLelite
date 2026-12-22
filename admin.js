@@ -1613,6 +1613,10 @@ document.getElementById("raffleForm").addEventListener("submit", async (e) => {
   showToast("Sorteio atualizado!", "success");
 });
 
+document.getElementById("bfIrUsuarios").addEventListener("click", () => {
+  document.querySelector('.admin-tab[data-tab="users"]').click();
+});
+
 function renderRaffleAdmin() {
   // Só preenche o formulário na primeira vez, pra não apagar o que o
   // admin está digitando se o valor mudar em tempo real vindo de outro lugar.
@@ -1621,10 +1625,19 @@ function renderRaffleAdmin() {
     document.getElementById("rDate").value = raffleCache.date || "";
     document.getElementById("rWinner").value = raffleCache.winner || "";
     document.getElementById("rRules").value = raffleCache.rules || "";
-    raffleFormPrefilled = true;
+    // Só trava depois que os dados do sorteio chegaram do banco.
+    raffleFormPrefilled = Object.keys(raffleCache).length > 0;
   }
 
   renderEligibleTable();
+
+  // Resumo do topo: mostra sempre o que está salvo no banco.
+  document.getElementById("bfFund").textContent = formatCurrency(raffleCache.fund || 0);
+  document.getElementById("bfDate").textContent = raffleCache.date
+    ? raffleCache.date.split("-").reverse().join("/")
+    : "A definir";
+  document.getElementById("bfCount").textContent = Object.keys(raffleEntriesCache).length;
+  document.getElementById("bfStatus").textContent = raffleCache.winner ? "Sorteio realizado" : "Aguardando sorteio";
 
   const body = document.getElementById("raffleTableBody");
   const list = Object.entries(raffleEntriesCache);
