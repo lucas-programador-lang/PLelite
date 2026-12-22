@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261224">
+<link rel="stylesheet" href="/style.css?v=20261225">
 </head>
 <body class="tema-c">
 
@@ -139,45 +139,19 @@
       <div id="dashboardContent" class="is-hidden">
 
         <div class="app-view is-active" id="view-inicio">
-          <section class="metrics-grid" id="metricsGrid">
-            <article class="metric-card metric-card--pago">
-              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-coins"></use></svg>
-              <div class="metric-head">
-                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span>
-                <span class="metric-label">TOTAL PAGO EM PATROCÍNIOS</span>
-              </div>
-              <span class="metric-value" id="metricRewards">—</span>
-              <button type="button" class="c-btn c-btn--ouro" data-go="patrocinios">Patrocinar</button>
-            </article>
-            <article class="metric-card metric-card--sorteio">
-              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-gift"></use></svg>
-              <div class="metric-head">
-                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-gift"></use></svg></span>
-                <span class="metric-label">TOTAL ARRECADADO P/ SORTEIOS</span>
-              </div>
-              <span class="metric-value" id="metricBonusFund">—</span>
-            </article>
-            <article class="metric-card metric-card--users">
-              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-users"></use></svg>
-              <div class="metric-head">
-                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-users"></use></svg></span>
-                <span class="metric-label">USUÁRIOS PARTICIPANTES</span>
-              </div>
-              <span class="metric-value" id="metricActiveUsers">—</span>
-            </article>
-            <article class="metric-card metric-card--camp">
-              <svg class="metric-watermark" aria-hidden="true"><use href="#icon-megaphone"></use></svg>
-              <div class="metric-head">
-                <span class="metric-icon" aria-hidden="true"><svg class="icon"><use href="#icon-megaphone"></use></svg></span>
-                <span class="metric-label">CAMPANHAS ATIVAS</span>
-              </div>
-              <span class="metric-value" id="metricActiveCampaigns">—</span>
-            </article>
-          </section>
-          <div class="c-atalhos"><button type="button" class="c-btn" data-go="deposito">Depósito</button><button type="button" class="c-btn" data-go="andamentos">Andamentos</button><button type="button" class="c-btn" data-go="tutoriais">Tutoriais</button></div>
-          <div class="c-extra">
-            <div class="c-box"><b>Publicações</b><p>Veja as novidades da plataforma.</p><button type="button" class="c-btn" data-go="publicacoes">Ver publicações</button></div>
-            <div class="c-box"><b>Sorteios</b><p>Acompanhe os sorteios disponíveis.</p><button type="button" class="c-btn" data-go="sorteios">Ver sorteios</button></div>
+          <div class="h-ola"><h2 id="hOla">Olá</h2><p>Veja o resumo da plataforma.</p></div>
+          <div class="h-topo">
+            <section class="h-card h-total">
+              <span>Total pago em patrocínios</span>
+              <strong id="metricRewards">—</strong>
+              <div class="h-acoes"><button type="button" class="c-btn c-btn--ouro" data-go="patrocinios">Ver patrocínios</button><button type="button" class="c-btn" data-go="deposito">Depósito</button></div>
+            </section>
+            <section class="h-card h-stats"><div class="h-stat"><i><svg class="icon" aria-hidden="true"><use href="#icon-gift"></use></svg></i><div><span>Fundo de sorteios</span><strong id="metricBonusFund">—</strong></div></div><div class="h-stat"><i><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></i><div><span>Participantes</span><strong id="metricActiveUsers">—</strong></div></div><div class="h-stat"><i><svg class="icon" aria-hidden="true"><use href="#icon-megaphone"></use></svg></i><div><span>Campanhas ativas</span><strong id="metricActiveCampaigns">—</strong></div></div></section>
+          </div>
+          <div class="h-atalhos"><button type="button" data-go="tutoriais"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>Tutoriais</button><button type="button" data-go="andamentos"><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg>Andamentos</button><button type="button" data-go="minha-conta"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>Minha Conta</button></div>
+          <div class="h-novidades">
+            <section class="h-card"><b>Publicações</b><p>Veja as novidades da plataforma.</p><button type="button" data-go="publicacoes">Ver todas as publicações</button></section>
+            <section class="h-card h-sorteios"><b>Sorteios</b><p>Acompanhe os sorteios disponíveis.</p><button type="button" data-go="sorteios">Ver sorteios</button></section>
           </div>
       </div>
 
@@ -420,6 +394,17 @@ document.addEventListener('click', function (e) {
     if (e.target.closest('#cFundo, #cSheet button, .sidebar-link')) abrir(false);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
+})();
+</script>
+<script>
+(function () {
+  var nome = document.getElementById('sidebarUserName'), ola = document.getElementById('hOla');
+  function saudar() {
+    var n = nome.textContent.trim().split(' ')[0];
+    ola.textContent = n && n !== '—' ? 'Olá, ' + n : 'Olá';
+  }
+  new MutationObserver(saudar).observe(nome, { childList: true, characterData: true, subtree: true });
+  saudar();
 })();
 </script>
 </body>
