@@ -199,3 +199,40 @@ body.tema-rosa .pb-acoes .btn-mini{min-height:44px;padding:0 16px;border-radius:
 }
 body.tema-rosa :is(#postsList,#usersList,#userDetail) .status-andamento{background:#fff7e8!important;color:#6a4b00!important;border-color:#f1ddb0!important}
 body.tema-rosa .field label.cp-upload{color:#9d174d;font-size:14px}
+
+/* Tutoriais: vídeo primeiro + prévia */
+body.tema-rosa #tab-tutorials .tu-bloco{animation:none;transform:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;padding:0;overflow:visible}
+.tu-corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.tu-lateral{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tu-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:18px;background:#fff;border:1px solid #f0dbe4;border-radius:20px;overflow-wrap:anywhere}
+.tu-card h4{margin:0;font-size:16px}
+.tu-card .field{margin:0}
+.tu-card :is(input,textarea){width:100%;min-height:46px;padding:10px 14px;box-sizing:border-box}
+.tu-passo{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-weight:800}
+.tu-passo i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#be185d;color:#fff;font-style:normal;font-size:13px}
+.tu-vis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tu-vis button{min-height:58px;padding:8px 14px;text-align:left;border:1.5px solid #f0dbe4;border-radius:14px;background:#fff;color:#22171d;font-family:var(--font-body);cursor:pointer}
+.tu-vis button[aria-pressed=true]{border-color:#be185d;background:#fce7f0}
+.tu-vis small{display:block;color:#6b5a63}
+.tu-previa p{margin:0;font-size:13px;white-space:pre-line}
+.tu-video,.tu-mini{display:flex;align-items:center;justify-content:center;border-radius:14px;background:#4a0d2a center/cover no-repeat;color:#fff}
+.tu-video{aspect-ratio:16/9}
+:is(.tu-video,.tu-mini) span{display:flex;align-items:center;justify-content:center;width:44px;height:32px;border-radius:10px;background:#be185d}
+.tu-mini{flex:none;width:104px;height:62px;font-size:11px;text-decoration:none}
+.tu-mini span{width:30px;height:22px;font-size:11px}
+.tu-lista{margin:0;padding:0;list-style:none}
+.tu-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #f1e6eb}
+.tu-info{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px}
+.tu-info small{color:#6b5a63}
+.tu-acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+body.tema-rosa .tu-acoes .btn-mini{min-height:44px;border-radius:14px;cursor:pointer}
+body.tema-rosa #tutorialsList .status-andamento{background:#fff7e8!important;color:#6a4b00!important;border-color:#f1ddb0!important}
+body.tema-rosa #tutorialCancel{min-height:46px;cursor:pointer}
+.tu-abas{display:none;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px;padding:4px;border-radius:16px;background:#fce7f0}
+.tu-abas button{min-height:46px;border:0;border-radius:12px;background:none;color:#9d174d;font:800 13px var(--font-body);cursor:pointer}
+.tu-abas button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #4a0d2a1f}
+@media (max-width:900px){
+  .tu-abas{display:grid}
+  .tu-corpo{grid-template-columns:minmax(0,1fr)}
+  .tu-corpo[data-aba=novo] .tu-cadastrados,.tu-corpo[data-aba=lista] :is(.tu-form,.tu-previa){display:none}
+}
