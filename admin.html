@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/admin-tema.css?v=3">
+<link rel="stylesheet" href="/admin-tema.css?v=4">
 </head>
 <body class="tema-rosa">
 
@@ -154,26 +154,47 @@
 
       <!-- CAMPANHAS -->
       <section class="admin-section" id="tab-campaigns">
-        <div class="panel-block">
+        <div class="panel-block cp-bloco">
           <h3>Nova campanha</h3>
-          <form class="form-grid" id="campaignForm">
-            <div class="field"><label for="cTitle">Nome</label><input type="text" id="cTitle" required></div>
-            <div class="field"><label for="cPlan">Plano exigido</label><input type="text" id="cPlan" placeholder="ex: Bronze, Prata, Ouro"></div>
-            <div class="field"><label for="cMachines">Máquinas/planos envolvidos</label><input type="text" id="cMachines" placeholder="ex: Máquina A, Plano Turbo"></div>
-            <div class="field field-full"><label for="cDesc">Descrição</label><textarea id="cDesc"></textarea></div>
-            <div class="field field-full"><label for="cImages">Fotos</label><input type="file" id="cImages" accept="image/*" multiple><div class="image-preview-row" id="cImagesPreview"></div></div>
-            <div class="field"><label for="cBudget">Orçamento (R$)</label><input type="number" id="cBudget" min="0" step="0.01"></div>
-            <div class="field"><label for="cMaxSlots">Limite de vagas</label><input type="number" id="cMaxSlots" min="1" value="3"></div>
-            <div class="field"><label for="cStart">Data de início</label><input type="date" id="cStart"></div>
-            <div class="field"><label for="cEnd">Data de término</label><input type="date" id="cEnd"></div>
-            <div class="field"><label for="cWhats">WhatsApp (só números, com DDI)</label><input type="text" id="cWhats" placeholder="5568999503477"></div>
-            <div class="field"><label for="cWhatsMsg">Mensagem pré-configurada</label><input type="text" id="cWhatsMsg" placeholder="vim pelo site"></div>
-            <div class="field field-full">
-              <label for="cVisibleTo">Visível só para (deixe sem selecionar = todos autorizados)</label>
-              <select id="cVisibleTo" multiple size="4" class="btn-mini" style="width:100%;height:auto;"></select>
+          <p class="us-sub">Preencha os dados, confira a prévia e publique</p>
+          <form class="cp-form" id="campaignForm">
+            <div class="cp-coluna">
+              <fieldset class="cp-card"><legend>Informações</legend>
+                <div class="field"><label for="cTitle">Nome</label><input type="text" required placeholder="Nome da campanha" id="cTitle"></div>
+                <div class="field"><label for="cPlan">Plano exigido</label><input type="text" placeholder="ex: Bronze, Prata, Ouro" id="cPlan"></div>
+                <div class="field cp-full"><label for="cMachines">Máquinas/planos envolvidos</label><input type="text" placeholder="ex: Máquina A, Plano Turbo" id="cMachines"></div>
+                <div class="field cp-full"><label for="cDesc">Descrição</label><textarea id="cDesc" rows="4" placeholder="Explique a campanha"></textarea></div>
+              </fieldset>
+              <fieldset class="cp-card"><legend>Vagas e prazo</legend>
+                <div class="field"><label for="cBudget">Orçamento (R$)</label><input type="number" min="0" step="0.01" placeholder="0,00" id="cBudget"></div>
+                <div class="field"><label for="cMaxSlots">Limite de vagas</label><input type="number" min="1" value="3" id="cMaxSlots"></div>
+                <div class="field"><label for="cStart">Data de início</label><input type="date" id="cStart"></div>
+                <div class="field"><label for="cEnd">Data de término</label><input type="date" id="cEnd"></div>
+              </fieldset>
+              <fieldset class="cp-card"><legend>Contato</legend>
+                <div class="field"><label for="cWhats">WhatsApp (com DDI)</label><input type="text" inputmode="numeric" placeholder="55 + DDD + número" id="cWhats"></div>
+                <div class="field"><label for="cWhatsMsg">Mensagem pronta</label><input type="text" placeholder="vim pelo site" id="cWhatsMsg"></div>
+              </fieldset>
             </div>
-            <div class="field field-full"><label for="cSubmit"></label>
-              <button type="submit" class="btn-primary btn-inline" id="campaignSubmit"><span class="btn-label">Criar campanha</span></button>
+            <div class="cp-coluna cp-lateral">
+              <fieldset class="cp-card"><legend>Fotos</legend>
+                <label class="cp-upload cp-full">+ Adicionar fotos<input type="file" id="cImages" accept="image/*" multiple></label>
+                <div class="image-preview-row cp-full" id="cImagesPreview"></div>
+              </fieldset>
+              <fieldset class="cp-card"><legend>Quem pode ver</legend>
+                <p class="cp-nota cp-full" id="cpContagem" aria-live="polite">Todos os autorizados</p>
+                <input type="search" class="cp-full" id="cpBusca" placeholder="Buscar usuário" aria-label="Buscar usuário">
+                <div class="cp-pessoas cp-full" id="cpPessoas"></div>
+                <select id="cVisibleTo" multiple hidden></select>
+              </fieldset>
+              <section class="cp-card cp-previa" aria-label="Prévia da campanha">
+                <p class="cp-nota">Como o usuário vai ver</p>
+                <div class="cp-foto" id="cpFoto">Sem foto</div>
+                <b id="cpNome"></b>
+                <span class="cp-nota" id="cpInfo"></span>
+                <p id="cpDesc"></p>
+              </section>
+              <button type="submit" class="btn-primary cp-enviar" id="campaignSubmit"><span class="btn-label">Criar campanha</span></button>
             </div>
           </form>
         </div>
@@ -539,7 +560,7 @@
 
 </div>
 
-<script type="module" src="/admin.js?v=2"></script>
-<script type="module" src="/admin-ui.js?v=2"></script>
+<script type="module" src="/admin.js?v=3"></script>
+<script type="module" src="/admin-ui.js?v=3"></script>
 </body>
 </html>
