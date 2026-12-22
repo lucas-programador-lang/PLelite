@@ -6346,3 +6346,44 @@ body.tema-c #view-deposito .deposito-status.is-confirmed{color:#1a7048}
   body.tema-c #view-deposito .dp-row{grid-template-columns:minmax(0,1fr)}
   body.tema-c #view-deposito .dp-value input{width:180px;font-size:48px}
 }
+
+/* ===== Minha Conta ===== */
+body.tema-c:has(#view-minha-conta.app-view.is-active) .app-main.app-main{background:#eef0f6}
+body.tema-c #view-minha-conta .mc{display:flex;flex-direction:column;gap:18px;max-width:920px;margin:0 auto;color:#1c2042}
+body.tema-c #view-minha-conta .mc h2,body.tema-c #view-minha-conta .mc h3,body.tema-c #view-minha-conta .mc p{margin:0;font-family:var(--font-body);color:inherit}
+body.tema-c #view-minha-conta .mc-hero{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:28px;border-radius:28px;color:#fff;background:radial-gradient(circle at 100% 0,#3a4178,#1c2042 60%);border-bottom:5px solid #e4b95b;box-shadow:0 18px 40px #1c204233}
+body.tema-c #view-minha-conta .mc-avatar{display:grid;place-items:center;width:72px;height:72px;border-radius:24px;background:#e4b95b;color:#1c2042;font:800 24px var(--font-body)}
+body.tema-c #view-minha-conta .mc-id{flex:1;min-width:180px;overflow-wrap:anywhere}
+body.tema-c #view-minha-conta .mc-id h2{font-size:24px}
+body.tema-c #view-minha-conta .mc-id p{font-size:13px;color:#d5d7e6}
+body.tema-c #view-minha-conta .mc-pill{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:99px;background:#dcf5e6;color:#0d5c35;font-size:12px;font-weight:800}
+body.tema-c #view-minha-conta .mc-stat{padding:12px 20px;border-radius:18px;background:#ffffff17}
+body.tema-c #view-minha-conta .mc-stat strong{display:block;font-size:30px;color:#e4b95b}
+body.tema-c #view-minha-conta .mc-stat span{font-size:12px}
+body.tema-c #view-minha-conta .mc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+body.tema-c #view-minha-conta .mc-card{display:flex;flex-direction:column;gap:18px;padding:24px;border-radius:24px;background:#fff;box-shadow:0 10px 30px #1c204212}
+body.tema-c #view-minha-conta .mc-head{display:flex;align-items:center;gap:12px}
+body.tema-c #view-minha-conta .mc-head>span{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:15px;background:#fcf1d9}
+body.tema-c #view-minha-conta .mc-head .icon{width:22px;height:22px;color:#1c2042;stroke:currentColor}
+body.tema-c #view-minha-conta .mc-head h3{font-size:18px}
+body.tema-c #view-minha-conta .mc-head p,body.tema-c #view-minha-conta .mc-note{font-size:13px;color:#565a75}
+body.tema-c #view-minha-conta .modal-form{display:flex;flex-direction:column;flex:1;gap:12px}
+body.tema-c #view-minha-conta .field label{color:#1c2042;font:700 13px var(--font-body);text-transform:none;letter-spacing:0}
+body.tema-c #view-minha-conta .field input{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid #e1e4ee;background:#f3f4f9;color:#1c2042}
+body.tema-c #view-minha-conta .field input:focus{outline:2px solid #1c2042;outline-offset:1px;background:#fff}
+body.tema-c #view-minha-conta .mc-show{display:flex;align-items:center;gap:8px;min-height:32px;font-size:13px}
+body.tema-c #view-minha-conta .btn-primary{width:100%;max-width:none;min-height:50px;margin-top:auto;border:0;border-radius:99px;background:#e4b95b;color:#1c2042;font:800 15px var(--font-body);box-shadow:0 10px 22px #e4b95b55}
+body.tema-c #view-minha-conta .btn-primary.mc-navy{background:#1c2042;color:#fff;box-shadow:0 10px 22px #1c204233}
+body.tema-c #view-minha-conta .btn-primary:disabled{opacity:.6}
+body.tema-c #view-minha-conta .empty-state{padding:24px;border:0;border-radius:16px;background:#f3f4f9;color:#565a75;text-align:center}
+body.tema-c #view-minha-conta .campaign-card{background:#f3f4f9;border:1px solid #e1e4ee;box-shadow:none;color:#1c2042}
+body.tema-c #view-minha-conta .campaign-card :is(.campaign-title,.campaign-meta,.campaign-meta *){color:#1c2042}
+body.tema-c #view-minha-conta .mc-foot{display:flex;flex-wrap:wrap;gap:12px}
+body.tema-c #view-minha-conta .mc-wa,body.tema-c #view-minha-conta .mc-out{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:10px 24px;border-radius:20px;cursor:pointer;text-decoration:none;font:800 14px var(--font-body)}
+body.tema-c #view-minha-conta .mc-wa{flex:1 1 260px;background:#128c4a;color:#fff;box-shadow:0 10px 24px #128c4a40}
+body.tema-c #view-minha-conta .mc-wa .icon{width:34px;height:34px;fill:currentColor;stroke:none}
+body.tema-c #view-minha-conta .mc-wa span{display:flex;flex-direction:column;text-align:left}
+body.tema-c #view-minha-conta .mc-wa small{font-weight:600}
+body.tema-c #view-minha-conta .mc-out{flex:1 1 180px;background:#fff;border:1px solid #f0c9c1;color:#a12f1c}
+body.tema-c #view-minha-conta .mc-out .icon{width:20px;height:20px;stroke:currentColor}
+@media (max-width:900px){body.tema-c #view-minha-conta .mc{padding-bottom:110px}body.tema-c #view-minha-conta .mc-hero{padding:22px 18px}body.tema-c #view-minha-conta .mc-card{padding:20px 16px}}
