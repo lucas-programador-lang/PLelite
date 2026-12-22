@@ -440,6 +440,8 @@ async function setEligibility(eligible) {
     const updates = {};
     uids.forEach((uid) => {
       updates[`users/${uid}/referredBy`] = eligible ? (usersCache[uid]?.referredBy || "admin") : null;
+      // Sem elegibilidade, sai também da lista do sorteio.
+      if (!eligible) updates[`raffleEntries/${uid}`] = null;
     });
     await update(ref(db), updates);
     logAction(`${eligible ? "Tornou elegível(is)" : "Removeu a elegibilidade de"} ${uids.length} usuário(s) no sorteio`);
