@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261226">
+<link rel="stylesheet" href="/style.css?v=20261227">
 </head>
 <body class="tema-c">
 
@@ -182,24 +182,22 @@
       </div>
 
       <div class="app-view" id="view-patrocinios">
-        <section class="campaign-section" id="patrociniosSection">
-          <div class="section-heading">
-            <h2>Campanhas disponíveis e ativas</h2>
-            <span id="activeCount"></span>
-          </div>
+        <div class="p-topo" id="patrociniosSection"><h2>Patrocínios</h2><p>Acompanhe suas campanhas.</p></div>
+        <div class="p-abas" role="tablist" aria-label="Campanhas">
+          <button type="button" role="tab" id="pAba-a" aria-controls="pPainel-a" aria-selected="true">Ativas <span id="activeCount"></span></button>
+          <button type="button" role="tab" id="pAba-c" aria-controls="pPainel-c" aria-selected="false">Concluídas <span id="completedCount"></span></button>
+        </div>
+        <section class="p-painel" id="pPainel-a" role="tabpanel" aria-labelledby="pAba-a">
           <div class="campaign-grid" id="activeCampaigns">
             <div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
           </div>
+          <button type="button" class="c-btn c-btn--ouro p-ver" data-go="publicacoes">Ver publicações</button>
         </section>
-
-        <section class="campaign-section">
-          <div class="section-heading">
-            <h2>Campanhas concluídas</h2>
-            <span id="completedCount"></span>
-          </div>
+        <section class="p-painel" id="pPainel-c" role="tabpanel" aria-labelledby="pAba-c" hidden>
           <div class="campaign-grid" id="completedCampaigns">
             <div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
           </div>
+          
         </section>
       </div>
 
@@ -350,7 +348,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module" src="/firebase-config.js"></script>
-<script type="module" src="/script.js?v=20261226"></script>
+<script type="module" src="/script.js?v=20261227"></script>
 <script>
 document.addEventListener('click', function (e) {
   var l = e.target.closest('.sidebar-link');
@@ -406,6 +404,16 @@ document.addEventListener('click', function (e) {
   new MutationObserver(saudar).observe(nome, { childList: true, characterData: true, subtree: true });
   saudar();
 })();
+</script>
+<script>
+document.querySelectorAll('.p-abas [role="tab"]').forEach(function (aba) {
+  aba.addEventListener('click', function () {
+    document.querySelectorAll('.p-abas [role="tab"]').forEach(function (o) {
+      o.setAttribute('aria-selected', o === aba);
+      document.getElementById(o.getAttribute('aria-controls')).hidden = o !== aba;
+    });
+  });
+});
 </script>
 </body>
 </html>
