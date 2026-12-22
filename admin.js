@@ -1514,17 +1514,14 @@ function renderValidationsTable() {
 /* ---------- Histórico de participantes ---------- */
 
 function renderHistoryTable() {
-  const body = document.getElementById("historyTableBody");
+  const list = document.getElementById("historyList");
+  const summary = document.getElementById("historySummary");
+  const filter = document.querySelector("#historyFilters [aria-pressed='true']").dataset.filter;
 
   const entries = Object.entries(validationsCache)
     .map(([id, v]) => ({ id, ...v }))
     .filter((v) => v.status === "aprovado")
     .sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
-
-  if (entries.length === 0) {
-    body.innerHTML = `<tr><td colspan="9">Nenhuma participação aprovada ainda.</td></tr>`;
-    return;
-  }
 
   // Conta quantas vezes cada userId aparece no histórico aprovado
   const countByUser = {};
@@ -1532,44 +1529,60 @@ function renderHistoryTable() {
     countByUser[v.userId] = (countByUser[v.userId] || 0) + 1;
   });
 
-  body.innerHTML = entries.map((v) => {
+  const done = entries.filter((v) => v.withdrawalDone).length;
+  const pending = entries.length - done;
+  summary.hidden = entries.length === 0;
+  summary.innerHTML = `
+    <div><span>Saques a marcar</span><b>${pending}</b></div>
+    <div><span>Saques feitos</span><b>${done}</b></div>
+    <div class="hs-progresso"><span>${done} de ${entries.length} saques feitos</span>
+      <div class="hs-barra"><i style="width:${entries.length ? (done / entries.length) * 100 : 0}%"></i></div></div>`;
+
+  const visible = entries.filter((v) =>
+    filter === "todos" || (filter === "feito") === Boolean(v.withdrawalDone));
+
+  if (visible.length === 0) {
+    list.innerHTML = `<p class="hs-vazio">${entries.length === 0
+      ? "Nenhuma participação aprovada ainda."
+      : "Nenhuma participação neste filtro."}</p>`;
+    return;
+  }
+
+  const step = (ok, title, detail) =>
+    `<li class="${ok ? "is-ok" : ""}"><i>${ok ? "✓" : ""}</i><b>${title}</b><span>${detail}</span></li>`;
+
+  list.innerHTML = visible.map((v) => {
     const u = usersCache[v.userId];
     const c = campaignsCache[v.campaignId];
     const userName = (u && u.name) || v.userName || "—";
     const value = c && c.budget ? formatCurrency(c.budget) : "—";
-    const timesParticipated = countByUser[v.userId] || 1;
-
-    const statusTag = v.participantFinalized
-      ? `<span class="status-tag status-concluida">✅ FINALIZADO</span>`
-      : v.status === "aprovado"
-      ? `<span class="status-tag status-ativa">Aprovado</span>`
-      : v.status === "rejeitado"
-      ? `<span class="status-tag status-cancelada">Rejeitado</span>`
-      : `<span class="status-tag status-andamento">Pendente</span>`;
-
-    const resultTag = !c || !c.result
-      ? "—"
+    const initials = userName.trim().split(/\s+/).slice(0, 2).map((p) => p.charAt(0)).join("").toUpperCase();
+    const result = !c || !c.result
+      ? `<span class="hs-resultado">Resultado: —</span>`
       : c.result === "sucesso"
-      ? `<span class="status-tag status-ativa">🟢 Sucesso</span>`
-      : `<span class="status-tag status-cancelada">🔴 Prejuízo</span>`;
+      ? `<span class="hs-resultado is-sucesso">Resultado: sucesso</span>`
+      : `<span class="hs-resultado is-prejuizo">Resultado: prejuízo</span>`;
 
     return `
-      <tr>
-        <td>${escapeHtml(userName)}</td>
-        <td>${escapeHtml(v.campaignTitle || "—")}</td>
-        <td>${timesParticipated}x</td>
-        <td>${value}</td>
-        <td>${v.startDate ? formatDateOnly(v.startDate) : "—"}</td>
-        <td>${v.endDate ? formatDateOnly(v.endDate) : "—"}</td>
-        <td>${v.withdrawalDone
-          ? `<span class="status-tag status-ativa">Sim</span>`
-          : `<button class="btn-mini" data-action="toggle-withdrawal" data-id="${v.id}" data-uid="${v.userId || ""}">Marcar saque</button>`}</td>
-        <td>${resultTag}</td>
-        <td>${statusTag}</td>
-      </tr>`;
+      <article class="hs-card${v.withdrawalDone ? " is-done" : ""}">
+        <header>
+          <span class="hs-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+          <div><h4>${escapeHtml(userName)}</h4><small>${escapeHtml(v.campaignTitle || "—")} · ${countByUser[v.userId] || 1}x</small></div>
+          <span class="hs-selo">${v.withdrawalDone ? "Concluído" : "Saque pendente"}</span>
+        </header>
+        <div class="hs-valor"><strong>${value}</strong>${result}</div>
+        <ol class="hs-etapas">
+          ${step(true, "Entrada", v.startDate ? formatDateOnly(v.startDate) : "—")}
+          ${step(Boolean(v.participantFinalized), v.participantFinalized ? "Finalizado" : "Finalização", v.endDate ? formatDateOnly(v.endDate) : "—")}
+          ${step(Boolean(v.withdrawalDone), "Saque", v.withdrawalDone ? "feito" : "a marcar")}
+        </ol>
+        ${v.withdrawalDone
+          ? `<p class="hs-feito">✓ Saque feito</p>`
+          : `<button type="button" class="hs-marcar" data-action="toggle-withdrawal" data-id="${v.id}" data-uid="${v.userId || ""}">Marcar saque</button>`}
+      </article>`;
   }).join("");
 
-  body.querySelectorAll("button[data-action='toggle-withdrawal']").forEach((btn) => {
+  list.querySelectorAll("button[data-action='toggle-withdrawal']").forEach((btn) => {
     btn.addEventListener("click", async () => {
       await update(ref(db, `validations/${btn.dataset.id}`), { withdrawalDone: true });
       if (btn.dataset.uid) {
@@ -1578,6 +1591,13 @@ function renderHistoryTable() {
     });
   });
 }
+
+document.getElementById("historyFilters").addEventListener("click", (e) => {
+  const chosen = e.target.closest("button[data-filter]");
+  if (!chosen) return;
+  chosen.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === chosen)));
+  renderHistoryTable();
+});
 
 /* ---------- Bonificação / sorteio ---------- */
 
