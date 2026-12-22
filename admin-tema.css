@@ -125,3 +125,28 @@ body.tema-rosa .us-ficha .btn-mini.us-principal{background:#be185d!important;col
   body.tema-rosa:has(.us-ficha.is-open) #tab-users{pointer-events:none}
   body.tema-rosa #tab-users .us-ficha{pointer-events:auto}
 }
+
+/* Nova campanha: seções + prévia */
+body.tema-rosa #tab-campaigns .cp-bloco{animation:none;transform:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;padding:0;overflow:visible}
+.cp-form{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.cp-coluna{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cp-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;margin:0;padding:18px;background:#fff;border:1px solid #f0dbe4;border-radius:18px}
+.cp-card legend{float:left;width:100%;grid-column:1/-1;font-weight:800;font-size:15px}
+.cp-card .field{min-width:0;margin:0}
+.cp-card :is(input:not([type=checkbox]),textarea){width:100%;min-height:46px;box-sizing:border-box}
+.cp-full{grid-column:1/-1}
+.cp-nota{margin:0;font-size:12px;color:#6b5a63}
+.cp-upload{position:relative;display:flex;align-items:center;justify-content:center;min-height:80px;border:2px dashed #be185d;border-radius:14px;background:#fce7f0;color:#9d174d;font-weight:800;cursor:pointer}
+.cp-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.cp-upload:focus-within{outline:3px solid #be185d;outline-offset:2px}
+.cp-pessoas{max-height:220px;overflow-y:auto}
+.cp-pessoas label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px}
+.cp-pessoas label[hidden]{display:none}
+.cp-pessoas input{width:20px;height:20px;flex:none;accent-color:#be185d}
+.cp-previa{grid-template-columns:minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.cp-previa p{margin:0;font-size:13px;white-space:pre-line}
+.cp-foto{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:14px;background:#fce7f0 center/cover no-repeat;color:#9d174d;font-weight:700}
+body.tema-rosa .cp-enviar{min-height:52px;width:100%;font-size:15px;border-radius:14px}
+@media (max-width:1100px){.cp-form{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cp-card{grid-template-columns:minmax(0,1fr)}}
+.cp-card :is(textarea,input[type=search]){padding:10px 14px}
