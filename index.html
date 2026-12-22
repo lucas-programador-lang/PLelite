@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261223">
+<link rel="stylesheet" href="/style.css?v=20261224">
 </head>
 <body class="tema-c">
 
@@ -48,6 +48,7 @@
 
   <header class="app-header">
     <div class="app-header-left">
+      <div class="c-marca header-mobile-only"><b>P</b><span><strong>PLElite</strong><small>Patrocínios</small></span></div>
       <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menu">
         <svg class="icon"><use href="#icon-menu"></use></svg>
       </button>
@@ -75,6 +76,9 @@
 
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
+  <div class="c-fundo" id="cFundo"></div>
+  <div class="c-sheet" id="cSheet"><button type="button" data-go="tutoriais"><svg class="icon"><use href="#icon-play"></use></svg><span>Tutoriais</span></button><button type="button" data-go="andamentos"><svg class="icon"><use href="#icon-chart"></use></svg><span>Andamentos</span></button><button type="button" data-go="deposito"><svg class="icon"><use href="#icon-exchange"></use></svg><span>Depósito</span></button><button type="button" data-go="minha-conta"><svg class="icon"><use href="#icon-user"></use></svg><span>Minha Conta</span></button><button type="button" class="c-sair" onclick="document.getElementById('logoutBtn').click()"><svg class="icon"><use href="#icon-logout"></use></svg><span>Sair</span></button></div>
+
   <div class="app-body">
 
     <nav class="sidebar" id="sidebar">
@@ -82,25 +86,25 @@
         <svg class="icon"><use href="#icon-close"></use></svg>
       </button>
 
-      <div class="sidebar-brand">
-        <img class="sidebar-brand-mark" src="/assets/logo-icon.png" alt="PL Elite">
-        <div class="sidebar-brand-name">PL<span>ELITE</span></div>
-        <div class="sidebar-brand-tagline">PORTAL DE PATROCÍNIOS</div>
-      </div>
+      <div class="sidebar-brand c-marca"><b>P</b><span><strong>PLElite</strong><small>Patrocínios</small></span></div>
 
       <div class="sidebar-links">
+        <p class="c-grupo">Principal</p>
         <button type="button" class="sidebar-link is-active" data-view="inicio"><svg class="icon"><use href="#icon-home"></use></svg><span>Início</span></button>
         <button type="button" class="sidebar-link" data-view="publicacoes"><svg class="icon"><use href="#icon-megaphone"></use></svg><span>Publicações</span></button>
         <button type="button" class="sidebar-link" data-view="tutoriais"><svg class="icon"><use href="#icon-play"></use></svg><span>Tutoriais</span></button>
+        <p class="c-grupo">Ganhos</p>
         <button type="button" class="sidebar-link" data-view="patrocinios"><svg class="icon"><use href="#icon-coins"></use></svg><span>Patrocínios</span></button>
         <button type="button" class="sidebar-link" data-view="andamentos"><svg class="icon"><use href="#icon-chart"></use></svg><span>Andamentos</span></button>
         <button type="button" class="sidebar-link" data-view="sorteios"><svg class="icon"><use href="#icon-gift"></use></svg><span>Sorteios</span></button>
-       <button type="button" class="sidebar-link" data-view="deposito"><svg class="icon"><use href="#icon-exchange"></use></svg><span>Depósito<span class="only-desktop">/Devolução</span></span></button>
+       <p class="c-grupo">Conta</p>
+        <button type="button" class="sidebar-link" data-view="deposito"><svg class="icon"><use href="#icon-exchange"></use></svg><span>Depósito<span class="only-desktop">/Devolução</span></span></button>
         <button type="button" class="sidebar-link" data-view="minha-conta"><svg class="icon"><use href="#icon-user"></use></svg><span>Minha Conta</span></button>
+        <button type="button" class="c-menu-btn" id="cMenuBtn" aria-expanded="false" aria-controls="cSheet"><svg class="icon"><use href="#icon-menu"></use></svg><span>Menu</span></button>
       </div>
 
       <a class="sidebar-support" href="https://wa.me/5568999503477?text=vim%20pelo%20o%20site%20tenho%20interesse%20em%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20plataforma" target="_blank" rel="noopener">
-        <svg class="icon icon--brand"><use href="#icon-whatsapp"></use></svg><span>Suporte (WhatsApp)</span>
+        <svg class="icon icon--brand"><use href="#icon-whatsapp"></use></svg><span>Suporte no WhatsApp</span>
       </a>
 
       <div class="sidebar-footer">
@@ -108,7 +112,7 @@
           <div class="sidebar-user-avatar" id="sidebarAvatar">—</div>
           <div>
             <div class="sidebar-user-name" id="sidebarUserName">—</div>
-            <div class="sidebar-user-status">CONTA ATIVA</div>
+            <div class="sidebar-user-status">Conta ativa</div>
           </div>
         </div>
         <button type="button" class="sidebar-logout" id="logoutBtn">
@@ -402,6 +406,21 @@ document.addEventListener('click', function (e) {
   if (isApp) document.documentElement.classList.add("is-app");
 })();
 </script>
-<script src="menu.js" defer></script>
+<script>
+(function () {
+  var btn = document.getElementById('cMenuBtn');
+  function abrir(v) {
+    document.body.classList.toggle('c-aberto', v);
+    btn.setAttribute('aria-expanded', v);
+    btn.querySelector('span').textContent = v ? 'Fechar' : 'Menu';
+    btn.querySelector('use').setAttribute('href', v ? '#icon-close' : '#icon-menu');
+  }
+  btn.addEventListener('click', function () { abrir(!document.body.classList.contains('c-aberto')); });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#cFundo, #cSheet button, .sidebar-link')) abrir(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
+})();
+</script>
 </body>
 </html>
