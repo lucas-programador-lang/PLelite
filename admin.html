@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/admin-tema.css?v=2">
+<link rel="stylesheet" href="/admin-tema.css?v=3">
 </head>
 <body class="tema-rosa">
 
@@ -129,25 +129,25 @@
       <!-- USUÁRIOS -->
       <section class="admin-section" id="tab-users">
         <div class="panel-block">
-          <h3>Gestão de usuários</h3>
-          <div class="toolbar">
-            <input type="search" id="userSearch" placeholder="Buscar por nome ou e-mail…">
+          <h3>Usuários</h3>
+          <p class="us-sub">Gerencie contas, acessos e elegibilidade</p>
+          <div class="us-topo">
+            <input type="search" id="userSearch" placeholder="Buscar por nome ou e-mail" aria-label="Buscar usuário">
+            <div class="us-filtros" id="userFilters">
+              <button type="button" data-filtro="todos" aria-pressed="true"><b>0</b>Todos</button>
+              <button type="button" data-filtro="elegiveis" aria-pressed="false"><b>0</b>Elegíveis</button>
+              <button type="button" data-filtro="bloqueados" aria-pressed="false"><b>0</b>Bloqueados</button>
+            </div>
           </div>
-          <div class="toolbar" id="eligibilityBar" style="gap:8px;flex-wrap:wrap;align-items:center;">
-            <span id="selectedUsersCount" style="font-size:13px;color:var(--text-muted);">0 selecionados</span>
-            <button type="button" class="btn-mini success" id="makeEligibleBtn" disabled>Tornar elegíveis (sorteio)</button>
+          <div class="toolbar us-lote" id="eligibilityBar">
+            <label><input type="checkbox" id="selectAllUsers"> Selecionar todos</label>
+            <span id="selectedUsersCount">0 selecionados</span>
+            <button type="button" class="btn-mini success" id="makeEligibleBtn" disabled>Tornar elegíveis</button>
             <button type="button" class="btn-mini" id="removeEligibleBtn" disabled>Remover elegibilidade</button>
           </div>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead>
-                <tr><th style="width:36px;"><input type="checkbox" id="selectAllUsers" aria-label="Selecionar todos"></th><th>Nome</th><th>E-mail</th><th>Status</th><th>Nível</th><th>Ações</th></tr>
-              </thead>
-              <tbody id="usersTableBody">
-                <tr><td colspan="6"><span class="skeleton-td w-90"></span></td></tr>
-                <tr><td colspan="6"><span class="skeleton-td w-40"></span></td></tr>
-              </tbody>
-            </table>
+          <div class="us-corpo">
+            <ul class="us-lista" id="usersList"><li class="us-vazio">Carregando usuários…</li></ul>
+            <aside class="us-ficha" id="userDetail" aria-label="Ficha do usuário"></aside>
           </div>
         </div>
       </section>
@@ -539,7 +539,7 @@
 
 </div>
 
-<script type="module" src="/admin.js"></script>
+<script type="module" src="/admin.js?v=2"></script>
 <script type="module" src="/admin-ui.js?v=2"></script>
 </body>
 </html>
