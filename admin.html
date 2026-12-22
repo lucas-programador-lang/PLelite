@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/admin-tema.css?v=8">
+<link rel="stylesheet" href="/admin-tema.css?v=9">
 </head>
 <body class="tema-rosa">
 
@@ -361,37 +361,46 @@
 
       <!-- BONIFICAÇÃO / SORTEIO -->
       <section class="admin-section" id="tab-raffle">
-        <div class="panel-block">
-          <h3>Fundo de bonificação</h3>
-          <form class="form-grid" id="raffleForm">
-            <div class="field"><label for="rFund">Valor acumulado (R$)</label><input type="number" id="rFund" min="0" step="0.01"></div>
-            <div class="field"><label for="rDate">Data do sorteio</label><input type="date" id="rDate"></div>
-            <div class="field"><label for="rWinner">Vencedor (resultado)</label><input type="text" id="rWinner" placeholder="Deixe em branco até o sorteio acontecer"></div>
-            <div class="field field-full"><label for="rRules">Regras de elegibilidade</label><textarea id="rRules" placeholder="ex: rastreamento de link de indicação válido"></textarea></div>
-            <div class="field field-full">
-              <button type="submit" class="btn-primary btn-inline" id="raffleSubmit"><span class="btn-label">Salvar</span></button>
-            </div>
-          </form>
+        <header class="bf-head">
+          <div><h2>Fundo de bonificação</h2><p>Configure o sorteio e acompanhe quem participa.</p></div>
+          <span class="bf-badge" id="bfStatus">Carregando…</span>
+        </header>
+
+        <div class="bf-resumo">
+          <div><span>Valor acumulado</span><strong id="bfFund">—</strong></div>
+          <div><span>Data do sorteio</span><strong id="bfDate">—</strong></div>
+          <div><span>Qualificados</span><strong id="bfCount">—</strong></div>
         </div>
 
-        <div class="panel-block">
-          <h3>Usuários elegíveis</h3>
-          <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Quem pode participar do sorteio. Use <strong>Qualificar</strong> para incluir a pessoa no sorteio sem ela precisar clicar em participar.</p>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead><tr><th>Nome</th><th>E-mail</th><th>Situação</th><th>Ações</th></tr></thead>
-              <tbody id="eligibleTableBody"><tr><td colspan="4"><span class="skeleton-td w-90"></span></td></tr></tbody>
-            </table>
+        <div class="bf-grid">
+          <div class="panel-block">
+            <h3>Dados do sorteio</h3>
+            <form class="form-grid" id="raffleForm">
+              <div class="field"><label for="rFund">Valor acumulado (R$)</label><input type="number" id="rFund" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+              <div class="field"><label for="rDate">Data do sorteio</label><input type="date" id="rDate"></div>
+              <div class="field field-full"><label for="rRules">Regras de elegibilidade</label><textarea id="rRules" placeholder="ex: rastreamento de link de indicação válido"></textarea></div>
+              <div class="field field-full"><label for="rWinner">Vencedor (preencha após o sorteio)</label><input type="text" id="rWinner" placeholder="Deixe em branco até o sorteio acontecer"></div>
+              <div class="field field-full"><button type="submit" class="btn-primary btn-inline" id="raffleSubmit"><span class="btn-label">Salvar alterações</span></button></div>
+            </form>
           </div>
-        </div>
 
-        <div class="panel-block">
-          <h3>Usuários qualificados</h3>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead><tr><th>Nome</th><th>E-mail</th><th>Ações</th></tr></thead>
-              <tbody id="raffleTableBody"><tr><td colspan="3"><span class="skeleton-td w-90"></span></td></tr></tbody>
-            </table>
+          <div class="bf-lado">
+            <div class="panel-block">
+              <h3>Usuários qualificados</h3>
+              <table class="data-table">
+                <thead><tr><th>Nome</th><th>E-mail</th><th>Ações</th></tr></thead>
+                <tbody id="raffleTableBody"><tr><td colspan="3"><span class="skeleton-td w-90"></span></td></tr></tbody>
+              </table>
+            </div>
+            <div class="panel-block">
+              <h3>Usuários elegíveis</h3>
+              <p class="bf-ajuda">Use <strong>Qualificar</strong> para incluir a pessoa no sorteio sem ela precisar clicar em participar.</p>
+              <table class="data-table">
+                <thead><tr><th>Nome</th><th>E-mail</th><th>Situação</th><th>Ações</th></tr></thead>
+                <tbody id="eligibleTableBody"><tr><td colspan="4"><span class="skeleton-td w-90"></span></td></tr></tbody>
+              </table>
+              <button type="button" class="btn-mini" id="bfIrUsuarios">Ir para a aba Usuários</button>
+            </div>
           </div>
         </div>
       </section>
