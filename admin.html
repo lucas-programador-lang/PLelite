@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/admin-tema.css?v=7">
+<link rel="stylesheet" href="/admin-tema.css?v=8">
 </head>
 <body class="tema-rosa">
 
@@ -345,18 +345,17 @@
       <!-- HISTÓRICO DE PARTICIPANTES -->
       <section class="admin-section" id="tab-history">
         <div class="panel-block">
-          <h3>Histórico de participantes</h3>
-          <p class="modal-subtitle" style="margin:-8px 0 18px;">Cada participação aprovada aparece em uma linha separada, mesmo que seja o mesmo usuário mais de uma vez.</p>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead>
-                <tr><th>Usuário</th><th>Campanha</th><th>Participações</th><th>Valor</th><th>Entrada</th><th>Finalização</th><th>Saque</th><th>Resultado</th><th>Status</th></tr>
-              </thead>
-              <tbody id="historyTableBody">
-                <tr><td colspan="9"><span class="skeleton-td w-90"></span></td></tr>
-              </tbody>
-            </table>
+          <div class="hs-topo">
+            <h3>Histórico de participantes</h3>
+            <div class="hs-filtros" id="historyFilters" role="group" aria-label="Filtrar por saque">
+              <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+              <button type="button" data-filter="pendente" aria-pressed="false">Saque a marcar</button>
+              <button type="button" data-filter="feito" aria-pressed="false">Saque feito</button>
+            </div>
           </div>
+          <p class="modal-subtitle">Cada participação aprovada aparece em um cartão separado, mesmo que seja o mesmo usuário mais de uma vez.</p>
+          <div class="hs-resumo" id="historySummary"></div>
+          <div class="hs-grade" id="historyList"><span class="skeleton-td w-90"></span></div>
         </div>
       </section>
 
@@ -563,7 +562,7 @@
 
 </div>
 
-<script type="module" src="/admin.js?v=6"></script>
+<script type="module" src="/admin.js?v=7"></script>
 <script type="module" src="/admin-ui.js?v=5"></script>
 </body>
 </html>
