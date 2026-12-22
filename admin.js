@@ -671,32 +671,37 @@ document.getElementById("campaignForm").addEventListener("submit", async (e) => 
   const submitBtn = document.getElementById("campaignSubmit");
   submitBtn.disabled = true;
 
-  const newRef = push(ref(db, "campaigns"));
-  const titleValue = document.getElementById("cTitle").value.trim();
-  const images = await filesToBase64Array(document.getElementById("cImages").files);
-  await set(newRef, {
-    title: titleValue,
-    requiredPlan: document.getElementById("cPlan").value.trim(),
-    machines: document.getElementById("cMachines").value.trim(),
-    description: document.getElementById("cDesc").value.trim(),
-    images,
-    budget: Number(document.getElementById("cBudget").value) || 0,
-    maxSlots: Number(document.getElementById("cMaxSlots").value) || 3,
-    filledSlots: 0,
-    startDate: document.getElementById("cStart").value,
-    endDate: document.getElementById("cEnd").value,
-    whatsappNumber: document.getElementById("cWhats").value.trim(),
-    whatsappMessage: document.getElementById("cWhatsMsg").value.trim(),
-    visibleTo: readVisibleTo(document.getElementById("cVisibleTo")),
-    status: "ativa",
-    createdAt: Date.now()
-  });
-  logAction(`Criou a campanha "${titleValue}"`);
-  showToast("Campanha criada!", "success");
-
-  e.target.reset();
-  document.getElementById("cImagesPreview").innerHTML = "";
-  submitBtn.disabled = false;
+  try {
+    const newRef = push(ref(db, "campaigns"));
+    const titleValue = document.getElementById("cTitle").value.trim();
+    const images = await filesToBase64Array(document.getElementById("cImages").files);
+    await set(newRef, {
+      title: titleValue,
+      requiredPlan: document.getElementById("cPlan").value.trim(),
+      machines: document.getElementById("cMachines").value.trim(),
+      description: document.getElementById("cDesc").value.trim(),
+      images,
+      budget: Number(document.getElementById("cBudget").value) || 0,
+      maxSlots: Number(document.getElementById("cMaxSlots").value) || 3,
+      filledSlots: 0,
+      startDate: document.getElementById("cStart").value,
+      endDate: document.getElementById("cEnd").value,
+      whatsappNumber: document.getElementById("cWhats").value.trim(),
+      whatsappMessage: document.getElementById("cWhatsMsg").value.trim(),
+      visibleTo: readVisibleTo(document.getElementById("cVisibleTo")),
+      status: "ativa",
+      createdAt: Date.now()
+    });
+    logAction(`Criou a campanha "${titleValue}"`);
+    showToast("Campanha criada!", "success");
+    e.target.reset();
+    document.getElementById("cImagesPreview").innerHTML = "";
+  } catch (err) {
+    console.error("Erro ao criar campanha:", err);
+    showToast("Não foi possível criar a campanha. Tente novamente.", "error");
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 
 function bindCampaignFilters() {
