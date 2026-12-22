@@ -6301,3 +6301,48 @@ body.tema-c #raffleInfo .rf-rules{display:flex;flex-direction:column;gap:12px;co
   #raffleInfo .rf-steps li:not(:last-child)::after{top:52px;left:25px;right:auto;width:3px;height:18px}
   #raffleInfo .rf-cols{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---------- Depósito / Devolução: cartão claro ---------- */
+body.tema-c:has(#dashboardContent:not(.is-hidden) #view-deposito.is-active) .app-main{background:#eef0f6;min-height:100vh}
+body.tema-c:has(#view-deposito.is-active)::before,body.tema-c:has(#view-deposito.is-active)::after{display:none}
+body.tema-c #view-deposito .dp-card{max-width:560px;margin:0 auto 40px;padding:32px 36px;display:flex;flex-direction:column;gap:18px;background:#fff;border-radius:28px;box-shadow:0 20px 50px #1c20421a;color:#1c2042}
+body.tema-c #view-deposito .dp-card [hidden]{display:none}
+body.tema-c #view-deposito :is(.dp-card p,.dp-card h2){margin:0}
+body.tema-c #view-deposito .dp-head{display:flex;flex-direction:column;align-items:center;gap:10px}
+body.tema-c #view-deposito .dp-head i{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#1c2042;color:#e4b95b}
+body.tema-c #view-deposito .dp-head h2{padding:0;font:800 26px var(--font-body);text-align:center;color:#1c2042;background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+body.tema-c #view-deposito .dp-head h2::before,body.tema-c #view-deposito .dp-head h2::after{display:none}
+body.tema-c #view-deposito svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.tema-c #view-deposito .dp-head svg{width:28px;height:28px}
+body.tema-c #view-deposito .dp-seg{display:flex;gap:4px;padding:4px;background:#f3f4f9;border-radius:999px}
+body.tema-c #view-deposito .dp-seg button{flex:1;min-height:46px;border:0;border-radius:999px;background:transparent;color:#565a75;font:800 13px var(--font-body);cursor:pointer}
+body.tema-c #view-deposito .dp-seg button.is-active{background:#1c2042;color:#fff}
+body.tema-c #view-deposito .dp-warning{padding:14px 16px;border-radius:14px;background:#fcf1d9;color:#6b4e0c;font:700 13px/1.45 var(--font-body)}
+body.tema-c #view-deposito form{display:flex;flex-direction:column;gap:18px}
+body.tema-c #view-deposito label{margin:0;font:700 13px var(--font-body);color:#1c2042;text-transform:none;letter-spacing:0}
+body.tema-c #view-deposito input{width:100%;min-width:0;margin:0;border:0;outline:0;box-shadow:none;background:transparent;color:#1c2042}
+body.tema-c #view-deposito .dp-value{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px;background:#fdf6e3;border:1px solid #f0dfae;border-radius:20px}
+body.tema-c #view-deposito .dp-value label{color:#6b4e0c}
+body.tema-c #view-deposito .dp-value>div{display:flex;justify-content:center;align-items:baseline;gap:8px;width:100%}
+body.tema-c #view-deposito .dp-value input{width:240px;text-align:center;padding:0;font:800 56px var(--font-body);letter-spacing:-.02em}
+body.tema-c #view-deposito .dp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.tema-c #view-deposito .dp-field{display:flex;flex-direction:column;gap:8px}
+body.tema-c #view-deposito .dp-field>div{display:flex;align-items:center;gap:10px;padding:0 14px;background:#f3f4f9;border:1px solid #e1e4ee;border-radius:14px;color:#565a75}
+body.tema-c #view-deposito .dp-field input{min-height:50px;padding:0;font:700 15px var(--font-body)}
+body.tema-c #view-deposito input::placeholder{color:#6b6f88}
+body.tema-c #view-deposito .dp-value:focus-within,body.tema-c #view-deposito .dp-field>div:focus-within{outline:2px solid #1c2042;outline-offset:2px}
+body.tema-c #view-deposito .dp-btn{min-height:56px;border:0;border-radius:999px;background:#e4b95b;color:#1c2042;font:800 16px var(--font-body);box-shadow:0 10px 22px #e4b95b66;cursor:pointer}
+body.tema-c #view-deposito .dp-btn.is-loading{opacity:.6;cursor:wait}
+body.tema-c #view-deposito .dp-note{font-size:13px;text-align:center;color:#565a75}
+body.tema-c #view-deposito .dp-result{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:1px solid #e1e4ee}
+body.tema-c #view-deposito .dp-result input{min-height:48px;padding:0 14px;background:#f3f4f9;border:1px solid #e1e4ee;border-radius:14px}
+body.tema-c #view-deposito .dp-copy{min-height:48px;border:1px solid #c9cddc;border-radius:999px;background:#fff;color:#1c2042;font:800 14px var(--font-body);cursor:pointer}
+body.tema-c #view-deposito .deposito-qr-wrap{align-self:center}
+body.tema-c #view-deposito .deposito-status{text-align:center;font-weight:700;color:#6b4e0c}
+body.tema-c #view-deposito .deposito-status.is-confirmed{color:#1a7048}
+@media (max-width:900px){
+  body.tema-c #view-deposito .dp-card{padding:24px 18px}
+  body.tema-c #view-deposito .dp-head h2{font-size:22px}
+  body.tema-c #view-deposito .dp-row{grid-template-columns:minmax(0,1fr)}
+  body.tema-c #view-deposito .dp-value input{width:180px;font-size:48px}
+}
