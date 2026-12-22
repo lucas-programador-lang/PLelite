@@ -6170,3 +6170,33 @@ body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card > :is(div:first-chil
 body.tema-c #view-tutoriais #tutorialsGrid :is(.campaign-desc, .campaign-meta, .campaign-title)::before,
 body.tema-c #view-tutoriais #tutorialsGrid :is(.campaign-desc, .campaign-meta, .campaign-title)::after { display: none !important; }
 body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card > div:first-child { display: block !important; width: 100%; } body.tema-c #view-tutoriais #tutorialsGrid .campaign-title { display: block; text-align: left; }
+
+/* ---------- Patrocínios: abas (opção B) ---------- */
+body.tema-c:has(#view-patrocinios.is-active) .app-main{background:#eef0f6!important;min-height:100vh}
+body.tema-c:has(#view-patrocinios.is-active)::before,body.tema-c:has(#view-patrocinios.is-active)::after{display:none}
+body.tema-c #view-patrocinios{max-width:1100px;margin:0 auto;color:#1c2042}
+body.tema-c #view-patrocinios .p-topo h2{margin:0;font:800 28px var(--font-body);color:#1c2042;background:none;-webkit-text-fill-color:currentColor}
+body.tema-c #view-patrocinios .p-topo h2::before,body.tema-c #view-patrocinios .p-topo h2::after{display:none}
+body.tema-c #view-patrocinios .p-topo p{margin:2px 0 14px;font-size:13px;color:#565a75}
+body.tema-c #view-patrocinios .p-abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:440px;margin-bottom:14px;padding:6px;background:#fff;border-radius:18px;box-shadow:0 6px 20px #1c20420d}
+body.tema-c #view-patrocinios .p-abas button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;background:transparent;color:#1c2042;font:800 14px var(--font-body);cursor:pointer}
+body.tema-c #view-patrocinios .p-abas button[aria-selected="true"]{background:#e4b95b}
+body.tema-c #view-patrocinios .p-abas span:not(:empty){min-width:24px;padding:1px 7px;border-radius:999px;background:#fff;font-size:12px}
+body.tema-c #view-patrocinios .p-abas [aria-selected="false"] span{background:#f3f4f9}
+body.tema-c #view-patrocinios .p-painel:not([hidden]){display:flex;flex-direction:column;gap:14px;align-items:stretch}
+body.tema-c #view-patrocinios .campaign-grid{margin:0}
+body.tema-c #view-patrocinios .campaign-grid:has(.empty-state){display:block}
+body.tema-c #view-patrocinios .empty-state{margin:0;padding:56px 20px;background:#fff;border:0;border-radius:20px;color:#1c2042;font:800 16px var(--font-body);text-align:center;box-shadow:0 6px 20px #1c20420d}
+body.tema-c #view-patrocinios .empty-state::after{content:"Quando houver campanhas, elas aparecem aqui.";display:block;margin-top:6px;font-weight:600;font-size:13px;color:#565a75}
+body.tema-c #view-patrocinios .p-ver{display:none}
+body.tema-c #view-patrocinios .p-painel:has(.empty-state) .p-ver{display:block;align-self:center}
+body.tema-c #view-patrocinios .skeleton-card{background:#fff;border-color:#e1e4ee}
+body.tema-c #view-patrocinios .campaign-card{background:#fff;border:0;border-radius:20px;box-shadow:0 6px 20px #1c20420d;animation:none;opacity:1;transform:none}
+body.tema-c #view-patrocinios .campaign-card::before,body.tema-c #view-patrocinios .campaign-card::after,body.tema-c #view-patrocinios .campaign-card .campaign-title::after{display:none}
+body.tema-c #view-patrocinios .campaign-card :is(.campaign-title,.campaign-category,.campaign-desc,.campaign-meta,.campaign-meta span,p){color:#1c2042!important;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;box-shadow:none}
+body.tema-c #view-patrocinios .campaign-card .campaign-title{font:800 18px/1.3 var(--font-body)}
+body.tema-c #view-patrocinios .campaign-card .campaign-progress{background:#eef0f6}
+body.tema-c #view-patrocinios .campaign-card .campaign-progress-bar{background:#e4b95b}
+body.tema-c #view-patrocinios .campaign-card .btn-mini{min-height:44px;background:#fff;color:#1c2042;border:1px solid #d8dbe8}
+body.tema-c #view-patrocinios .campaign-card .status-tag{background:#f3f4f9;color:#1c2042;border-color:#d8dbe8}
+@media (max-width:900px){ body.tema-c #view-patrocinios .p-topo h2{font-size:22px} body.tema-c #view-patrocinios .p-abas{max-width:none} body.tema-c #view-patrocinios .campaign-grid{grid-template-columns:minmax(0,1fr)} }
