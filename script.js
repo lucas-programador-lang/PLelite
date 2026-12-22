@@ -1350,3 +1350,11 @@ function safeUrl(url) {
     return "#";
   }
 }
+
+// Atalhos da tela Início: abrem a mesma aba do menu lateral
+document.querySelectorAll("[data-go]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelector(`.sidebar-link[data-view="${btn.dataset.go}"]`)?.click();
+    window.scrollTo(0, 0);
+  });
+});
