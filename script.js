@@ -868,7 +868,7 @@ function renderTutorials(obj) {
     .filter((t) => !t.status || t.status === "publicado")
     .sort((a, b) => (b.date || b.createdAt || 0) - (a.date || a.createdAt || 0));
 
-  tutorialsCountEl.textContent = `${entries.length} tutorial${entries.length === 1 ? "" : "is"}`;
+  tutorialsCountEl.textContent = `${entries.length} ${entries.length === 1 ? "tutorial" : "tutoriais"}`;
   tutorialsGridEl.innerHTML = "";
 
   if (entries.length === 0) {
@@ -876,10 +876,10 @@ function renderTutorials(obj) {
     return;
   }
 
-  entries.forEach((t) => tutorialsGridEl.appendChild(buildTutorialCard(t)));
+  entries.forEach((t, i) => tutorialsGridEl.appendChild(buildTutorialCard(t, i)));
 }
 
-function buildTutorialCard(t) {
+function buildTutorialCard(t, i) {
   const card = document.createElement("article");
   card.className = "campaign-card";
 
@@ -897,7 +897,7 @@ function buildTutorialCard(t) {
 
   card.innerHTML = `
     <div>
-      <span class="campaign-category">TUTORIAL</span>
+      <span class="campaign-category">${i === 0 ? "Mais recente" : "Tutorial"}</span>
       <h3 class="campaign-title">${escapeHtml(title)}</h3>
     </div>
 
@@ -907,7 +907,7 @@ function buildTutorialCard(t) {
     </a>
 
     ${t.description ? `<p class="campaign-desc">${escapeHtml(t.description)}</p>` : ""}
-    ${date ? `<div class="campaign-meta"><span>${escapeHtml(date)}</span></div>` : ""}
+    ${date ? `<div class="campaign-meta"><span>Publicado em ${escapeHtml(date)}</span></div>` : ""}
 
     <a class="btn-youtube" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#icon-play"></use></svg> Assistir no YouTube</a>
   `;
