@@ -85,3 +85,77 @@ function barra() {
 ["fFinalizadas", "fAndamento"].forEach((id) =>
   new MutationObserver(barra).observe(document.getElementById(id), { childList: true, characterData: true, subtree: true }));
 barra();
+
+// ----- Nova campanha: prévia ao vivo e "Quem pode ver" -----
+const campanha = $("#campaignForm");
+const seletor = $("#cVisibleTo");
+const pessoas = $("#cpPessoas");
+const marcados = new Set(); // mantém a seleção quando a lista de usuários atualiza
+let fotoUrl = null;
+
+const dataBr = (v) => (v ? v.split("-").reverse().join("/") : "—");
+
+function previa() {
+  $("#cpNome").textContent = $("#cTitle").value.trim() || "Nome da campanha";
+  $("#cpInfo").textContent =
+    `Plano: ${$("#cPlan").value.trim() || "—"} · ${$("#cMaxSlots").value || 3} vagas · ${dataBr($("#cStart").value)} a ${dataBr($("#cEnd").value)}`;
+  $("#cpDesc").textContent = $("#cDesc").value.trim();
+  const invalida = $("#cStart").value && $("#cEnd").value && $("#cEnd").value < $("#cStart").value;
+  $("#cEnd").setCustomValidity(invalida ? "A data de término deve ser igual ou depois do início." : "");
+}
+
+function fotoPrevia() {
+  if (fotoUrl) URL.revokeObjectURL(fotoUrl);
+  const arquivo = $("#cImages").files[0];
+  fotoUrl = arquivo ? URL.createObjectURL(arquivo) : null;
+  $("#cpFoto").textContent = arquivo ? "" : "Sem foto";
+  $("#cpFoto").style.backgroundImage = fotoUrl ? `url("${fotoUrl}")` : "";
+}
+
+function contar() {
+  const n = marcados.size;
+  $("#cpContagem").textContent = n === 0 ? "Todos os autorizados" : n === 1 ? "1 usuário selecionado" : `${n} usuários selecionados`;
+}
+
+function filtrarPessoas() {
+  const termo = $("#cpBusca").value.trim().toLowerCase();
+  pessoas.querySelectorAll("label").forEach((l) => { l.hidden = !l.textContent.toLowerCase().includes(termo); });
+}
+
+// O <select> escondido continua sendo o que o admin.js preenche e lê.
+function listarPessoas() {
+  const existentes = new Set([...seletor.options].map((o) => o.value));
+  marcados.forEach((id) => { if (!existentes.has(id)) marcados.delete(id); });
+  pessoas.replaceChildren(...[...seletor.options].map((opcao) => {
+    const linha = document.createElement("label");
+    const caixa = document.createElement("input");
+    caixa.type = "checkbox";
+    caixa.checked = opcao.selected = marcados.has(opcao.value);
+    caixa.addEventListener("change", () => {
+      opcao.selected = caixa.checked;
+      if (caixa.checked) marcados.add(opcao.value);
+      else marcados.delete(opcao.value);
+      contar();
+    });
+    linha.append(caixa, opcao.textContent);
+    return linha;
+  }));
+  filtrarPessoas();
+  contar();
+}
+
+campanha.addEventListener("input", previa);
+campanha.addEventListener("reset", () => setTimeout(() => {
+  marcados.clear();
+  listarPessoas();
+  previa();
+  fotoPrevia();
+}));
+$("#cpBusca").addEventListener("input", filtrarPessoas);
+$("#cpBusca").addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+$("#cWhats").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, ""); });
+$("#cImages").addEventListener("change", fotoPrevia);
+new MutationObserver(fotoPrevia).observe($("#cImagesPreview"), { childList: true });
+new MutationObserver(listarPessoas).observe(seletor, { childList: true });
+listarPessoas();
+previa();
