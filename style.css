@@ -5898,3 +5898,50 @@ html.is-app .btn-flutuante-apk { display: none !important; }
   .raffle-card { animation: none; transition: none; }
   .raffle-join-btn { transition: none; }
 }
+
+/* ===== Tema C: Início claro + menu escuro compacto ===== */
+body.tema-c:has(#dashboardContent:not(.is-hidden) #view-inicio.is-active) .app-main{background:#f5f1e8;min-height:100vh}
+body.tema-c #view-inicio{--text-primary:#1c1914;--text-muted:#625b4e}
+body.tema-c #view-inicio .metrics-grid{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:0}
+body.tema-c #view-inicio .metric-card{background:#fff;border:1px solid #e6ddc8;border-radius:18px;box-shadow:0 8px 24px #3a2c0a0d;padding:16px 18px;min-height:0;grid-column:2;transform:none}
+body.tema-c #view-inicio .metric-card::before,body.tema-c #view-inicio .metric-card::after,body.tema-c #view-inicio .metric-watermark,body.tema-c #view-inicio .metric-label::before{display:none}
+body.tema-c #view-inicio .metric-label{color:#625b4e;font:600 12px var(--font-body);letter-spacing:0;opacity:1}
+body.tema-c #view-inicio .metric-icon{background:#f6ecd2;color:#7a5a12;border:0}
+body.tema-c #view-inicio .metric-icon .icon{stroke:#7a5a12}
+body.tema-c #view-inicio .metric-value{color:#1c1914;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font-size:28px;margin-top:8px}
+body.tema-c #view-inicio .metric-card--pago{grid-column:1;grid-row:1/4;background:linear-gradient(135deg,#17141a,#3a2d12);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+body.tema-c #view-inicio .metric-card--pago :is(.metric-label,.metric-value){color:#f8e7b8}
+body.tema-c #view-inicio .metric-card--pago .metric-value{font-size:clamp(36px,5vw,60px)}
+.c-btn{min-height:44px;padding:0 18px;border:1px solid #d9c58f;border-radius:12px;background:#fff;color:#1c1914;font:700 14px var(--font-body);cursor:pointer;align-self:flex-start}
+.c-btn--ouro{background:#e6c272}
+.c-extra{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-top:12px}
+.c-box{background:#fff;border:1px solid #e6ddc8;border-radius:18px;padding:28px 20px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#1c1914}
+.c-box p{color:#625b4e;font-size:14px;margin:0}
+.c-box .c-btn{align-self:center}
+.c-atalhos{display:none}
+@media (min-width:901px){
+  body.tema-c{--sidebar-w:112px}
+  body.tema-c .sidebar{width:112px;padding-inline:8px;background:#131014;overflow-y:auto}
+  body.tema-c .sidebar :is(.sidebar-brand-name,.sidebar-brand-tagline,.sidebar-user-card>div:last-child){display:none}
+  body.tema-c .sidebar :is(.sidebar-link,.sidebar-support,.sidebar-logout){flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;margin-inline:0;font-size:10px;line-height:1.2;text-align:center}
+  body.tema-c .sidebar-user-card{justify-content:center;padding:6px}
+  body.tema-c .sidebar-link .link-badge{position:absolute;top:4px;right:8px}
+}
+@media (max-width:900px){
+  body.tema-c #view-inicio .metrics-grid{grid-template-columns:1fr}
+  body.tema-c #view-inicio .metric-card{grid-column:1;grid-row:auto}
+  .c-extra{grid-template-columns:1fr}
+  .c-atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .c-atalhos .c-btn{align-self:stretch;padding:0 4px;font-size:12px}
+}
+/* Ajustes: sem sombreado escuro e sem linhas decorativas no Início claro */
+body.tema-c:has(#dashboardContent:not(.is-hidden) #view-inicio.is-active)::before,
+body.tema-c:has(#dashboardContent:not(.is-hidden) #view-inicio.is-active)::after,
+body.tema-c #view-inicio .metric-head::after,
+body.tema-c #view-inicio .metric-value::before,
+body.tema-c #view-inicio .metric-value::after{display:none}
+@media (min-width:901px){
+  body.tema-c #view-inicio .metric-card:not(.metric-card--pago){padding:12px 16px}
+  body.tema-c #view-inicio .metric-card--pago{min-height:260px}
+  .c-box{min-height:190px}
+}
