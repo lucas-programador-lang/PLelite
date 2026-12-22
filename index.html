@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261229">
+<link rel="stylesheet" href="/style.css?v=20261230">
 </head>
 <body class="tema-c">
 
@@ -223,47 +223,45 @@
 
       <div class="app-view" id="view-deposito">
         <section class="campaign-section" id="depositoSection">
-          <div class="section-heading">
-            <h2><svg class="icon"><use href="#icon-exchange"></use></svg> Depósito / Devolução</h2>
-          </div>
-
-          <div class="panel-block">
-            <h3>Fazer um Pix</h3>
-
-            <div class="deposito-toggle">
-              <button type="button" class="deposito-toggle-btn" id="depositoTipoDeposito">Depósito (doação)</button>
-              <button type="button" class="deposito-toggle-btn" id="depositoTipoDevolucao">Devolução de patrocínio</button>
+          <div class="dp-card">
+            <div class="dp-head">
+              <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></i>
+              <h2>Depósito / Devolução</h2>
             </div>
 
-            <p id="depositoWarning" class="deposito-warning" hidden>
+            <div class="dp-seg">
+              <button type="button" id="depositoTipoDeposito">Doar</button>
+              <button type="button" id="depositoTipoDevolucao">Devolver patrocínio</button>
+            </div>
+
+            <p id="depositoWarning" class="dp-warning" hidden>
               ⚠️ Depois que o pagamento da devolução for confirmado, avise no grupo do WhatsApp que a devolução foi feita.
             </p>
 
-            <form class="modal-form" id="depositoForm" style="max-width:420px;">
-              <div class="field">
+            <form id="depositoForm">
+              <div class="dp-value">
                 <label for="depositoAmount">Valor (R$)</label>
-                <input type="number" id="depositoAmount" min="1" step="0.01" placeholder="0,00" required>
+                <div><input type="number" id="depositoAmount" min="1" step="0.01" inputmode="decimal" placeholder="0,00" required></div>
               </div>
-              <div class="field">
-                <label for="depositoPhone">Telefone (com DDD)</label>
-                <input type="tel" id="depositoPhone" placeholder="(00) 00000-0000" required>
+              <div class="dp-row">
+                <div class="dp-field">
+                  <label for="depositoPhone">Telefone (com DDD)</label>
+                  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><input type="tel" id="depositoPhone" placeholder="(00) 00000-0000" required></div>
+                </div>
+                <div class="dp-field">
+                  <label for="depositoDocument">CPF</label>
+                  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 10h5M7 14h9"/></svg><input type="text" id="depositoDocument" inputmode="numeric" placeholder="000.000.000-00" required></div>
+                </div>
               </div>
-              <div class="field">
-                <label for="depositoDocument">CPF</label>
-                <input type="text" id="depositoDocument" placeholder="000.000.000-00" required>
-              </div>
-              <button type="submit" class="btn-primary" id="depositoSubmit" style="max-width:220px;"><span class="btn-label">Gerar Pix</span></button>
+              <button type="submit" class="dp-btn" id="depositoSubmit"><span class="btn-label">Gerar Pix</span></button>
+              <p class="dp-note">O QR Code aparece em seguida. A confirmação é mostrada nesta tela.</p>
             </form>
 
-            <div id="depositoResult" class="deposito-result" hidden>
+            <div id="depositoResult" class="dp-result" hidden>
               <div class="deposito-qr-wrap" id="depositoQrCode"></div>
-
-              <div class="field" style="margin-top:16px;">
-                <label for="depositoPixCodeInput">Código Pix copia e cola</label>
-                <input type="text" id="depositoPixCodeInput" readonly>
-              </div>
-              <button type="button" class="btn-mini btn-block" id="depositoCopyBtn">Copiar código</button>
-
+              <label for="depositoPixCodeInput">Código Pix copia e cola</label>
+              <input type="text" id="depositoPixCodeInput" readonly>
+              <button type="button" class="dp-copy" id="depositoCopyBtn">Copiar código</button>
               <p id="depositoStatus" class="deposito-status">Aguardando confirmação do pagamento…</p>
             </div>
           </div>
@@ -345,7 +343,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module" src="/firebase-config.js"></script>
-<script type="module" src="/script.js?v=20261229"></script>
+<script type="module" src="/script.js?v=20261230"></script>
 <script>
 document.addEventListener('click', function (e) {
   var l = e.target.closest('.sidebar-link');
