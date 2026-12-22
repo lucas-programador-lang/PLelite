@@ -206,6 +206,7 @@ function attachRealtimeListeners() {
   onValue(ref(db, "campaigns"), (snap) => {
     campaignsCache = snap.exists() ? snap.val() : {};
     renderCampaignsTable();
+    renderValidationsTable();
     renderOverview();
     renderFinanceiro();
     renderHistoryTable();
@@ -1353,51 +1354,109 @@ window.addEventListener("mouseup", () => {
   proofModalViewer.style.cursor = "";
 });
 
+// Campanhas que o admin abriu ou fechou à mão (vale até recarregar a página).
+const vlAbertas = new Map();
+
 function bindValidationFilters() {
   document.getElementById("validationSearch").addEventListener("input", renderValidationsTable);
   document.getElementById("validationStatusFilter").addEventListener("change", renderValidationsTable);
+  document.getElementById("validationGroups").addEventListener("click", (e) => {
+    const summary = e.target.closest("summary");
+    if (summary) vlAbertas.set(summary.parentElement.dataset.key, !summary.parentElement.open);
+  });
+}
+
+function validationStatus(v) {
+  return v.status === "aprovado" || v.status === "rejeitado" ? v.status : "pendente";
+}
+
+// escapeHtml não troca aspas, então atributos precisam deste.
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/"/g, "&quot;");
+}
+
+function validationCard(id, v) {
+  const status = validationStatus(v);
+  const label = { pendente: "Pendente", aprovado: "Aprovado", rejeitado: "Rejeitado" }[status];
+  const name = v.userName || v.userId || "—";
+  const data = `data-id="${escapeAttr(id)}" data-name="${escapeAttr(name)}" data-uid="${escapeAttr(v.userId || "")}" data-campaign="${escapeAttr(v.campaignId || "")}"`;
+  const print = v.imageBase64
+    ? `<button type="button" class="vl-print" data-action="view-print" data-id="${escapeAttr(id)}" aria-label="Ver print de ${escapeAttr(name)}"><img src="${escapeAttr(v.imageBase64)}" alt="" loading="lazy"><span>Ver print</span></button>`
+    : `<div class="vl-print vl-sem-print">Sem print</div>`;
+  // Quem já foi analisado continua podendo ser corrigido.
+  const reject = status !== "rejeitado" ? `<button type="button" class="vl-btn vl-rejeitar" data-action="reject" ${data}>Rejeitar</button>` : "";
+  const approve = status !== "aprovado" ? `<button type="button" class="vl-btn vl-aprovar" data-action="approve" ${data}>Aprovar</button>` : "";
+
+  return `
+    <article class="vl-card is-${status}">
+      <div class="vl-cab">
+        <div><strong>${escapeHtml(name)}</strong><small>${escapeHtml(formatDateRange(v.startDate, v.endDate))}</small></div>
+        <span class="vl-status">${label}</span>
+      </div>
+      ${print}
+      <p class="vl-obs">${escapeHtml(v.notes || "Sem observações")}</p>
+      <div class="vl-acoes">${reject}${approve}</div>
+    </article>`;
 }
 
 function renderValidationsTable() {
-  const body = document.getElementById("validationsTableBody");
+  const body = document.getElementById("validationGroups");
   const term = document.getElementById("validationSearch").value.trim().toLowerCase();
   const statusFilter = document.getElementById("validationStatusFilter").value;
-  const entries = Object.entries(validationsCache).filter(([, v]) => {
+  const all = Object.entries(validationsCache);
+
+  document.querySelectorAll("#validationSummary [data-total]").forEach((el) => {
+    el.textContent = all.filter(([, v]) => validationStatus(v) === el.dataset.total).length;
+  });
+
+  const entries = all.filter(([, v]) => {
     const matchesTerm = !term
       || (v.userName || "").toLowerCase().includes(term)
       || (v.campaignTitle || "").toLowerCase().includes(term);
-    const matchesStatus = !statusFilter || (v.status || "pendente") === statusFilter;
+    const matchesStatus = !statusFilter || validationStatus(v) === statusFilter;
     return matchesTerm && matchesStatus;
   });
 
   if (entries.length === 0) {
-    body.innerHTML = `<tr><td colspan="7">Nenhum comprovante encontrado.</td></tr>`;
+    body.innerHTML = `<div class="vl-vazio">${term || statusFilter ? "" : "<strong>Tudo em dia</strong>"}<span>Nenhum comprovante encontrado.</span></div>`;
     return;
   }
 
-  body.innerHTML = entries.map(([id, v]) => {
-    const statusTag = v.status === "aprovado"
-      ? `<span class="status-tag status-ativa">Aprovado</span>`
-      : v.status === "rejeitado"
-      ? `<span class="status-tag status-cancelada">Rejeitado</span>`
-      : `<span class="status-tag status-andamento">Pendente</span>`;
+  const groups = new Map();
+  entries.forEach(([id, v]) => {
+    const key = v.campaignId || v.campaignTitle || "sem-campanha";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push([id, v]);
+  });
 
-    return `
-      <tr>
-        <td>${escapeHtml(v.userName || v.userId || "—")}</td>
-        <td>${escapeHtml(v.campaignTitle || "—")}</td>
-        <td>${formatDateRange(v.startDate, v.endDate)}</td>
-        <td>${escapeHtml(v.notes || "—")}</td>
-        <td>${v.imageBase64 ? `<button type="button" class="btn-mini" data-action="view-print" data-id="${id}">Ver print</button>` : "—"}</td>
-        <td>${statusTag}</td>
-        <td>
-          <div class="row-actions">
-            <button class="btn-mini success" data-action="approve" data-id="${id}" data-name="${escapeHtml(v.userName || v.userId || "—")}" data-uid="${v.userId || ""}" data-campaign="${v.campaignId || ""}">Aprovar</button>
-            <button class="btn-mini danger" data-action="reject" data-id="${id}" data-name="${escapeHtml(v.userName || v.userId || "—")}" data-uid="${v.userId || ""}" data-campaign="${v.campaignId || ""}">Rejeitar</button>
-          </div>
-        </td>
-      </tr>`;
-  }).join("");
+  const pendingCount = (list) => list.filter(([, v]) => validationStatus(v) === "pendente").length;
+  const newest = (list) => Math.max(...list.map(([, v]) => v.submittedAt || 0));
+
+  body.innerHTML = [...groups]
+    .sort(([, a], [, b]) => (pendingCount(b) > 0) - (pendingCount(a) > 0) || newest(b) - newest(a))
+    .map(([key, list]) => {
+      const campaign = campaignsCache[key];
+      const title = campaign?.title || list[0][1].campaignTitle || "Sem campanha";
+      const pending = pendingCount(list);
+      const filled = Object.keys(campaign?.participants || {}).length;
+      const max = Number(campaign?.maxSlots) || 3;
+      const slots = campaign
+        ? `<span class="vl-vagas"><i><b style="width:${Math.min(100, (filled / max) * 100)}%"></b></i>${filled} de ${max} vagas</span>`
+        : "";
+      const open = term || statusFilter ? true : (vlAbertas.get(key) ?? pending > 0);
+      list.sort(([, a], [, b]) => (validationStatus(b) === "pendente") - (validationStatus(a) === "pendente") || (b.submittedAt || 0) - (a.submittedAt || 0));
+
+      return `
+        <details class="vl-grupo" data-key="${escapeAttr(key)}" ${open ? "open" : ""}>
+          <summary>
+            <span class="vl-letra" aria-hidden="true">${escapeHtml([...title.trim()][0]?.toUpperCase() || "?")}</span>
+            <span class="vl-titulo"><strong>${escapeHtml(title)}</strong>${slots}</span>
+            <span class="vl-contagem${pending ? " is-pendente" : ""}">${pending ? `${pending} pendente${pending > 1 ? "s" : ""}` : "Tudo analisado"}</span>
+            <svg class="vl-seta" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="vl-cards">${list.map(([id, v]) => validationCard(id, v)).join("")}</div>
+        </details>`;
+    }).join("");
 
   body.querySelectorAll("button[data-action='view-print']").forEach((btn) => {
     btn.addEventListener("click", () => {
