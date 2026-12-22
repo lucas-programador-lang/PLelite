@@ -5980,11 +5980,14 @@ body.tema-c #postsGrid .skeleton-card { background: #fff; border-color: #e1e4ee;
 .pub-title { margin: 0 0 4px; font: 800 22px/1.3 var(--font-body); color: #1c2143; overflow-wrap: anywhere; }
 .pub-meta { margin: 0; font-size: 13px; line-height: 1.5; color: #5b5f76; }
 .pub-new { display: inline-block; padding: 0 8px; border-radius: 999px; background: #e3b95a; color: #17151a; font-weight: 800; font-size: 11px; }
-.pub-media { height: 280px; border-radius: 14px; overflow: hidden; background: #100e13; }
+.pub-content { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.pub-card.has-photo { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; padding: 20px; }
+.pub-media { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #100e13; box-shadow: 0 0 0 1px #e1e4ee; }
 /* o ID no seletor vence as regras antigas de #postsGrid, que soltavam a imagem do cartão */
-body.tema-c #postsGrid .pub-media .card-gallery { position: relative; inset: auto; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; padding: 12px; box-sizing: border-box; border: 0; border-radius: 0; }
-body.tema-c #postsGrid .pub-media .card-gallery-img { position: static; width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; padding: 0; border: 0; border-radius: 0; box-shadow: none; filter: none; transform: none; }
-body.tema-c #postsGrid .pub-media .card-gallery-bg { display: none; }
+body.tema-c #postsGrid .pub-media .card-gallery { position: relative; inset: auto; display: block; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; padding: 0; border: 0; border-radius: 0; }
+body.tema-c #postsGrid .pub-media .card-gallery-img { position: relative; z-index: 1; width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; padding: 0; border: 0; border-radius: 0; box-shadow: none; filter: none; transform: none; }
+/* fundo desfocado da própria foto: preenche as sobras quando ela não é quadrada */
+body.tema-c #postsGrid .pub-media .card-gallery-bg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); filter: blur(20px) brightness(0.8); }
 .pub-desc { margin: 0; color: #3d4159; font-size: 16px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .pub-item.is-open .pub-desc { display: block; }
 .pub-card .post-link { color: #0b6b3f; }
@@ -5994,7 +5997,8 @@ body.tema-c #postsGrid .pub-media .card-gallery-bg { display: none; }
 .pub-steps li { counter-increment: passo; display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: #f5f6fa; color: #1c2143; font-size: 15px; line-height: 1.5; }
 .pub-steps li::before { content: counter(passo); color: #7a5a1e; font-weight: 800; }
 .pub-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.pub-btn { flex: 1 1 200px; max-width: 260px; min-height: 48px; display: flex; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.pub-btn { flex: 1 1 180px; max-width: 260px; min-height: 48px; display: flex; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.pub-btn .icon { width: 22px; height: 22px; margin-right: 8px; }
 .pub-btn--main { background: #1c2143; color: #fff; }
 .pub-btn--zap { border-color: #0b6b3f; color: #0b6b3f; }
 .pub-warning { margin: 24px 0 0; padding: 16px 20px; border-radius: 12px; background: #fff3d6; color: #5c4208; font-size: 14px; line-height: 1.5; }
@@ -6005,7 +6009,7 @@ body.tema-c #postsGrid .pub-media .card-gallery-bg { display: none; }
   .pub-card { padding: 20px; gap: 16px; }
   .pub-mark { width: 48px; height: 48px; border-radius: 14px; font-size: 15px; }
   .pub-title { font-size: 19px; }
-  .pub-media { height: 220px; }
+  .pub-card.has-photo { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
   .pub-steps { grid-template-columns: minmax(0, 1fr); }
   .pub-actions { flex-direction: column; }
   .pub-btn { flex: none; max-width: none; width: 100%; }
