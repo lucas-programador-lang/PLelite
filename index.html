@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261209">
+<link rel="stylesheet" href="/style.css?v=20261221">
 </head>
 <body class="tema-c">
 
@@ -48,9 +48,11 @@
 
   <header class="app-header">
     <div class="app-header-left">
-      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menu">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
         <svg class="icon"><use href="#icon-menu"></use></svg>
+        <span class="toggle-open">Menu</span><span class="toggle-close">Fechar</span>
       </button>
+      <span class="header-brand">PL Elite</span>
     </div>
     <div class="app-user">
   <a class="notif-bell header-mobile-only" aria-label="Suporte (WhatsApp)" target="_blank" rel="noopener"
@@ -183,9 +185,11 @@
             <h2><svg class="icon"><use href="#icon-megaphone"></use></svg> Publicações</h2>
             <span id="postsCount"></span>
           </div>
+          <p class="pub-intro">Oportunidades publicadas, da mais recente para a mais antiga.</p>
           <div class="campaign-grid" id="postsGrid">
             <div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-line skeleton-badge"></div><div class="skeleton-line skeleton-title"></div><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
           </div>
+          <p class="pub-warning"><strong>Atenção:</strong> não há garantia de ganho nem de saque. Plataformas que pedem depósito ou plano pago podem ser golpe. Não coloque dinheiro que você não pode perder.</p>
         </section>
       </div>
 
@@ -370,7 +374,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module" src="/firebase-config.js"></script>
-<script type="module" src="/script.js?v=20261209"></script>
+<script type="module" src="/script.js?v=20261221"></script>
 <script>
 document.addEventListener('click', function (e) {
   var l = e.target.closest('.sidebar-link');
