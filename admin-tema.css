@@ -70,3 +70,58 @@ body.tema-rosa :is(.fin-fTotalPago,.fin-fTotalSorteios) .metric-value{font-size:
 @media (max-width:900px){
   body.tema-rosa #tab-financeiro .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Usuários: lista + ficha */
+body.tema-rosa #tab-users .panel-block{animation:none;transform:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;padding:0;overflow:visible}
+.us-sub{margin:2px 0 14px;font-size:14px;color:#6b5a63}
+.us-topo{display:grid;grid-template-columns:1fr minmax(300px,360px);gap:14px;align-items:center}
+.us-topo input{width:100%;min-height:48px;padding:0 16px;box-sizing:border-box}
+.us-filtros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.us-filtros button{min-height:58px;padding:8px 14px;text-align:left;border:1.5px solid #f0dbe4;border-radius:14px;background:#fff;color:#22171d;font:700 12px var(--font-body);cursor:pointer}
+.us-filtros button[aria-pressed=true]{border-color:#be185d;background:#fce7f0}
+.us-filtros b{display:block;font-size:20px}
+.us-lote{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;font-size:13px;color:#6b5a63}
+.us-lote label{display:flex;align-items:center;gap:8px;min-height:44px}
+.us-corpo{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.us-lista{margin:0;padding:0;list-style:none;overflow:hidden;background:#fff;border:1px solid #f0dbe4;border-radius:18px}
+.us-lista li{display:flex;align-items:center;gap:6px;padding-left:14px;border-top:1px solid #f1e6eb}
+.us-lista li:first-child{border-top:0}
+.us-lista li.is-open{background:#fce7f0;box-shadow:inset 4px 0 #be185d}
+.us-lista [data-open]{display:flex;flex:1;min-width:0;align-items:center;gap:12px;padding:12px;border:0;background:none;color:#22171d;text-align:left;font-family:var(--font-body);cursor:pointer}
+.us-lista .us-vazio{padding:20px;color:#6b5a63}
+.us-avatar{display:flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#fce7f0;color:#be185d;font-weight:800}
+.is-open .us-avatar,.us-ficha .us-avatar{background:#be185d;color:#fff}
+.us-quem{display:flex;flex:1;min-width:0;flex-direction:column;overflow-wrap:anywhere}
+.us-quem small{color:#6b5a63}
+.us-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.us-ficha{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;padding:18px;background:#fff;border:1px solid #f0dbe4;border-radius:18px}
+.us-ficha[hidden]{display:none}
+.us-ficha header{display:flex;align-items:center;gap:12px}
+.us-ficha .us-tags{justify-content:flex-start}
+.us-fechar{display:none;width:44px;height:44px;border:1px solid #f0dbe4;border-radius:14px;background:#fff;color:#22171d;font-size:24px;cursor:pointer}
+.us-aviso{margin:0;padding:12px 14px;border-radius:14px;background:#fff7e8;border:1px solid #f1ddb0;color:#6a4b00;font-size:13px}
+.us-aviso.ok{background:#e3f6ea;border-color:#b7e0cb;color:#0b5d33}
+.us-ficha dl{margin:0;font-size:13px}
+.us-ficha dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1e6eb}
+.us-ficha dt{color:#6b5a63}
+.us-ficha dd{margin:0;font-weight:700}
+.us-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.tema-rosa .us-ficha .btn-mini{min-height:48px;border-radius:14px!important;font-size:13px;cursor:pointer}
+body.tema-rosa .us-ficha .btn-mini.danger{background:#fdecea!important}
+body.tema-rosa .us-ficha .btn-mini.us-principal{background:#be185d!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px #be185d40}
+.us-excluir{grid-column:1/-1}
+@media (max-width:1100px){.us-topo{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .us-corpo{grid-template-columns:minmax(0,1fr)}
+  .us-lista [data-open]{flex-wrap:wrap}
+  .us-lista .us-tags{width:100%;justify-content:flex-start;padding-left:54px}
+  .us-ficha{display:none;position:fixed;z-index:45;top:auto;left:0;right:0;bottom:0;max-height:85dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 0 0 100vmax #1f172066}
+  .us-ficha.is-open{display:flex}
+  .us-fechar{display:block}
+  body.tema-rosa:has(.us-ficha.is-open) .rosa-fab{display:none}
+}
+.us-lote button:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:900px){
+  body.tema-rosa:has(.us-ficha.is-open) #tab-users{pointer-events:none}
+  body.tema-rosa #tab-users .us-ficha{pointer-events:auto}
+}
