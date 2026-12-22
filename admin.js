@@ -333,77 +333,147 @@ function readVisibleTo(selectEl) {
   return obj;
 }
 
+let userFilter = "todos";
+let openUid = null;      // usuário mostrado na ficha
+let sheetOpen = false;   // no celular a ficha só abre ao tocar
+
+const userFilterTests = {
+  todos: () => true,
+  elegiveis: (u) => Boolean(u.referredBy),
+  bloqueados: (u) => Boolean(u.isBlocked || u.isBanned)
+};
+
+function userInitials(u) {
+  const parts = String(u.name || u.email || "?").trim().split(/\s+/);
+  return escapeHtml(((parts[0]?.[0] || "?") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase());
+}
+
+function userStatusTag(u) {
+  const [cls, text] = u.isBanned ? ["cancelada", "Banido"]
+    : u.isBlocked ? ["cancelada", "Bloqueado"]
+    : u.isAuthorized ? ["ativa", "Autorizado"]
+    : ["andamento", "Pendente"];
+  return `<span class="status-tag status-${cls}">${text}</span>`;
+}
+
+function userEligibleTag(u) {
+  return u.referredBy
+    ? `<span class="status-tag status-ativa">Elegível</span>`
+    : `<span class="status-tag status-cancelada">Não elegível</span>`;
+}
+
+const userRole = (u) => (u.role === "admin" ? "Administrador" : "Usuário");
+
 function renderUsersTable() {
   const term = document.getElementById("userSearch").value.trim().toLowerCase();
-  const users = term
-    ? Object.fromEntries(
-        Object.entries(usersCache).filter(([, u]) =>
-          (u.name || "").toLowerCase().includes(term) || (u.email || "").toLowerCase().includes(term)
-        )
-      )
-    : usersCache;
+  const all = Object.entries(usersCache);
 
-  const body = document.getElementById("usersTableBody");
-  const entries = Object.entries(users);
+  document.querySelectorAll("#userFilters button").forEach((b) => {
+    b.querySelector("b").textContent = all.filter(([, u]) => userFilterTests[b.dataset.filtro](u)).length;
+    b.setAttribute("aria-pressed", String(b.dataset.filtro === userFilter));
+  });
 
-  if (entries.length === 0) {
-    body.innerHTML = `<tr><td colspan="6">Nenhum usuário encontrado.</td></tr>`;
-    updateEligibilityBar();
-    return;
+  const entries = all
+    .filter(([, u]) => userFilterTests[userFilter](u))
+    .filter(([, u]) => !term || (u.name || "").toLowerCase().includes(term) || (u.email || "").toLowerCase().includes(term))
+    .sort(([, a], [, b]) => (a.name || a.email || "").localeCompare(b.name || b.email || "", "pt-BR"));
+
+  if (!entries.some(([uid]) => uid === openUid)) {
+    openUid = entries[0]?.[0] || null;
+    sheetOpen = false;
   }
 
-  body.innerHTML = entries.map(([uid, u]) => {
-    const statusTag = u.isBanned
-      ? `<span class="status-tag status-cancelada">Banido</span>`
-      : u.isBlocked
-      ? `<span class="status-tag status-cancelada">Bloqueado</span>`
-      : u.isAuthorized
-      ? `<span class="status-tag status-ativa">Autorizado</span>`
-      : `<span class="status-tag status-andamento">Pendente</span>`;
+  document.getElementById("usersList").innerHTML = entries.length
+    ? entries.map(([uid, u]) => `
+      <li class="${uid === openUid ? "is-open" : ""}">
+        <input type="checkbox" class="user-select" data-uid="${uid}" aria-label="Selecionar ${escapeHtml(u.name || u.email || uid)}" ${selectedUsers.has(uid) ? "checked" : ""}>
+        <button type="button" data-open="${uid}">
+          <span class="us-avatar">${userInitials(u)}</span>
+          <span class="us-quem"><b>${escapeHtml(u.name || "—")}</b><small>${escapeHtml(u.email || "—")}</small></span>
+          <span class="us-tags"><small>${userRole(u)}</small>${userStatusTag(u)}${userEligibleTag(u)}</span>
+        </button>
+      </li>`).join("")
+    : `<li class="us-vazio">Nenhum usuário encontrado.</li>`;
 
-    return `
-      <tr>
-        <td><input type="checkbox" class="user-select" data-uid="${uid}" aria-label="Selecionar ${escapeHtml(u.name || u.email || uid)}" ${selectedUsers.has(uid) ? "checked" : ""}></td>
-        <td>${escapeHtml(u.name || "—")}</td>
-        <td>${escapeHtml(u.email || "—")}</td>
-        <td>${statusTag}</td>
-        <td>${u.role === "admin" ? "Administrador" : "Usuário"}${u.referredBy
-          ? `<div style="margin-top:4px;"><span class="status-tag status-ativa">Elegível</span> <span style="font-size:10.5px;color:var(--text-muted);">via: ${escapeHtml(u.referredBy)}</span></div>`
-          : `<div style="margin-top:4px;"><span class="status-tag status-cancelada">Não elegível</span></div>`}</td>
-        <td>
-          <div class="row-actions">
-            <button class="btn-mini" data-action="edit" data-uid="${uid}">Editar</button>
-            ${u.referredBy
-              ? `<button class="btn-mini" data-action="make-not-eligible" data-uid="${uid}">Tirar elegível</button>`
-              : `<button class="btn-mini success" data-action="make-eligible" data-uid="${uid}">Tornar elegível</button>`}
-            ${!u.isAuthorized
-              ? `<button class="btn-mini success" data-action="authorize" data-uid="${uid}">Autorizar</button>`
-              : `<button class="btn-mini" data-action="deauthorize" data-uid="${uid}">Remover autorização</button>`}
-            ${!u.isBlocked
-              ? `<button class="btn-mini" data-action="block" data-uid="${uid}">Bloquear</button>`
-              : `<button class="btn-mini success" data-action="unblock" data-uid="${uid}">Desbloquear</button>`}
-            ${!u.isBanned
-              ? `<button class="btn-mini danger" data-action="ban" data-uid="${uid}">Banir</button>`
-              : `<button class="btn-mini success" data-action="unban" data-uid="${uid}">Desbanir</button>`}
-            <button class="btn-mini danger" data-action="delete-user" data-uid="${uid}">Excluir</button>
-          </div>
-        </td>
-      </tr>`;
-  }).join("");
-
-  body.querySelectorAll("button[data-action]").forEach((btn) => {
-    btn.addEventListener("click", () => handleUserAction(btn.dataset.action, btn.dataset.uid));
-  });
-
-  body.querySelectorAll(".user-select").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      if (cb.checked) selectedUsers.add(cb.dataset.uid);
-      else selectedUsers.delete(cb.dataset.uid);
-      updateEligibilityBar();
-    });
-  });
+  renderUserDetail();
   updateEligibilityBar();
 }
+
+function renderUserDetail() {
+  const box = document.getElementById("userDetail");
+  const uid = openUid;
+  const u = uid && usersCache[uid];
+  box.hidden = !u;
+  box.classList.toggle("is-open", Boolean(u) && sheetOpen);
+  if (!u) { box.innerHTML = ""; return; }
+
+  const btn = (action, text, cls = "") =>
+    `<button type="button" class="btn-mini ${cls}" data-action="${action}" data-uid="${uid}">${text}</button>`;
+  const field = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+
+  box.innerHTML = `
+    <header>
+      <span class="us-avatar">${userInitials(u)}</span>
+      <span class="us-quem"><b>${escapeHtml(u.name || "—")}</b><small>${escapeHtml(u.email || "—")}</small></span>
+      <button type="button" class="us-fechar" aria-label="Fechar ficha">×</button>
+    </header>
+    <div class="us-tags">${userStatusTag(u)}${userEligibleTag(u)}</div>
+    ${u.referredBy
+      ? `<p class="us-aviso ok">Elegível para sorteios (via: ${escapeHtml(u.referredBy)}).</p>${btn("make-not-eligible", "Tirar elegibilidade")}`
+      : `<p class="us-aviso">Este usuário ainda não é elegível. Revise o cadastro antes de liberar.</p>${btn("make-eligible", "Tornar elegível", "us-principal")}`}
+    <dl>
+      ${field("Função", userRole(u))}
+      ${field("Cadastro", u.createdAt ? new Date(u.createdAt).toLocaleDateString("pt-BR") : "—")}
+    </dl>
+    <div class="us-acoes">
+      ${btn("edit", "Editar cadastro")}
+      ${u.isAuthorized ? btn("deauthorize", "Remover autorização") : btn("authorize", "Autorizar acesso", "success")}
+      ${u.isBlocked ? btn("unblock", "Desbloquear acesso", "success") : btn("block", "Bloquear acesso", "danger")}
+      ${u.isBanned ? btn("unban", "Desbanir", "success") : btn("ban", "Banir", "danger")}
+      ${btn("delete-user", "Excluir usuário", "danger us-excluir")}
+    </div>`;
+}
+
+function closeUserSheet() {
+  sheetOpen = false;
+  document.getElementById("userDetail").classList.remove("is-open");
+  document.querySelector(`#usersList [data-open="${openUid}"]`)?.focus();
+}
+
+document.getElementById("usersList").addEventListener("click", (e) => {
+  const row = e.target.closest("[data-open]");
+  if (!row) return;
+  openUid = row.dataset.open;
+  sheetOpen = true;
+  renderUsersTable();
+  if (window.matchMedia("(max-width: 900px)").matches) document.querySelector("#userDetail .us-fechar").focus();
+});
+
+document.getElementById("usersList").addEventListener("change", (e) => {
+  const cb = e.target.closest(".user-select");
+  if (!cb) return;
+  if (cb.checked) selectedUsers.add(cb.dataset.uid);
+  else selectedUsers.delete(cb.dataset.uid);
+  updateEligibilityBar();
+});
+
+document.getElementById("userDetail").addEventListener("click", (e) => {
+  if (e.target.closest(".us-fechar")) return closeUserSheet();
+  const b = e.target.closest("[data-action]");
+  if (b) handleUserAction(b.dataset.action, b.dataset.uid);
+});
+
+document.getElementById("userFilters").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-filtro]");
+  if (!b) return;
+  userFilter = b.dataset.filtro;
+  selectedUsers.clear(); // evita agir em usuários que saíram da lista
+  renderUsersTable();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && sheetOpen && !document.querySelector(".modal-overlay:not(.is-hidden)")) closeUserSheet();
+});
 
 /* ---------- Elegibilidade do sorteio (seleção em lote) ----------
  * "Elegível" = usuário com /users/{uid}/referredBy preenchido (é isso que a
@@ -412,7 +482,7 @@ function renderUsersTable() {
 const selectedUsers = new Set();
 
 function visibleUserIds() {
-  return [...document.querySelectorAll("#usersTableBody .user-select")].map((cb) => cb.dataset.uid);
+  return [...document.querySelectorAll("#usersList .user-select")].map((cb) => cb.dataset.uid);
 }
 
 function updateEligibilityBar() {
@@ -487,6 +557,7 @@ async function handleUserAction(action, uid) {
       showToast(`Autorização de ${label} removida.`, "success");
     }
     if (action === "block") {
+      if (!(await showConfirm(`Bloquear o acesso de ${label}?`))) return;
       await update(ref(db, `users/${uid}`), { isBlocked: true });
       logAction(`Bloqueou o usuário ${label}`);
       showToast(`${label} foi bloqueado.`, "success");
