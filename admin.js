@@ -968,22 +968,27 @@ document.getElementById("postForm").addEventListener("submit", async (e) => {
   const submitBtn = document.getElementById("postSubmit");
   submitBtn.disabled = true;
 
-  const newRef = push(ref(db, "posts"));
-  const images = await filesToBase64Array(document.getElementById("pImages").files);
-  await set(newRef, {
-    title: document.getElementById("pTitle").value.trim(),
-    category: document.getElementById("pCategory").value.trim(),
-    description: document.getElementById("pDesc").value.trim(),
-    images,
-    redirectLink: document.getElementById("pLink").value.trim(),
-    date: Date.now(),
-    status: document.getElementById("pStatus").value
-  });
-
-  e.target.reset();
-  document.getElementById("pImagesPreview").innerHTML = "";
-  submitBtn.disabled = false;
-  showToast("Publicação criada!", "success");
+  try {
+    const newRef = push(ref(db, "posts"));
+    const images = await filesToBase64Array(document.getElementById("pImages").files);
+    await set(newRef, {
+      title: document.getElementById("pTitle").value.trim(),
+      category: document.getElementById("pCategory").value.trim(),
+      description: document.getElementById("pDesc").value.trim(),
+      images,
+      redirectLink: document.getElementById("pLink").value.trim(),
+      date: Date.now(),
+      status: document.getElementById("pStatus").value
+    });
+    e.target.reset();
+    document.getElementById("pImagesPreview").innerHTML = "";
+    showToast("Publicação salva!", "success");
+  } catch (err) {
+    console.error("Erro ao salvar publicação:", err);
+    showToast("Não foi possível salvar a publicação. Tente novamente.", "error");
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 
 function bindPostFilters() {
@@ -992,50 +997,70 @@ function bindPostFilters() {
 }
 
 function renderPostsTable() {
-  const body = document.getElementById("postsTableBody");
+  const list = document.getElementById("postsList");
   const term = document.getElementById("postSearch").value.trim().toLowerCase();
   const statusFilter = document.getElementById("postStatusFilter").value;
-  const entries = Object.entries(postsCache)
+  const all = Object.entries(postsCache);
+  const statusOf = (p) => p.status || "publicado";
+
+  document.querySelectorAll("#pbFiltros button").forEach((b) => {
+    const v = b.dataset.status;
+    b.querySelector("b").textContent = all.filter(([, p]) => !v || statusOf(p) === v).length;
+    b.setAttribute("aria-pressed", String(v === statusFilter));
+  });
+
+  const entries = all
     .filter(([, p]) => {
       const matchesTerm = !term
         || (p.title || "").toLowerCase().includes(term)
         || (p.category || "").toLowerCase().includes(term);
-      const matchesStatus = !statusFilter || (p.status || "publicado") === statusFilter;
-      return matchesTerm && matchesStatus;
+      return matchesTerm && (!statusFilter || statusOf(p) === statusFilter);
     })
     .sort((a, b) => (b[1].date || 0) - (a[1].date || 0));
 
   if (entries.length === 0) {
-    body.innerHTML = `<tr><td colspan="5">Nenhuma publicação encontrada.</td></tr>`;
+    list.innerHTML = `<li class="pb-vazio">Nenhuma publicação encontrada.</li>`;
     return;
   }
 
-  const STATUS_LABELS = { publicado: "Publicado", rascunho: "Rascunho", arquivado: "Arquivado" };
+  const STATUS = {
+    publicado: ["ativa", "Publicado"],
+    rascunho: ["andamento", "Rascunho"],
+    arquivado: ["cancelada", "Arquivado"]
+  };
 
-  body.innerHTML = entries.map(([id, p]) => `
-    <tr>
-      <td>${escapeHtml(p.title || "—")}</td>
-      <td>${escapeHtml(p.category || "—")}</td>
-      <td>${escapeHtml(STATUS_LABELS[p.status] || p.status || "Publicado")}</td>
-      <td>${p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "—"}</td>
-      <td>
-        <div class="row-actions">
-          <button class="btn-mini" data-action="edit-post" data-id="${id}">Editar</button>
-          <button class="btn-mini danger" data-action="delete-post" data-id="${id}">Excluir</button>
-        </div>
-      </td>
-    </tr>
-  `).join("");
+  list.innerHTML = entries.map(([id, p]) => {
+    const image = p.images?.[0] || p.imageUrl;
+    const [cls, label] = STATUS[statusOf(p)] || STATUS.publicado;
+    return `
+    <li>
+      ${image ? `<img class="pb-foto" src="${escapeHtml(image)}" alt="" loading="lazy">` : `<span class="pb-foto">Sem foto</span>`}
+      <div class="pb-info">
+        <b>${escapeHtml(p.title || "—")}</b>
+        <small>${escapeHtml(p.category || "—")} · ${p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "—"}</small>
+        <span class="status-tag status-${cls}">${label}</span>
+      </div>
+      <div class="pb-acoes">
+        <button type="button" class="btn-mini" data-action="edit-post" data-id="${id}">Editar</button>
+        <button type="button" class="btn-mini danger" data-action="delete-post" data-id="${id}">Excluir</button>
+      </div>
+    </li>`;
+  }).join("");
 
-  body.querySelectorAll("button[data-action='edit-post']").forEach((btn) => {
+  list.querySelectorAll("button[data-action='edit-post']").forEach((btn) => {
     btn.addEventListener("click", () => openEditPostModal(btn.dataset.id));
   });
 
-  body.querySelectorAll("button[data-action='delete-post']").forEach((btn) => {
+  list.querySelectorAll("button[data-action='delete-post']").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      if (!(await showConfirm("Excluir esta publicação?"))) return;
-      await remove(ref(db, `posts/${btn.dataset.id}`));
-      showToast("Publicação excluída.", "success");
+      const title = postsCache[btn.dataset.id]?.title || "sem título";
+      if (!(await showConfirm(`Excluir a publicação "${title}"? Não dá pra desfazer.`))) return;
+      try {
+        await remove(ref(db, `posts/${btn.dataset.id}`));
+        showToast("Publicação excluída.", "success");
+      } catch (err) {
+        showToast("Não foi possível excluir. Tente novamente.", "error");
+      }
     });
   });
 }
