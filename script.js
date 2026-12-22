@@ -176,15 +176,20 @@ const sidebarCloseEl = document.getElementById("sidebarClose");
 
 function openSidebar() {
   sidebarEl.classList.add("is-open");
+  sidebarToggleEl.setAttribute("aria-expanded", "true");
   sidebarOverlayEl.classList.add("is-open");
 }
 
 function closeSidebar() {
   sidebarEl.classList.remove("is-open");
+  sidebarToggleEl.setAttribute("aria-expanded", "false");
   sidebarOverlayEl.classList.remove("is-open");
 }
 
-sidebarToggleEl.addEventListener("click", openSidebar);
+sidebarToggleEl.addEventListener("click", () => {
+  if (sidebarEl.classList.contains("is-open")) closeSidebar();
+  else openSidebar();
+});
 sidebarCloseEl.addEventListener("click", closeSidebar);
 sidebarOverlayEl.addEventListener("click", closeSidebar);
 
@@ -774,7 +779,7 @@ function formatPostDesc(text) {
 const postDescObserver = typeof ResizeObserver !== "undefined"
   ? new ResizeObserver((entries) => {
       entries.forEach(({ target }) => {
-        const card = target.closest(".post-card");
+        const card = target.closest(".pub-item");
         const btn = card && card.querySelector(".post-more");
         if (!btn || card.classList.contains("is-open")) return;
         if (!target.clientHeight) return; // aba ainda oculta
@@ -783,47 +788,60 @@ const postDescObserver = typeof ResizeObserver !== "undefined"
     })
   : null;
 
+// Sigla do selo: "NLT plataforma" -> NLT · "Whisky capital" -> WC
+function postInitials(title) {
+  const words = String(title || "").match(/[\p{L}\p{N}]+/gu) || [];
+  if (!words.length) return "PL";
+  const first = words[0];
+  if (first.length >= 2 && first.length <= 4 && first === first.toUpperCase()) return first;
+  return words.slice(0, 2).map((w) => w.charAt(0)).join("").toUpperCase();
+}
+
+// Linhas escritas como "1. ...", "2) ..." viram passos numerados.
+function formatPostBody(text) {
+  const lines = String(text).split("\n").map((l) => l.trim()).filter(Boolean);
+  const step = /^\d{1,2}[.)]\s+/;
+  if (lines.length > 1 && lines.every((l) => step.test(l))) {
+    return `<ol class="pub-steps">${lines.map((l) => `<li>${formatPostDesc(l.replace(step, ""))}</li>`).join("")}</ol>`;
+  }
+  return `<p class="pub-desc">${formatPostDesc(text)}</p>`;
+}
+
 function buildPostCard(p) {
   const card = document.createElement("article");
 
   const images = p.images || (p.imageUrl ? [p.imageUrl] : []);
   const categoryLabel = POST_CATEGORY_LABELS[p.category] || p.category || "PUBLICAÇÃO";
-  const date = p.date ? new Date(p.date).toLocaleDateString("pt-BR") : "";
-  const desc = p.description || "";
-  // Texto longo fica recolhido em 4 linhas, com botão "Ver mais" (só aparece se precisar).
+  const dateObj = p.date ? new Date(p.date) : null;
+  const date = dateObj ? dateObj.toLocaleDateString("pt-BR") : "";
+  const day = dateObj ? String(dateObj.getDate()).padStart(2, "0") : "—";
+  const month = dateObj ? dateObj.toLocaleDateString("pt-BR", { month: "short" }).replace(".", "").toUpperCase() : "";
   const badge = postAgeBadge(p.date);
-  const badgeHtml = badge ? `<span class="post-badge ${badge.cls}">${escapeHtml(badge.label)}</span>` : "";
-  const hasMedia = images.length > 0;
+  const meta = [categoryLabel, date, postRelativeTime(p.date)].filter(Boolean).join(" · ");
 
-  card.className = "campaign-card post-card"
-    + (hasMedia ? " has-media" : "")
-    + (badge ? ` ${badge.cls}` : "");
-
-  const headHtml = `
-      <div class="post-head">
-        <span class="campaign-category">${escapeHtml(categoryLabel)}</span>
-        ${date ? `<span class="post-date">${escapeHtml(date)}</span>` : ""}
-      </div>`;
+  card.className = "pub-item" + (badge ? ` ${badge.cls}` : "");
 
   card.innerHTML = `
-    ${hasMedia
-      ? `<div class="post-media">${buildGalleryHtml(`post-${p.id}`, images, p.title, true)}${badgeHtml}${headHtml}</div>`
-      : (badge ? `<div class="post-media is-empty">${badgeHtml}</div>` : "")}
-
-    <div class="post-body">
-      ${hasMedia ? "" : headHtml}
-      <h3 class="campaign-title">${escapeHtml(p.title || "Sem título")}</h3>
-      ${desc ? `<p class="campaign-desc">${formatPostDesc(desc)}</p>` : ""}
-      ${desc ? `<button type="button" class="post-more" aria-expanded="false" hidden>Ver mais</button>` : ""}
-    </div>
-
-    <div class="campaign-actions">
-      ${p.redirectLink ? `<a class="btn-whatsapp" href="${escapeHtml(safeUrl(p.redirectLink))}" target="_blank" rel="noopener">Ver plataforma</a>` : ""}
-      <a class="btn-whatsapp" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener"><span><span class="lbl-long">Chamar no </span>WhatsApp</span></a>
+    <div class="pub-date" aria-hidden="true"><strong>${escapeHtml(day)}</strong><span>${escapeHtml(month)}</span></div>
+    <div class="pub-card">
+      <div class="pub-head">
+        <div class="pub-mark" aria-hidden="true">${escapeHtml(postInitials(p.title))}</div>
+        <div class="pub-heading">
+          <h3 class="pub-title">${escapeHtml(p.title || "Sem título")}</h3>
+          <p class="pub-meta">${escapeHtml(meta)}${badge && badge.cls !== "is-old" ? ` <span class="pub-new">${escapeHtml(badge.label)}</span>` : ""}</p>
+        </div>
+      </div>
+      ${images.length ? `<div class="pub-media">${buildGalleryHtml(`post-${p.id}`, images, p.title, true)}</div>` : ""}
+      ${p.description ? formatPostBody(p.description) : ""}
+      ${p.description ? `<button type="button" class="post-more" aria-expanded="false" hidden>Ver mais</button>` : ""}
+      <div class="pub-actions">
+        ${p.redirectLink ? `<a class="pub-btn pub-btn--main" href="${escapeHtml(safeUrl(p.redirectLink))}" target="_blank" rel="noopener">Ver plataforma ↗</a>` : ""}
+        <a class="pub-btn pub-btn--zap" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
     </div>
   `;
 
-  const descEl = card.querySelector(".campaign-desc");
+  const descEl = card.querySelector(".pub-desc");
   if (descEl && postDescObserver) postDescObserver.observe(descEl);
 
   return card;
@@ -833,7 +851,7 @@ function buildPostCard(p) {
 document.addEventListener("click", (e) => {
   const btn = e.target.closest(".post-more");
   if (!btn) return;
-  const card = btn.closest(".post-card");
+  const card = btn.closest(".pub-item");
   if (!card) return;
   const open = card.classList.toggle("is-open");
   btn.textContent = open ? "Ver menos" : "Ver mais";
