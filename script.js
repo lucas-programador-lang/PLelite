@@ -818,20 +818,22 @@ function buildPostCard(p) {
 
   card.innerHTML = `
     <div class="pub-date" aria-hidden="true"><strong>${escapeHtml(day)}</strong><span>${escapeHtml(month)}</span></div>
-    <div class="pub-card">
-      <div class="pub-head">
-        <div class="pub-mark" aria-hidden="true">${escapeHtml(postInitials(p.title))}</div>
-        <div class="pub-heading">
-          <h3 class="pub-title">${escapeHtml(p.title || "Sem título")}</h3>
-          <p class="pub-meta">${escapeHtml(meta)}${badge && badge.cls !== "is-old" ? ` <span class="pub-new">${escapeHtml(badge.label)}</span>` : ""}</p>
-        </div>
-      </div>
+    <div class="pub-card${images.length ? " has-photo" : ""}">
       ${images.length ? `<div class="pub-media">${buildGalleryHtml(`post-${p.id}`, images, p.title, true)}</div>` : ""}
-      ${p.description ? formatPostBody(p.description) : ""}
-      ${p.description ? `<button type="button" class="post-more" aria-expanded="false" hidden>Ver mais</button>` : ""}
-      <div class="pub-actions">
-        ${p.redirectLink ? `<a class="pub-btn pub-btn--main" href="${escapeHtml(safeUrl(p.redirectLink))}" target="_blank" rel="noopener">Ver plataforma ↗</a>` : ""}
-        <a class="pub-btn pub-btn--zap" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <div class="pub-content">
+        <div class="pub-head">
+          ${images.length ? "" : `<div class="pub-mark" aria-hidden="true">${escapeHtml(postInitials(p.title))}</div>`}
+          <div class="pub-heading">
+            <h3 class="pub-title">${escapeHtml(p.title || "Sem título")}</h3>
+            <p class="pub-meta">${escapeHtml(meta)}${badge && badge.cls !== "is-old" ? ` <span class="pub-new">${escapeHtml(badge.label)}</span>` : ""}</p>
+          </div>
+        </div>
+        ${p.description ? formatPostBody(p.description) : ""}
+        ${p.description ? `<button type="button" class="post-more" aria-expanded="false" hidden>Ver mais</button>` : ""}
+        <div class="pub-actions">
+          ${p.redirectLink ? `<a class="pub-btn pub-btn--main" href="${escapeHtml(safeUrl(p.redirectLink))}" target="_blank" rel="noopener">Ver plataforma ↗</a>` : ""}
+          <a class="pub-btn pub-btn--zap" href="${GENERIC_WHATSAPP_URL}" target="_blank" rel="noopener"><svg class="icon icon--brand" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Chamar no WhatsApp</a>
+        </div>
       </div>
     </div>
   `;
