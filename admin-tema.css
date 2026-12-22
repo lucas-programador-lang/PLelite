@@ -339,3 +339,30 @@ body.tema-rosa #tab-history .panel-block{animation:none;transform:none;backgroun
 .hs-feito{display:grid;place-items:center;background:#e3f3e9;color:#0b5c32}
 body.tema-rosa .hs-topo h3{margin:0;padding:0;border:0;font-size:24px;font-weight:800}
 body.tema-rosa .hs-topo h3::before,body.tema-rosa .hs-topo h3::after{display:none}
+
+/* ---------- Bonificação: duas colunas ---------- */
+#tab-raffle .bf-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+#tab-raffle .bf-head h2{margin:0;font-size:28px}
+#tab-raffle .bf-head p,#tab-raffle .bf-ajuda{margin:4px 0 12px;color:#6b5a63;font-size:14px}
+#tab-raffle .bf-badge{background:#fce7f0;color:#831843;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px}
+#tab-raffle .bf-resumo{display:grid;grid-template-columns:repeat(3,1fr);background:#4a0d29;color:#fff;border-radius:18px;margin-bottom:20px}
+#tab-raffle .bf-resumo div{padding:18px 22px;min-width:0}
+#tab-raffle .bf-resumo div+div{border-left:1px solid #7a3354}
+#tab-raffle .bf-resumo span{display:block;color:#f6cfdd;font-size:13px}
+#tab-raffle .bf-resumo strong{font-size:24px;overflow-wrap:anywhere}
+#tab-raffle .bf-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;align-items:start}
+#tab-raffle .bf-grid .panel-block{margin:0 0 20px}
+#tab-raffle :is(input,textarea){min-height:48px}
+#tab-raffle table.data-table,#tab-raffle .data-table :is(tbody,tr,td){display:block;width:100%;min-width:0;box-sizing:border-box}
+#tab-raffle .data-table thead{display:none}
+#tab-raffle .data-table tr{border-top:1px solid #f1e6eb;padding:10px 0}
+#tab-raffle .data-table td{border:0;padding:3px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#tab-raffle .data-table td:first-child{font-weight:700}
+#tab-raffle .data-table .btn-mini,#tab-raffle #bfIrUsuarios{min-height:44px}
+@media (max-width:1100px){#tab-raffle .bf-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  #tab-raffle .bf-resumo div{padding:14px 10px}
+  #tab-raffle .bf-resumo strong{font-size:17px}
+  #tab-raffle .form-grid{grid-template-columns:minmax(0,1fr)}
+  #tab-raffle #raffleSubmit{width:100%}
+}
