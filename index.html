@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=20261209">
 </head>
-<body>
+<body class="tema-c">
 
 <svg style="display:none">
   <defs>
@@ -143,6 +143,7 @@
                 <span class="metric-label">TOTAL PAGO EM PATROCÍNIOS</span>
               </div>
               <span class="metric-value" id="metricRewards">—</span>
+              <button type="button" class="c-btn c-btn--ouro" data-go="patrocinios">Patrocinar</button>
             </article>
             <article class="metric-card metric-card--sorteio">
               <svg class="metric-watermark" aria-hidden="true"><use href="#icon-gift"></use></svg>
@@ -169,6 +170,11 @@
               <span class="metric-value" id="metricActiveCampaigns">—</span>
             </article>
           </section>
+          <div class="c-atalhos"><button type="button" class="c-btn" data-go="deposito">Depósito</button><button type="button" class="c-btn" data-go="andamentos">Andamentos</button><button type="button" class="c-btn" data-go="tutoriais">Tutoriais</button></div>
+          <div class="c-extra">
+            <div class="c-box"><b>Publicações</b><p>Veja as novidades da plataforma.</p><button type="button" class="c-btn" data-go="publicacoes">Ver publicações</button></div>
+            <div class="c-box"><b>Sorteios</b><p>Acompanhe os sorteios disponíveis.</p><button type="button" class="c-btn" data-go="sorteios">Ver sorteios</button></div>
+          </div>
       </div>
 
       <div class="app-view" id="view-publicacoes">
