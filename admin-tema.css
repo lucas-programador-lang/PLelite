@@ -1,0 +1,46 @@
+/* Tema claro e rosa do painel admin (carregado depois do style.css) */
+body.tema-rosa{--bg-void:#f9f5f7;--bg-void-2:#fff;--bg-void-3:#fdf2f7;--gold:#be185d;--gold-bright:#9d174d;--gold-dim:#be185d;--glass-bg:#fdf2f7;--glass-bg-strong:#fff;--glass-border:#f0dbe4;--text-primary:#22171d;--text-muted:#6b5a63;--text-faint:#76656e;--danger:#b42318;--success:#13714a;--font-display:var(--font-body);--font-mono:var(--font-body);background:#f9f5f7!important;color:#22171d;color-scheme:light}
+body.tema-rosa::before,body.tema-rosa::after,body.tema-rosa :is(.sidebar,.app-main,.metric-card,.panel-block,.sidebar-link)::before,body.tema-rosa :is(.sidebar,.app-main,.metric-card,.panel-block)::after{display:none!important}
+body.tema-rosa :is(.app-shell,.app-body,.app-main){background:#f9f5f7!important}
+body.tema-rosa .app-header{background:#f9f5f7!important;border:0;box-shadow:none}
+body.tema-rosa :is(h1,h2,h3,.metric-value,.sidebar-brand-name,.sidebar-brand-name span){background:none!important;-webkit-text-fill-color:currentColor;color:#22171d;text-shadow:none}
+body.tema-rosa .sidebar{background:#fff!important;border:0;box-shadow:0 10px 30px #4a0d2a14}
+body.tema-rosa .sidebar-link{color:#22171d!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:14px}
+body.tema-rosa .sidebar-link .icon{color:#be185d!important;stroke:currentColor;background:#fce7f0!important;border:0!important;box-shadow:none!important}
+body.tema-rosa .sidebar-link.is-active{background:#be185d!important;color:#fff!important}
+body.tema-rosa .sidebar-link.is-active .icon{background:#ffffff26!important;color:#fff!important}
+body.tema-rosa .rosa-grupo{margin:12px 12px 4px;font-size:12px;color:#6b5a63}
+body.tema-rosa .sidebar-user-card{background:#fdf2f7!important;border:0;box-shadow:none}
+body.tema-rosa .sidebar-user-name{color:#22171d}
+body.tema-rosa .sidebar-logout{background:#fce7f0!important;color:#9d174d!important;border:0}
+body.tema-rosa :is(.metric-card,.panel-block,.modal-card,.rosa-card){background:#fff!important;border:1px solid #f3e4ea!important;border-radius:22px;box-shadow:0 10px 30px #4a0d2a12!important}
+body.tema-rosa .metric-label{color:#6b5a63}
+body.tema-rosa :is(input,select,textarea):not([type=checkbox]):not([type=radio]){background:#fbf7f9!important;color:#22171d!important;border:1px solid #e8d5de!important;border-radius:14px}
+body.tema-rosa :is(input,select,textarea,button,a):focus-visible{outline:3px solid #be185d;outline-offset:2px}
+body.tema-rosa .data-table :is(th,td){background:transparent!important;color:#22171d;border-color:#f1e6eb}
+body.tema-rosa .data-table th{background:#fdf2f7!important;color:#6b5a63}
+body.tema-rosa .btn-primary{background:#be185d!important;color:#fff!important;border:0;border-radius:99px;box-shadow:none}
+body.tema-rosa :is(.btn-ghost,.btn-mini){background:#fff!important;color:#9d174d!important;border:1px solid #e8c3d3!important;border-radius:99px}
+body.tema-rosa .btn-mini.success{color:#13714a!important;border-color:#b7e0cb!important}
+body.tema-rosa .btn-mini.danger{color:#b42318!important;border-color:#f0c9c1!important}
+
+.rosa-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:26px;border-radius:26px;background:#4a0d2a}
+body.tema-rosa .rosa-hero h1{margin:0;color:#fff;-webkit-text-fill-color:#fff;font-size:clamp(23px,3vw,30px)}
+.rosa-hero p{margin:4px 0 0;color:#f6cfdf;font-size:14px}
+.rosa-hero button{min-height:48px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:#be185d;font:800 14px var(--font-body);cursor:pointer}
+.rosa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:18px;align-items:start}
+.rosa-card{padding:20px}
+.rosa-card h2{margin:0 0 10px;font-size:18px}
+.rosa-fila button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 0;border:0;border-top:1px solid #f1e6eb;background:none;color:#22171d;text-align:left;font:800 14px var(--font-body);cursor:pointer}
+.rosa-fila small{display:block;font-weight:500;font-size:12px;color:#6b5a63}
+.rosa-card .icon{width:22px;height:22px;flex:none;color:#be185d;stroke:currentColor}
+.rosa-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rosa-tiles button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border:0;border-radius:18px;background:#fce7f0;color:#22171d;font:800 13px var(--font-body);cursor:pointer}
+.rosa-fab{display:none}
+@media (max-width:900px){
+  body.tema-rosa #sidebarToggle{display:none}
+  body.tema-rosa .app-main{padding-bottom:110px}
+  .rosa-fab{display:flex;align-items:center;gap:8px;position:fixed;z-index:40;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));height:60px;padding:0 24px;border:0;border-radius:99px;background:#be185d;color:#fff;font:800 15px var(--font-body);box-shadow:0 14px 30px #be185d66;cursor:pointer}
+  .rosa-fab .icon{width:22px;height:22px;stroke:currentColor}
+  body.tema-rosa:has(.sidebar.is-open) .rosa-fab,body.tema-rosa:has(#adminContent.is-hidden) .rosa-fab,body.tema-rosa:has(.modal-overlay:not(.is-hidden)) .rosa-fab{display:none}
+}
