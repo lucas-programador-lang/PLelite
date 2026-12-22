@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261221">
+<link rel="stylesheet" href="/style.css?v=20261222">
 </head>
 <body class="tema-c">
 
@@ -48,11 +48,9 @@
 
   <header class="app-header">
     <div class="app-header-left">
-      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menu">
         <svg class="icon"><use href="#icon-menu"></use></svg>
-        <span class="toggle-open">Menu</span><span class="toggle-close">Fechar</span>
       </button>
-      <span class="header-brand">PL Elite</span>
     </div>
     <div class="app-user">
   <a class="notif-bell header-mobile-only" aria-label="Suporte (WhatsApp)" target="_blank" rel="noopener"
@@ -374,7 +372,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module" src="/firebase-config.js"></script>
-<script type="module" src="/script.js?v=20261221"></script>
+<script type="module" src="/script.js?v=20261222"></script>
 <script>
 document.addEventListener('click', function (e) {
   var l = e.target.closest('.sidebar-link');
