@@ -204,3 +204,37 @@ $("#pLink").addEventListener("change", (e) => {
 // O reset só acontece quando a publicação é salva com sucesso.
 $("#postForm").addEventListener("reset", () => setTimeout(() => { pintarStatus(); abrirPainel(false); }));
 pintarStatus();
+
+// ----- Tutoriais: prévia do vídeo, "Quem vê" e abas do celular -----
+const formTutorial = $("#tutorialForm");
+const statusTutorial = $("#tStatus");
+
+function pintarTutorial() {
+  const link = $("#tLink").value.trim();
+  const id = link.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/)?.[1];
+  $("#tuVideo").style.backgroundImage = id ? `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` : "";
+  $("#tuLinkNota").textContent = !link ? "A miniatura aparece na prévia." : id ? "✓ Link reconhecido." : "Link não reconhecido. Use um link do YouTube.";
+  $("#tuNome").textContent = $("#tTitle").value.trim() || "Título do tutorial";
+  $("#tuTexto").textContent = $("#tDesc").value.trim();
+  document.querySelectorAll("#tuVis button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.valor === statusTutorial.value)));
+}
+
+function abaTutorial(aba) {
+  $("#tuCorpo").dataset.aba = aba;
+  document.querySelectorAll("#tuAbas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.aba === aba)));
+}
+
+formTutorial.addEventListener("input", pintarTutorial);
+formTutorial.addEventListener("reset", () => setTimeout(pintarTutorial));
+formTutorial.addEventListener("tutorial:editar", () => { abaTutorial("novo"); pintarTutorial(); });
+$("#tuVis").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-valor]");
+  if (!b) return;
+  statusTutorial.value = b.dataset.valor;
+  pintarTutorial();
+});
+$("#tuAbas").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-aba]");
+  if (b) abaTutorial(b.dataset.aba);
+});
+pintarTutorial();
