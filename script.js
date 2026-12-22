@@ -176,20 +176,15 @@ const sidebarCloseEl = document.getElementById("sidebarClose");
 
 function openSidebar() {
   sidebarEl.classList.add("is-open");
-  sidebarToggleEl.setAttribute("aria-expanded", "true");
   sidebarOverlayEl.classList.add("is-open");
 }
 
 function closeSidebar() {
   sidebarEl.classList.remove("is-open");
-  sidebarToggleEl.setAttribute("aria-expanded", "false");
   sidebarOverlayEl.classList.remove("is-open");
 }
 
-sidebarToggleEl.addEventListener("click", () => {
-  if (sidebarEl.classList.contains("is-open")) closeSidebar();
-  else openSidebar();
-});
+sidebarToggleEl.addEventListener("click", openSidebar);
 sidebarCloseEl.addEventListener("click", closeSidebar);
 sidebarOverlayEl.addEventListener("click", closeSidebar);
 
