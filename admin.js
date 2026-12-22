@@ -1189,12 +1189,13 @@ tutorialForm.addEventListener("submit", async (e) => {
 });
 
 function renderTutorialsTable() {
-  const body = document.getElementById("tutorialsTableBody");
+  const body = document.getElementById("tutorialsList");
   const entries = Object.entries(tutorialsCache)
     .sort((a, b) => (b[1].date || 0) - (a[1].date || 0));
+  document.getElementById("tuTotal").textContent = entries.length;
 
   if (entries.length === 0) {
-    body.innerHTML = `<tr><td colspan="5">Nenhum tutorial cadastrado ainda.</td></tr>`;
+    body.innerHTML = `<li>Nenhum tutorial cadastrado ainda.</li>`;
     return;
   }
 
@@ -1202,21 +1203,21 @@ function renderTutorialsTable() {
     const vid = /^[A-Za-z0-9_-]{11}$/.test(t.videoId || "") ? t.videoId : youtubeId(t.link);
     const hidden = t.status === "oculto";
     return `
-      <tr>
-        <td>${escapeHtml(t.title || "—")}</td>
-        <td>${vid ? `<a class="btn-mini" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener noreferrer"><svg class="icon" style="width:14px;height:14px;"><use href="#icon-play"></use></svg> Abrir vídeo</a>` : "—"}</td>
-        <td>${hidden
-          ? `<span class="status-tag status-andamento">Oculto</span>`
-          : `<span class="status-tag status-ativa">Publicado</span>`}</td>
-        <td>${t.date ? new Date(t.date).toLocaleDateString("pt-BR") : "—"}</td>
-        <td>
-          <div class="row-actions">
-            <button class="btn-mini" data-action="edit-tutorial" data-id="${escapeHtml(id)}">Editar</button>
-            <button class="btn-mini" data-action="toggle-tutorial" data-id="${escapeHtml(id)}">${hidden ? "Publicar" : "Ocultar"}</button>
-            <button class="btn-mini danger" data-action="delete-tutorial" data-id="${escapeHtml(id)}">Excluir</button>
-          </div>
-        </td>
-      </tr>`;
+      <li>
+        ${vid ? `<a class="tu-mini" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener noreferrer" aria-label="Abrir vídeo ${escapeHtml(t.title || "")}" style="background-image:url(https://i.ytimg.com/vi/${vid}/mqdefault.jpg)"><span>▶︎</span></a>` : `<span class="tu-mini">Sem vídeo</span>`}
+        <div class="tu-info">
+          <b>${escapeHtml(t.title || "—")}</b>
+          <small>${t.date ? new Date(t.date).toLocaleDateString("pt-BR") : "—"}</small>
+          ${hidden
+            ? `<span class="status-tag status-andamento">Oculto</span>`
+            : `<span class="status-tag status-ativa">Publicado</span>`}
+        </div>
+        <div class="tu-acoes">
+          <button type="button" class="btn-mini" data-action="edit-tutorial" data-id="${escapeHtml(id)}">Editar</button>
+          <button type="button" class="btn-mini" data-action="toggle-tutorial" data-id="${escapeHtml(id)}">${hidden ? "Publicar" : "Ocultar"}</button>
+          <button type="button" class="btn-mini danger" data-action="delete-tutorial" data-id="${escapeHtml(id)}">Excluir</button>
+        </div>
+      </li>`;
   }).join("");
 
   body.querySelectorAll("button[data-action='edit-tutorial']").forEach((btn) => {
@@ -1231,6 +1232,7 @@ function renderTutorialsTable() {
       document.getElementById("tutorialFormTitle").textContent = "Editar tutorial";
       document.querySelector("#tutorialSubmit .btn-label").textContent = "Salvar alterações";
       tutorialCancelBtn.classList.remove("is-hidden");
+      tutorialForm.dispatchEvent(new Event("tutorial:editar"));
       tutorialForm.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
@@ -1255,7 +1257,7 @@ function renderTutorialsTable() {
     btn.addEventListener("click", async () => {
       const t = tutorialsCache[btn.dataset.id];
       if (!t) return;
-      if (!(await showConfirm("Excluir este tutorial?"))) return;
+      if (!(await showConfirm(`Excluir o tutorial "${t.title || "sem título"}"? Não dá pra desfazer.`))) return;
       try {
         await remove(ref(db, `tutorials/${btn.dataset.id}`));
         if (editingTutorialId === btn.dataset.id) resetTutorialForm();
