@@ -1804,15 +1804,22 @@ function renderNotifsTable() {
 
   const TYPE_LABELS = { resgate: "Resgate", plano: "Plano", prazo: "Prazo", aviso: "Instrução" };
 
-  if (entries.length === 0) {
-    body.innerHTML = `<tr><td colspan="5">Nenhum aviso enviado ainda.</td></tr>`;
+  const term = document.getElementById("nSearch").value.trim().toLowerCase();
+  const type = document.getElementById("nFilter").value;
+  const shown = entries.filter(([, n]) =>
+    (!type || n.type === type) &&
+    `${n.title || ""} ${n.message || ""}`.toLowerCase().includes(term));
+
+  if (shown.length === 0) {
+    const empty = entries.length ? "Nenhum aviso corresponde à busca." : "Nenhum aviso enviado ainda.";
+    body.innerHTML = `<tr><td colspan="5">${empty}</td></tr>`;
     return;
   }
 
-  body.innerHTML = entries.map(([id, n]) => `
+  body.innerHTML = shown.map(([id, n]) => `
     <tr>
-      <td>${escapeHtml(n.title || "—")}</td>
-      <td>${TYPE_LABELS[n.type] || "—"}</td>
+      <td><strong>${escapeHtml(n.title || "—")}</strong><span class="notif-snippet">${escapeHtml(n.message || "")}</span></td>
+      <td><span class="notif-chip">${TYPE_LABELS[n.type] || "—"}</span></td>
       <td>${escapeHtml(n.targetName || "Todos")}</td>
       <td>${n.createdAt ? new Date(n.createdAt).toLocaleDateString("pt-BR") : "—"}</td>
       <td><button class="btn-mini danger" data-action="delete-notif" data-id="${id}" data-title="${escapeHtml(n.title || "—")}">Excluir</button></td>
@@ -1828,6 +1835,20 @@ function renderNotifsTable() {
     });
   });
 }
+
+document.getElementById("nSearch").addEventListener("input", renderNotifsTable);
+document.getElementById("nFilter").addEventListener("change", renderNotifsTable);
+
+function updateNotifPreview() {
+  const title = document.getElementById("nTitle").value.trim();
+  const message = document.getElementById("nMessage").value;
+  document.getElementById("nPrevTitle").textContent = title || "Título do aviso";
+  document.getElementById("nPrevMessage").textContent = message.trim() || "Sua mensagem aparece aqui.";
+  document.getElementById("nCount").textContent = `${message.length} caracteres`;
+}
+document.getElementById("notifForm").addEventListener("input", updateNotifPreview);
+// o evento reset dispara antes de os campos serem limpos
+document.getElementById("notifForm").addEventListener("reset", () => setTimeout(updateNotifPreview));
 
 /* ---------- Auditoria ---------- */
 
