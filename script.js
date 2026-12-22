@@ -464,9 +464,9 @@ function renderCampaigns() {
   const completed = campaigns.filter((c) => c.status === "concluida" || c.status === "cancelada");
 
   metricActiveCampaigns.textContent = active.length + andamento.length;
-  activeCountEl.textContent = `${active.length} campanha${active.length === 1 ? "" : "s"}`;
+  activeCountEl.textContent = active.length;
   andamentoCountEl.textContent = `${andamento.length} campanha${andamento.length === 1 ? "" : "s"}`;
-  completedCountEl.textContent = `${completed.length} campanha${completed.length === 1 ? "" : "s"}`;
+  completedCountEl.textContent = completed.length;
 
   renderGrid(activeCampaignsEl, active, "Nenhuma campanha ativa no momento.");
   renderGrid(andamentoCampaignsEl, andamento, "Nenhuma campanha em andamento no momento.");
