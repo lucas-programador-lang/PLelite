@@ -6132,3 +6132,41 @@ body.tema-c #view-inicio .h-novidades button{align-self:flex-start;min-height:44
   body.tema-c #view-inicio .h-stat strong{font-size:17px}
   body.tema-c #view-inicio .h-sorteios{display:none}
 }
+
+/* ---------- Tutoriais: lista clara (opção C) ---------- */
+body.tema-c:has(#view-tutoriais.is-active) .app-main{background:#eef0f6;min-height:100vh}
+body.tema-c:has(#view-tutoriais.is-active)::before,body.tema-c:has(#view-tutoriais.is-active)::after{display:none}
+body.tema-c #view-tutoriais{max-width:1100px;margin:0 auto;color:#1c2042}
+body.tema-c #view-tutoriais .section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;padding:20px;background:#fff;border:0;border-top:5px solid #c4122f;border-radius:20px;box-shadow:0 6px 20px #1c20420d}
+body.tema-c #view-tutoriais .section-heading::before,body.tema-c #view-tutoriais .section-heading::after,body.tema-c #view-tutoriais .section-heading h2::before,body.tema-c #view-tutoriais .section-heading h2::after,body.tema-c #view-tutoriais .section-heading h2 .icon{display:none}
+body.tema-c #view-tutoriais .section-heading h2{margin:0;padding:0;font:800 28px var(--font-body);color:#1c2042;background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+body.tema-c #view-tutoriais .section-heading span{color:#565a75;background:none;border:0;box-shadow:none;font:600 13px var(--font-body)}
+body.tema-c #view-tutoriais #tutorialsGrid{display:flex;flex-direction:column;gap:14px}
+body.tema-c #view-tutoriais .empty-state{color:#565a75}
+body.tema-c #view-tutoriais .skeleton-card{background:#fff;border-color:#e1e4ee}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card{display:grid;grid-template-columns:266px minmax(0,1fr) auto;grid-template-areas:"img top btn" "img desc btn" "img data btn";align-content:center;column-gap:20px;row-gap:6px;padding:14px;background:#fff;border:0;border-radius:20px;box-shadow:0 6px 20px #1c20420d;transform:none;animation:none;opacity:1;min-height:0}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card::before,body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card::after,body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-title::after,body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-category::before{display:none}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card > div:first-child{grid-area:top;align-self:end;margin:0;min-width:0}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-category{display:inline-block;margin:0;padding:2px 10px;border:0;border-radius:999px;background:#f3f4f9;color:#565a75;box-shadow:none;font:800 11px var(--font-body);letter-spacing:0;text-transform:none}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card:first-child .campaign-category{background:#fde8eb;color:#a30f27}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-title{margin:6px 0 0;padding:0;font:800 19px/1.3 var(--font-body);color:#1c2042;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;overflow-wrap:anywhere}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .tutorial-thumb{grid-area:img;align-self:center;border:0;background:#dfe2ed;aspect-ratio:16/9}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .tutorial-thumb img{height:100%}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .tutorial-play .icon{width:48px;height:48px;color:#c4122f}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-desc{grid-area:desc;margin:0;padding:0;border:0;background:none;color:#565a75;font-size:13px}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-meta{grid-area:data;align-self:start;margin:0;padding:0;border:0;color:#565a75;font:600 12px var(--font-body)}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-meta span{color:#565a75;font:inherit}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .campaign-meta span::before{display:none}
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .btn-youtube{grid-area:btn;align-self:center;width:auto;min-height:44px;margin:0;background:#c4122f;box-shadow:none}
+@media (max-width:900px){
+  body.tema-c #view-tutoriais .section-heading h2{font-size:22px}
+  body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .tutorial-thumb{order:-1;align-self:stretch}
+  body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card .btn-youtube{align-self:stretch}
+}
+/* Tutoriais: fundo claro e textos alinhados */
+body.tema-c:has(#view-tutoriais.is-active) .app-main { background: #eef0f6 !important; }
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card > :is(div:first-child, .campaign-desc, .campaign-meta) { padding: 0 !important; margin-inline: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; text-align: left; justify-self: start; }
+body.tema-c #view-tutoriais #tutorialsGrid :is(.campaign-desc, .campaign-meta, .campaign-title)::before,
+body.tema-c #view-tutoriais #tutorialsGrid :is(.campaign-desc, .campaign-meta, .campaign-title)::after { display: none !important; }
+body.tema-c #view-tutoriais #tutorialsGrid > .campaign-card > div:first-child { display: block !important; width: 100%; } body.tema-c #view-tutoriais #tutorialsGrid .campaign-title { display: block; text-align: left; }
