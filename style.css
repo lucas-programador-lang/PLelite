@@ -6200,3 +6200,48 @@ body.tema-c #view-patrocinios .campaign-card .campaign-progress-bar{background:#
 body.tema-c #view-patrocinios .campaign-card .btn-mini{min-height:44px;background:#fff;color:#1c2042;border:1px solid #d8dbe8}
 body.tema-c #view-patrocinios .campaign-card .status-tag{background:#f3f4f9;color:#1c2042;border-color:#d8dbe8}
 @media (max-width:900px){ body.tema-c #view-patrocinios .p-topo h2{font-size:22px} body.tema-c #view-patrocinios .p-abas{max-width:none} body.tema-c #view-patrocinios .campaign-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- Andamentos: etapas (opção C) ---------- */
+body.tema-c:has(#view-andamentos.is-active) .app-main{background:#eef0f6!important;min-height:100vh}
+body.tema-c:has(#view-andamentos.is-active)::before,body.tema-c:has(#view-andamentos.is-active)::after{display:none}
+body.tema-c #view-andamentos .campaign-grid{margin:0}
+body.tema-c #view-andamentos .campaign-grid:has(.empty-state){display:block}
+body.tema-c #view-andamentos .empty-state{margin:0;padding:56px 20px;background:#fff;border:0;border-radius:20px;color:#1c2042;font:800 16px var(--font-body);text-align:center;box-shadow:0 6px 20px #1c20420d}
+body.tema-c #view-andamentos .empty-state::after{content:"Quando houver campanhas, elas aparecem aqui.";display:block;margin-top:6px;font-weight:600;font-size:13px;color:#565a75}
+body.tema-c #view-andamentos .p-painel:has(.empty-state) .p-ver{display:block;align-self:center}
+body.tema-c #view-andamentos .skeleton-card{background:#fff;border-color:#e1e4ee}
+body.tema-c #view-andamentos .campaign-card{background:#fff;border:0;border-radius:20px;box-shadow:0 6px 20px #1c20420d;animation:none;opacity:1;transform:none}
+body.tema-c #view-andamentos .campaign-card::before,body.tema-c #view-andamentos .campaign-card::after,body.tema-c #view-andamentos .campaign-card .campaign-title::after{display:none}
+body.tema-c #view-andamentos .campaign-card :is(.campaign-title,.campaign-category,.campaign-desc,.campaign-meta,.campaign-meta span,p){color:#1c2042!important;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;box-shadow:none}
+body.tema-c #view-andamentos .campaign-card .campaign-title{font:800 18px/1.3 var(--font-body)}
+body.tema-c #view-andamentos .campaign-card .campaign-progress{background:#eef0f6}
+body.tema-c #view-andamentos .campaign-card .campaign-progress-bar{background:#e4b95b}
+body.tema-c #view-andamentos .campaign-card .btn-mini{min-height:44px;background:#fff;color:#1c2042;border:1px solid #d8dbe8}
+body.tema-c #view-andamentos .campaign-card .status-tag{background:#f3f4f9;color:#1c2042;border-color:#d8dbe8}
+body.tema-c #view-andamentos{max-width:1100px;margin:0 auto;color:#1c2042}
+body.tema-c #view-andamentos.is-active{display:flex;flex-direction:column;gap:14px}
+body.tema-c #view-andamentos .n-topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+body.tema-c #view-andamentos h2{margin:0;font:800 28px var(--font-body);color:#1c2042;background:none;-webkit-text-fill-color:currentColor}
+body.tema-c #view-andamentos h2::before,body.tema-c #view-andamentos h2::after,body.tema-c #view-andamentos h3::before,body.tema-c #view-andamentos h3::after{display:none}
+body.tema-c #view-andamentos .n-topo p{margin:2px 0 0;font-size:13px;color:#565a75}
+body.tema-c #view-andamentos #andamentoCount{font:700 13px var(--font-body);color:#565a75}
+body.tema-c #view-andamentos .n-etapas{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 20px #1c20420d}
+body.tema-c #view-andamentos h3{margin:0 0 16px;font:800 16px var(--font-body);color:#1c2042}
+body.tema-c #view-andamentos ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+body.tema-c #view-andamentos li{position:relative;display:flex;flex-direction:column;gap:10px}
+body.tema-c #view-andamentos li:not(:last-child)::after{content:"";position:absolute;top:19px;left:48px;right:-4px;height:3px;border-radius:2px;background:#e1e3ee}
+body.tema-c #view-andamentos li i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#f3f4f9;font:800 15px var(--font-body)}
+body.tema-c #view-andamentos li[aria-current] i{background:#e4b95b;box-shadow:0 0 0 5px #fcf1d9}
+body.tema-c #view-andamentos li b,body.tema-c #view-andamentos li span{display:block}
+body.tema-c #view-andamentos li b{font-size:14px}
+body.tema-c #view-andamentos li span{font-size:13px;color:#565a75}
+body.tema-c #view-andamentos li em{display:inline-block;margin:4px 0;padding:1px 9px;border-radius:999px;background:#fcf1d9;color:#6b4e0c;font:800 11px var(--font-body);font-style:normal}
+body.tema-c #view-andamentos .n-ver{display:none}
+body.tema-c #view-andamentos:has(.empty-state) .n-ver{display:block;align-self:center}
+@media (max-width:900px){
+  body.tema-c #view-andamentos h2{font-size:22px}
+  body.tema-c #view-andamentos ol{grid-template-columns:minmax(0,1fr);gap:16px}
+  body.tema-c #view-andamentos li{flex-direction:row;gap:14px}
+  body.tema-c #view-andamentos li:not(:last-child)::after{top:48px;bottom:-12px;left:19px;right:auto;width:3px;height:auto}
+  body.tema-c #view-andamentos .campaign-grid{grid-template-columns:minmax(0,1fr)}
+}
