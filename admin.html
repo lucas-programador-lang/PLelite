@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/admin-tema.css?v=6">
+<link rel="stylesheet" href="/admin-tema.css?v=7">
 </head>
 <body class="tema-rosa">
 
@@ -317,25 +317,27 @@
 
       <!-- VALIDAÇÕES -->
       <section class="admin-section" id="tab-validations">
-        <div class="panel-block">
-          <h3>Comprovantes enviados pelos usuários</h3>
-          <div class="toolbar">
-            <input type="search" id="validationSearch" placeholder="Buscar por usuário ou campanha…">
-            <select id="validationStatusFilter">
+        <div class="panel-block vl-bloco">
+          <header class="vl-topo">
+            <div><h3>Validações</h3><p>Comprovantes organizados por campanha</p></div>
+            <div class="vl-resumo" id="validationSummary" aria-live="polite">
+              <div class="is-destaque"><b data-total="pendente">0</b>Pendentes</div>
+              <div><b data-total="aprovado">0</b>Aprovados</div>
+              <div><b data-total="rejeitado">0</b>Rejeitados</div>
+            </div>
+          </header>
+          <div class="vl-filtros">
+            <input type="search" id="validationSearch" aria-label="Buscar por usuário ou campanha" placeholder="Buscar por usuário ou campanha…">
+            <select id="validationStatusFilter" aria-label="Status">
               <option value="">Todos os status</option>
               <option value="pendente">Pendente</option>
               <option value="aprovado">Aprovado</option>
               <option value="rejeitado">Rejeitado</option>
             </select>
           </div>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead><tr><th>Usuário</th><th>Campanha</th><th>Período</th><th>Observações</th><th>Print</th><th>Status</th><th>Ações</th></tr></thead>
-              <tbody id="validationsTableBody">
-                <tr><td colspan="7"><span class="skeleton-td w-90"></span></td></tr>
-                <tr><td colspan="7"><span class="skeleton-td w-40"></span></td></tr>
-              </tbody>
-            </table>
+          <div class="vl-grupos" id="validationGroups">
+            <span class="skeleton-td w-90"></span>
+            <span class="skeleton-td w-40"></span>
           </div>
         </div>
       </section>
@@ -561,7 +563,7 @@
 
 </div>
 
-<script type="module" src="/admin.js?v=5"></script>
+<script type="module" src="/admin.js?v=6"></script>
 <script type="module" src="/admin-ui.js?v=5"></script>
 </body>
 </html>
